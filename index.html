@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Save the 2027 Germany Music Tour</title>
-  <meta name="description" content="A student-led petition asking Senior Leadership to reinstate the Summer 2027 Germany Music Tour for Symphony Orchestra, Chapel Choir, and Big Band." />
+  <meta name="description" content="A student-led petition asking Senior Leadership to reinstate the Summer 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir." />
   <link rel="canonical" href="https://savethetour.de/" />
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://savethetour.de/" />
   <meta property="og:title" content="Save the 2027 Germany Music Tour" />
-  <meta property="og:description" content="A petition asking Senior Leadership to reinstate the Summer 2027 Germany Music Tour for Symphony Orchestra, Chapel Choir, and Big Band." />
+  <meta property="og:description" content="A petition asking Senior Leadership to reinstate the Summer 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir." />
   <meta property="og:image" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:secure_url" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -28,7 +28,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Save the 2027 Germany Music Tour" />
-  <meta name="twitter:description" content="Petition for Abingdon's Symphony Orchestra, Chapel Choir, and Big Band." />
+  <meta name="twitter:description" content="Petition for Abingdon's Symphony Orchestra and Chapel Choir." />
   <meta name="twitter:image" content="https://savethetour.de/cathedral.jpg" />
   <meta name="twitter:image:alt" content="Cologne Cathedral" />
 
@@ -1041,7 +1041,7 @@
 
     .ensemble-stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
@@ -1059,7 +1059,6 @@
     .stat-box:nth-child(1) { border-left-color: var(--cerise-900); }
     .stat-box:nth-child(2) { border-left-color: var(--cerise-700); }
     .stat-box:nth-child(3) { border-left-color: var(--cerise-500); }
-    .stat-box:nth-child(4) { border-left-color: var(--cerise-400); }
 
     .stat-box:hover {
       border-color: rgba(204, 46, 103, 0.35);
@@ -1865,8 +1864,7 @@
 
     .supporter-item[data-ensemble="orchestra"] { border-left-color: var(--cerise-900); }
     .supporter-item[data-ensemble="choir"]     { border-left-color: var(--cerise-700); }
-    .supporter-item[data-ensemble="bigband"]   { border-left-color: var(--cerise-500); }
-    .supporter-item[data-ensemble="multiple"] { border-left-color: var(--cerise-400); }
+    .supporter-item[data-ensemble="multiple"]  { border-left-color: var(--cerise-400); }
 
     .supporter-head {
       display: flex;
@@ -2307,7 +2305,6 @@
     .print-only-footer {
       display: none;
     }
-
 
     /* --- Smooth Animations & Tactile Enhancements --- */
     .site-header {
@@ -3102,7 +3099,7 @@
       }
 
       .ensemble-stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
       }
 
       .grid-2, .grid-3, .timeline-grid, .personaliser-grid {
@@ -3512,10 +3509,6 @@
             <span class="stat-num" id="count-choir">0</span>
             <span class="stat-label">Chapel Choir</span>
           </div>
-         <!-- <div class="stat-box" data-filter-ens="Big Band" role="button" tabindex="0" title="Filter supporters by Big Band">
-            <span class="stat-num" id="count-bigband">0</span>
-            <span class="stat-label">Big Band</span>-->
-          </div>
         </div>
       </div>
     </section>
@@ -3614,10 +3607,10 @@
       <p class="eyebrow">The Ensembles</p>
       <h2>Symphony Orchestra &amp; Chapel Choir</h2>
       <p class="lead">
-        Bringing ensembles together allows Abingdon to perform symphonic masterworks in German concert halls, sacred choral repertoire in historic cathedrals, and high-energy big band sets in open-air town squares.
+        Bringing ensembles together allows Abingdon to perform symphonic masterworks in German concert halls alongside sacred choral repertoire in historic Rhineland cathedrals.
       </p>
 
-      <div class="grid-3">
+      <div class="grid-2">
         <article class="ensemble-card">
           <div class="ensemble-img-wrap">
             <img
@@ -3651,23 +3644,6 @@
             <p>Singing Fauré's Requiem, alongside unaccompanied Evensong services in Rhineland cathedrals.</p>
           </div>
         </article>
-
-        <!--<article class="ensemble-card">
-          <div class="ensemble-img-wrap">
-            <img
-              src="/band.jpg"
-              alt="Brass and saxophone section performing big band jazz"
-              width="800"
-              height="500"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="ensemble-card-body">
-            <h3>Big Band</h3>
-            <p>Playing Pee Wee Ellis's "The Chicken", Nina Simone's "Feeling Good", and other set favourites at summer concerts.</p>
-          </div>
-        </article>-->
       </div>
     </section>
 
@@ -3693,22 +3669,6 @@
             <div class="work-card-title">Requiem, Op. 48</div>
             <div class="work-card-composer">Gabriel Faur&eacute;</div>
           </button>
-          <!--<button type="button" class="work-tab work-card-tab" data-work="2" role="tab" aria-selected="false">
-            <div class="work-card-top">
-              <span class="work-card-ens">Big Band</span>
-              <span class="work-card-count">Full piece</span>
-            </div>
-            <div class="work-card-title">&ldquo;The Chicken&rdquo;</div>
-            <div class="work-card-composer">Pee Wee Ellis · arr. Big Band</div>
-          </button>
-          <button type="button" class="work-tab work-card-tab" data-work="3" role="tab" aria-selected="false">
-            <div class="work-card-top">
-              <span class="work-card-ens">Big Band</span>
-              <span class="work-card-count">Full piece</span>
-            </div>
-            <div class="work-card-title">&ldquo;Feeling Good&rdquo;</div>
-            <div class="work-card-composer">Nina Simone · arr. Big Band</div>
-          </button>-->
         </div>
 
         <div class="player-header">
@@ -3754,7 +3714,6 @@
       <ul class="print-repertoire-list">
         <li><strong>Symphony Orchestra:</strong> Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")</li>
         <li><strong>Chapel Choir:</strong> Gabriel Fauré — Requiem in D minor, Op. 48 &amp; Cathedral Evensong repertoire</li>
-        <!--<li><strong>Big Band:</strong> Pee Wee Ellis — "The Chicken" &amp; Nina Simone — "Feeling Good"</li>-->
       </ul>
 
       <audio id="programme-audio" preload="none"></audio>
@@ -3868,13 +3827,6 @@
                 <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>
               </span>
             </button>
-            <!--<button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="Big Band">
-              <span>Big Band</span>
-              <span class="custom-select-opt-right">
-                <span class="custom-select-count" data-count-for="Big Band">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>
-              </span>
-            </button>-->
           </div>
         </div>
 
@@ -3897,8 +3849,6 @@
         </div>
       </div>
     </section>
-
-    
 
     <section id="faq">
       <p class="eyebrow">Next Steps &amp; Questions</p>
@@ -3928,25 +3878,25 @@
       </div>
 
       <div class="faq-list">
-      <details class="faq-item">
-        <summary>Why is the petition restricted to school accounts? <span>+</span></summary>
-        <p>Senior Leadership makes trip decisions based on genuine internal demand from current pupils and fee-paying families. Restricting signatures to verified Google accounts guarantees zero duplicate or outside entries.</p>
-      </details>
+        <details class="faq-item">
+          <summary>Why is the petition restricted to school accounts? <span>+</span></summary>
+          <p>Senior Leadership makes trip decisions based on genuine internal demand from current pupils and fee-paying families. Restricting signatures to verified Google accounts guarantees zero duplicate or outside entries.</p>
+        </details>
 
-      <details class="faq-item">
-        <summary>How can parents and OAs support the campaign? <span>+</span></summary>
-        <p>Parents and OAs can send a polite, direct email to Mr Mike Windsor's office expressing their support for keeping Summer 2027 in place before beginning the biennial cycle.</p>
-      </details>
+        <details class="faq-item">
+          <summary>How can parents and OAs support the campaign? <span>+</span></summary>
+          <p>Parents and OAs can send a polite, direct email to Mr Mike Windsor's office expressing their support for keeping Summer 2027 in place before beginning the biennial cycle.</p>
+        </details>
 
-      <details class="faq-item">
-        <summary>Is this campaign respectful of our Music teachers and School Leadership? <span>+</span></summary>
-        <p>Yes. Our Music staff organise nearly 90 concerts a year and wholeheartedly support pupil music-making. This petition is a polite, constructive student request asking Senior Leadership to honour the 2027 cohort before moving to a 2027 &rarr; 2029 biennial schedule.</p>
-      </details>
+        <details class="faq-item">
+          <summary>Is this campaign respectful of our Music teachers and School Leadership? <span>+</span></summary>
+          <p>Yes. Our Music staff organise nearly 90 concerts a year and wholeheartedly support pupil music-making. This petition is a polite, constructive student request asking Senior Leadership to honour the 2027 cohort before moving to a 2027 &rarr; 2029 biennial schedule.</p>
+        </details>
 
-      <details class="faq-item">
-        <summary>How is the Germany tour funded, and is there enough family demand? <span>+</span></summary>
-        <p>Overseas Music tours are self-funded by participating families and coordinated internally. As the Head noted in his 16 November 2026 letter, a healthy level of parental and pupil interest had already been registered before the tour was deferred.</p>
-      </details>
+        <details class="faq-item">
+          <summary>How is the Germany tour funded, and is there enough family demand? <span>+</span></summary>
+          <p>Overseas Music tours are self-funded by participating families and coordinated internally. As the Head noted in his 16 November 2026 letter, a healthy level of parental and pupil interest had already been registered before the tour was deferred.</p>
+        </details>
       </div>
     </section>
 
@@ -4231,34 +4181,6 @@
             urls: ["audio/faure_7.mp3"]
           }
         ]
-      },
-      {
-        ensemble: "Big Band",
-        shortName: "The Chicken",
-        shortTitle: '"The Chicken"',
-        composer: "Pee Wee Ellis",
-        title: 'Pee Wee Ellis (arr. Big Band) — "The Chicken"',
-        movements: [
-          {
-            label: "Full Piece",
-            subtitle: 'Pee Wee Ellis — "The Chicken"',
-            urls: ["audio/chicken.mp3"]
-          }
-        ]
-      },
-      {
-        ensemble: "Big Band",
-        shortName: "Feeling Good",
-        shortTitle: '"Feeling Good"',
-        composer: "Nina Simone",
-        title: 'Nina Simone (arr. Big Band) — "Feeling Good"',
-        movements: [
-          {
-            label: "Full Piece",
-            subtitle: 'Nina Simone — "Feeling Good"',
-            urls: ["audio/feel.mp3"]
-          }
-        ]
       }
     ];
 
@@ -4457,8 +4379,7 @@
 
     const ENSEMBLE_ARTWORK = {
       "Symphony Orchestra": "/symphony.jpg",
-      "Chapel Choir": "/choir.jpg",
-      "Big Band": "/band.jpg"
+      "Chapel Choir": "/choir.jpg"
     };
 
     function updatePositionState() {
@@ -4615,10 +4536,6 @@
         syncPlayIcons(false);
         playerStatus.textContent = "Recording unavailable — try another movement or work.";
       }
-    });
-
-    audioEl.addEventListener("loadedmetadata", () => {
-      timeDur.textContent = formatTime(audioEl.duration);
     });
 
     audioEl.addEventListener("loadedmetadata", () => {
@@ -4947,20 +4864,30 @@
       requestAnimationFrame(tick);
     }
 
+    function isMultipleOrBigBand(ensemble) {
+      const ens = (ensemble || "").toLowerCase();
+      return (
+        ens.includes("multiple") ||
+        ens.includes("more than one") ||
+        ens.includes("both") ||
+        ens.includes("big band") ||
+        ens.includes("band") ||
+        (ens.includes("orchestra") && ens.includes("choir"))
+      );
+    }
+
     function updateCounters(list) {
       const total = list.length;
-      let orch = 0, choir = 0, bb = 0, multi = 0;
+      let orch = 0, choir = 0, multi = 0;
 
       list.forEach(item => {
         const ens = (item.ensemble || "").toLowerCase();
-        if (ens.includes("multiple") || ens.includes("both") || (ens.includes("orchestra") && (ens.includes("choir") || ens.includes("band")))) {
+        if (isMultipleOrBigBand(ens)) {
           multi++;
         } else if (ens.includes("orchestra")) {
           orch++;
         } else if (ens.includes("choir")) {
           choir++;
-        } else if (ens.includes("big band") || ens.includes("band")) {
-          bb++;
         } else if (ens) {
           multi++;
         }
@@ -4979,21 +4906,19 @@
         pctWrap.innerHTML = `<span id="progress-pct">${rawPct}%</span> of student target`;
       }
 
-      document.getElementById("progress-fill").style.width   = barPct + "%";
+      document.getElementById("progress-fill").style.width = barPct + "%";
       const progressBarRole = document.getElementById("progress-bar-role");
       progressBarRole.setAttribute("aria-valuemax", String(SIGNATURE_GOAL));
       progressBarRole.setAttribute("aria-valuenow", String(total));
       animateNumber("count-orchestra", orch, 460);
       animateNumber("count-choir", choir, 460);
-      animateNumber("count-bigband", bb, 460);
       animateNumber("count-multiple", multi, 460);
 
       const dropdownCounts = {
         "ALL": total,
-        "Symphony Orchestra": list.filter(s => (s.ensemble || "").toLowerCase().includes("symphony orchestra")).length,
-        "Chapel Choir": list.filter(s => (s.ensemble || "").toLowerCase().includes("chapel choir")).length,
-        "Big Band": list.filter(s => (s.ensemble || "").toLowerCase().includes("big band")).length,
-        "More than one Ensemble": list.filter(s => (s.ensemble || "").toLowerCase().includes("more than one ensemble")).length
+        "Symphony Orchestra": list.filter(s => !isMultipleOrBigBand(s.ensemble) && (s.ensemble || "").toLowerCase().includes("symphony orchestra")).length,
+        "Chapel Choir": list.filter(s => !isMultipleOrBigBand(s.ensemble) && (s.ensemble || "").toLowerCase().includes("chapel choir")).length,
+        "More than one Ensemble": multi
       };
       document.querySelectorAll(".custom-select-count[data-count-for]").forEach(badge => {
         const key = badge.dataset.countFor;
@@ -5005,10 +4930,9 @@
 
     function getEnsembleKey(ensemble) {
       const e = (ensemble || "").toLowerCase();
-      if (e.includes("multiple")) return "multiple";
+      if (isMultipleOrBigBand(e)) return "multiple";
       if (e.includes("orchestra")) return "orchestra";
       if (e.includes("choir"))     return "choir";
-      if (e.includes("big band") || e.includes("bigband")) return "bigband";
       return "multiple";
     }
 
@@ -5018,7 +4942,12 @@
       const filter = document.getElementById("wall-filter").value;
 
       const filtered = verifiedSigners.filter(s => {
-        const matchesFilter = filter === "ALL" || (s.ensemble || "").toLowerCase().includes(filter.toLowerCase());
+        const ens = (s.ensemble || "").toLowerCase();
+        const matchesFilter =
+          filter === "ALL" ||
+          (filter === "More than one Ensemble"
+            ? isMultipleOrBigBand(ens)
+            : !isMultipleOrBigBand(ens) && ens.includes(filter.toLowerCase()));
         const hay = `${s.name} ${s.year} ${s.ensemble} ${s.note}`.toLowerCase();
         return matchesFilter && (!query || hay.includes(query));
       });
@@ -5081,71 +5010,71 @@
     }
 
     let isInitialWallSync = true;
-let userScrolledManually = false;
+    let userScrolledManually = false;
 
-["wheel", "touchstart", "keydown"].forEach(evt => {
-  window.addEventListener(evt, () => { userScrolledManually = true; }, { passive: true, once: true });
-});
-
-function realignInitialHash() {
-  if (!isInitialWallSync) return;
-  isInitialWallSync = false;
-
-  if (!window.location.hash || userScrolledManually) return;
-  const target = document.querySelector(window.location.hash);
-  if (target) {
-    requestAnimationFrame(() => {
-      target.scrollIntoView({ behavior: "instant", block: "start" });
+    ["wheel", "touchstart", "keydown"].forEach(evt => {
+      window.addEventListener(evt, () => { userScrolledManually = true; }, { passive: true, once: true });
     });
-  }
-}
 
-  async function syncPublicWall(notify) {
-    const refreshBtn = document.getElementById("refresh-wall-btn");
-    if (refreshBtn) refreshBtn.classList.add("is-syncing");
+    function realignInitialHash() {
+      if (!isInitialWallSync) return;
+      isInitialWallSync = false;
 
-    if (!GOOGLE_SHEET_CSV_URL || !GOOGLE_SHEET_CSV_URL.startsWith("https://")) {
-      updateCounters([]);
-      renderSupporterWall();
-      realignInitialHash();
-      if (refreshBtn) refreshBtn.classList.remove("is-syncing");
-      if (notify) showToast("Connect GOOGLE_SHEET_CSV_URL in index.html to sync");
-      return;
-    }
-
-    try {
-      const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
-      if (!res.ok) throw new Error("Network error");
-      const csvText = await res.text();
-      const rows = parseCSV(csvText);
-
-      verifiedSigners = rows
-        .filter((r, idx) => {
-          if (!r || r.length === 0 || !r.join("").trim()) return false;
-          if (idx === 0 && /display\s*name|public\s*name|year/i.test(r[0])) return false;
-          return true;
-        })
-        .map(r => {
-          const clean = str => (str || "").includes("@") ? "[Redacted]" : (str || "").trim();
-          return {
-            name: clean(r[0]) || "Abingdon Musician",
-            year: "",
-            ensemble: clean(r[1]),
-            note: clean(r[2])
-          };
+      if (!window.location.hash || userScrolledManually) return;
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: "instant", block: "start" });
         });
-
-      updateCounters(verifiedSigners);
-      renderSupporterWall();
-      if (notify) showToast("Synced " + verifiedSigners.length + " verified signatures");
-    } catch (err) {
-      renderSupporterWall();
-      if (notify) showToast("Could not reach Public_Wall CSV right now");
-    } finally {
-      if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("is-syncing"), 320);
-      realignInitialHash();
+      }
     }
-  }
+
+    async function syncPublicWall(notify) {
+      const refreshBtn = document.getElementById("refresh-wall-btn");
+      if (refreshBtn) refreshBtn.classList.add("is-syncing");
+
+      if (!GOOGLE_SHEET_CSV_URL || !GOOGLE_SHEET_CSV_URL.startsWith("https://")) {
+        updateCounters([]);
+        renderSupporterWall();
+        realignInitialHash();
+        if (refreshBtn) refreshBtn.classList.remove("is-syncing");
+        if (notify) showToast("Connect GOOGLE_SHEET_CSV_URL in index.html to sync");
+        return;
+      }
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("Network error");
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        verifiedSigners = rows
+          .filter((r, idx) => {
+            if (!r || r.length === 0 || !r.join("").trim()) return false;
+            if (idx === 0 && /display\s*name|public\s*name|year/i.test(r[0])) return false;
+            return true;
+          })
+          .map(r => {
+            const clean = str => (str || "").includes("@") ? "[Redacted]" : (str || "").trim();
+            return {
+              name: clean(r[0]) || "Abingdon Musician",
+              year: "",
+              ensemble: clean(r[1]),
+              note: clean(r[2])
+            };
+          });
+
+        updateCounters(verifiedSigners);
+        renderSupporterWall();
+        if (notify) showToast("Synced " + verifiedSigners.length + " verified signatures");
+      } catch (err) {
+        renderSupporterWall();
+        if (notify) showToast("Could not reach Public_Wall CSV right now");
+      } finally {
+        if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("is-syncing"), 320);
+        realignInitialHash();
+      }
+    }
 
     const wallSearchInput = document.getElementById("wall-search");
     const wallSearchClear = document.getElementById("wall-search-clear");
@@ -5265,300 +5194,8 @@ function realignInitialHash() {
     document.getElementById("refresh-wall-btn").addEventListener("click", () => syncPublicWall(true));
     syncPublicWall(false);
 
-    const LETTER_TEMPLATES = {
-      student: {
-        recipientEmail: "heads.pa@abingdon.org.uk",
-        fields: [
-          { label: "Your Full Name", placeholder: "e.g. Alex Taylor", fallback: "[Your Full Name]" },
-          { label: "Year Group & House", placeholder: "e.g. Lower Sixth · Crescent House", fallback: "[Year Group · House]" },
-          { label: "Ensemble(s)", placeholder: "e.g. Symphony Orchestra & Chapel Choir", fallback: "[Ensemble(s)]" }
-        ],
-        recipientLines: [
-          "Mr Michael Windsor",
-          "Head",
-          "Abingdon School",
-          "Park Road",
-          "Abingdon",
-          "Oxfordshire",
-          "OX14 1DE"
-        ],
-        subject: "Re: Request to Reinstate the Summer 2027 Germany Music Tour",
-        buildSenderLines(f1, f2, f3) {
-          return [
-            f1,
-            f2,
-            f3,
-            "Abingdon School",
-            formatBritishDate()
-          ].filter(Boolean);
-        },
-        buildSalutation() {
-          return "Dear Mr Windsor,";
-        },
-        buildParagraphs(f1, f2, f3) {
-          const hasEnsemble = f3 && !f3.startsWith("[");
-          const ensemblePhrase = hasEnsemble
-            ? `as a member of ${f3}`
-            : "as a member of Abingdon's musical community";
-          return [
-            "Thank you for writing to families on 16 November 2026 regarding the proposed Music department tour to Germany in Summer 2027, and for the School's continued support for the concerts staged by Abingdon musicians throughout the year.",
-            `I am writing respectfully ${ensemblePhrase} to ask Senior Leadership to reconsider the deferral of the tour to 2028. While we fully appreciate the School's aim of balancing educational visits across activities and moving multi-year-group trips onto a sustainable biennial cycle, deferring the already-announced 2027 tour means that Upper Sixth section principals and choir leads will leave Abingdon without ever having represented the School musically abroad, while current Fourth Years face GCSE examinations in Summer 2028.`,
-            "As healthy expressions of interest from families have already been gathered for Germany 2027, we would like to propose a constructive compromise: honouring the Summer 2027 Germany tour for Symphony Orchestra, Chapel Choir, and Big Band, and beginning the new biennial cycle from Summer 2027 to Summer 2029. Senior pupils are also keen to assist staff with rehearsal packs, stage management, and tour administration alongside the external tour operator so that organisational demands remain manageable.",
-            "Thank you very much for taking the time to consider the views of Abingdon's musicians."
-          ];
-        },
-        buildSignoffLines(f1, f2, f3) {
-          return [
-            f1,
-            [f2, f3].filter(Boolean).join(" · ")
-          ].filter(Boolean);
-        }
-      },
-      parent: {
-        recipientEmail: "heads.pa@abingdon.org.uk",
-        fields: [
-          { label: "Parent / Guardian Name(s)", placeholder: "e.g. Dr & Mrs R. Taylor", fallback: "[Parent / Guardian Name(s)]" },
-          { label: "Home Address & Postcode (Optional)", placeholder: "e.g. 14 St Helen's Close, Abingdon, OX14 5AB", fallback: "" },
-          { label: "Son's Name, Year & Ensemble(s)", placeholder: "e.g. Alex Taylor (Lower Sixth · Symphony Orchestra)", fallback: "" }
-        ],
-        recipientLines: [
-          "Mr Michael Windsor",
-          "Head",
-          "Abingdon School",
-          "Park Road",
-          "Abingdon",
-          "Oxfordshire",
-          "OX14 1DE"
-        ],
-        subject: "Re: Summer 2027 Music Tour to Germany — Parental Support",
-        buildSenderLines(f1, f2) {
-          const addressLines = f2
-            ? f2.split(",").map(part => part.trim()).filter(Boolean)
-            : [];
-          return [
-            f1,
-            ...addressLines,
-            formatBritishDate()
-          ].filter(Boolean);
-        },
-        buildSalutation() {
-          return "Dear Mr Windsor,";
-        },
-        buildParagraphs(f1, f2, f3) {
-          const childClause = f3
-            ? `As the parent/guardian of ${f3}, I wanted`
-            : "As a parent/guardian of an Abingdon musician, I wanted";
-          return [
-            "Thank you for your letter of 16 November 2026 outlining the School's decision to move multi-year-group trips onto a biennial cycle and defer the overseas Music tour from Summer 2027 to Summer 2028.",
-            `${childClause} to share how much our family values the musical life of the School, and to express our strong support for reinstating the Summer 2027 tour to Germany. Having already registered our interest earlier this term, we were disappointed that current pupils in the Symphony Orchestra, Chapel Choir, and Big Band would otherwise miss their opportunity to represent Abingdon abroad before leaving the School or entering public examination years.`,
-            "We fully recognise the importance of staff wellbeing and maintaining an equitable balance of trips across departments. Running the planned Germany tour in Summer 2027 — where strong parental commitment already exists — and commencing the biennial schedule with the next overseas Music tour in Summer 2029 would achieve both fairness for this cohort and long-term sustainability.",
-            "Thank you for your consideration and for all that you and the Music department do for the pupils."
-          ];
-        },
-        buildSignoffLines(f1, f2, f3) {
-          return [
-            f1,
-            f3 ? `Parent / Guardian of ${f3}` : ""
-          ].filter(Boolean);
-        }
-      },
-      tutor: {
-        recipientEmail: "",
-        fields: [
-          { label: "Your Full Name", placeholder: "e.g. Alex Taylor", fallback: "[Your Full Name]" },
-          { label: "Housemaster / Form Tutor Name", placeholder: "e.g. Mr J. Smith", fallback: "Housemaster / Form Tutor" },
-          { label: "Year Group, House & Ensemble(s)", placeholder: "e.g. Lower Sixth · Crescent House · Big Band", fallback: "[Year Group · House · Ensemble]" }
-        ],
-        recipientLines: [],
-        subject: "Re: Student Petition Regarding the Summer 2027 Germany Music Tour",
-        buildSenderLines(f1, f2, f3) {
-          return [
-            f1,
-            f3,
-            "Abingdon School",
-            formatBritishDate()
-          ].filter(Boolean);
-        },
-        buildRecipientLines(f1, f2) {
-          return [
-            f2 || "Housemaster / Form Tutor",
-            "Abingdon School"
-          ];
-        },
-        buildSalutation(f1, f2) {
-          return `Dear ${f2 || "Housemaster / Form Tutor"},`;
-        },
-        buildParagraphs() {
-          return [
-            "I wanted to let you know briefly about a constructive, pupil-led petition organised by members of the Symphony Orchestra, Chapel Choir, and Big Band (https://savethetour.de) regarding the Summer 2027 Music tour to Germany.",
-            "Following the Head's letter of 16 November 2026 moving multi-year-group trips to a biennial cycle, pupils are respectfully asking Senior Leadership to honour the already-announced Summer 2027 Germany tour for current musicians and begin the biennial cycle from 2027 to 2029. Signatures are strictly verified via school accounts with full respect for staff and leadership.",
-            "Thank you for your ongoing support in House and Tutor time."
-          ];
-        },
-        buildSignoffLines(f1, f2, f3) {
-          return [
-            f1,
-            f3
-          ].filter(Boolean);
-        }
-      }
-    };
-
-    let activeLetterKey = "student";
-
-    function formatBritishDate() {
-      return new Date().toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function syncLetterInputsForTab(key) {
-      const tpl = LETTER_TEMPLATES[key];
-      tpl.fields.forEach((fieldCfg, idx) => {
-        const num = idx + 1;
-        const labelEl = document.getElementById("label-field-" + num);
-        const inputEl = document.getElementById("sender-field-" + num);
-        if (labelEl) labelEl.textContent = fieldCfg.label;
-        if (inputEl) {
-          inputEl.placeholder = fieldCfg.placeholder;
-          inputEl.value = storageHelper.get(`savethetour_${key}_f${num}`) || "";
-        }
-      });
-    }
-
-    function renderFormalLetter() {
-      const tpl = LETTER_TEMPLATES[activeLetterKey];
-      const raw1 = document.getElementById("sender-field-1").value.trim();
-      const raw2 = document.getElementById("sender-field-2").value.trim();
-      const raw3 = document.getElementById("sender-field-3").value.trim();
-
-      const f1 = raw1 || tpl.fields[0].fallback;
-      const f2 = raw2 || tpl.fields[1].fallback;
-      const f3 = raw3 || tpl.fields[2].fallback;
-
-      const senderLines = tpl.buildSenderLines(f1, f2, f3);
-      const recipLines  = tpl.buildRecipientLines
-        ? tpl.buildRecipientLines(f1, f2, f3)
-        : tpl.recipientLines;
-      const salutation  = tpl.buildSalutation(f1, f2, f3);
-      const bodyParas   = tpl.buildParagraphs(f1, f2, f3);
-      const signoffLines = tpl.buildSignoffLines(f1, f2, f3);
-
-      document.getElementById("letter-sender-block").innerHTML = senderLines
-        .map(line => `<div>${escapeHtml(line)}</div>`)
-        .join("");
-
-      document.getElementById("letter-recipient-block").innerHTML = recipLines
-        .map(line => `<div>${escapeHtml(line)}</div>`)
-        .join("");
-
-      document.getElementById("letter-subject").textContent = tpl.subject;
-
-      document.getElementById("letter-body").innerHTML = [salutation, ...bodyParas]
-        .map(p => `<p>${escapeHtml(p)}</p>`)
-        .join("");
-
-      document.getElementById("letter-signoff").innerHTML = `
-        <div>Yours sincerely,</div>
-        <div class="letter-sig-space"></div>
-        ${signoffLines.map((line, i) => `<div>${i === 0 ? "<strong>" + escapeHtml(line) + "</strong>" : escapeHtml(line)}</div>`).join("")}
-      `;
-
-      const plainText = [
-        ...senderLines,
-        "",
-        ...recipLines,
-        "",
-        tpl.subject,
-        "",
-        salutation,
-        "",
-        ...bodyParas.flatMap(p => [p, ""]),
-        "Yours sincerely,",
-        "",
-        ...signoffLines
-      ].join("\n").replace(/\n{3,}/g, "\n\n").trim();
-
-      const mailtoBtn = document.getElementById("mailto-letter-btn");
-      mailtoBtn.href = `mailto:${encodeURIComponent(tpl.recipientEmail)}?subject=${encodeURIComponent(tpl.subject.replace(/^Re:\s*/i, ""))}&body=${encodeURIComponent(plainText)}`;
-      mailtoBtn.dataset.plainText = plainText;
-    }
-
     const SHARE_URL  = "https://savethetour.de/";
-    const SHARE_TEXT = "Sign the student petition to save the Summer 2027 Germany Music Tour for Symphony Orchestra, Chapel Choir, and Big Band: https://savethetour.de/";
-
-    if (document.getElementById("formal-letter-sheet")) {
-      document.querySelectorAll(".work-tab[data-letter]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeLetterKey = btn.dataset.letter;
-          document.querySelectorAll(".work-tab[data-letter]").forEach(b => {
-            const active = b.dataset.letter === activeLetterKey;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
-          syncLetterInputsForTab(activeLetterKey);
-          renderFormalLetter();
-        });
-      });
-
-      [1, 2, 3].forEach(num => {
-        const el = document.getElementById("sender-field-" + num);
-        if (el) {
-          el.addEventListener("input", () => {
-            storageHelper.set(`savethetour_${activeLetterKey}_f${num}`, el.value);
-            renderFormalLetter();
-          });
-        }
-      });
-
-      const resetBtn = document.getElementById("reset-letter-btn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          [1, 2, 3].forEach(num => {
-            const el = document.getElementById("sender-field-" + num);
-            if (el) el.value = "";
-            storageHelper.set(`savethetour_${activeLetterKey}_f${num}`, "");
-          });
-          renderFormalLetter();
-          showToast("Letter fields cleared");
-        });
-      }
-
-      const copyLetterBtn = document.getElementById("copy-letter-btn");
-      if (copyLetterBtn) {
-        copyLetterBtn.addEventListener("click", async () => {
-          const text = document.getElementById("mailto-letter-btn")?.dataset.plainText || "";
-          try {
-            await navigator.clipboard.writeText(text);
-            showToast("Letter copied to clipboard");
-          } catch (e) {
-            showToast("Select and copy the letter text directly");
-          }
-        });
-      }
-
-      const printLetterBtn = document.getElementById("print-letter-btn");
-      if (printLetterBtn) {
-        printLetterBtn.addEventListener("click", () => {
-          document.body.classList.add("print-letter-only");
-          window.print();
-          setTimeout(() => document.body.classList.remove("print-letter-only"), 500);
-        });
-      }
-
-      syncLetterInputsForTab(activeLetterKey);
-      renderFormalLetter();
-    }
+    const SHARE_TEXT = "Sign the student petition to save the Summer 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir: https://savethetour.de/";
 
     document.getElementById("print-dossier-btn").addEventListener("click", () => {
       document.body.classList.remove("print-letter-only");
