@@ -62,13 +62,13 @@
       --cerise-gradient: linear-gradient(90deg, var(--cerise-800), var(--cerise-600), var(--cerise-500), var(--cerise-400));
       --cerise-btn-gradient: linear-gradient(135deg, #D93872, #A82051);
       --cerise-btn-hover: linear-gradient(135deg, #C22B61, #8C1A43);
-      --header-bg: rgba(248, 247, 244, 0.92);
-      --shadow-sm: none;
+      --header-bg: rgba(248, 247, 244, 0.94);
+      --shadow-sm: 0 2px 8px rgba(20, 24, 32, 0.04);
       --shadow-md: 0 8px 24px rgba(20, 24, 32, 0.08);
       --font-serif: 'Asul', Georgia, serif;
       --font-sans: 'Nunito', 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius: 6px;
+      --radius: 8px;
       --max-w: 1040px;
     }
 
@@ -91,8 +91,8 @@
       --cerise-gradient: linear-gradient(90deg, var(--cerise-800), var(--cerise-700), var(--cerise-500), var(--cerise-400));
       --cerise-btn-gradient: linear-gradient(135deg, #E0467E, #AB2253);
       --cerise-btn-hover: linear-gradient(135deg, #EB5C90, #C22B61);
-      --header-bg: rgba(15, 18, 24, 0.92);
-      --shadow-sm: none;
+      --header-bg: rgba(15, 18, 24, 0.94);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
@@ -182,20 +182,6 @@
       outline-offset: 2px;
     }
 
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.87em;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--cerise-700);
-    }
-
-    :root[data-theme="dark"] code {
-      color: var(--cerise-400);
-    }
-
     img {
       display: block;
       max-width: 100%;
@@ -215,15 +201,25 @@
       color: inherit;
     }
 
+    /* --- Header & Navigation --- */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 90;
       background: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding-top: env(safe-area-inset-top, 0px);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .site-header.is-scrolled {
+      box-shadow: 0 6px 24px rgba(15, 18, 24, 0.07);
+    }
+
+    :root[data-theme="dark"] .site-header.is-scrolled {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
     .site-header::after {
@@ -253,17 +249,17 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      min-height: 42px;
       flex-shrink: 0;
     }
 
     .brand-wordmark {
-      height: 22px;
+      height: 21px;
       width: auto;
       display: block;
       filter: brightness(0);
       opacity: 0.92;
-      transition: filter 0.2s ease, opacity 0.2s ease;
+      transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
     }
 
     :root[data-theme="dark"] .brand-wordmark {
@@ -271,18 +267,43 @@
       opacity: 0.96;
     }
 
+    .brand-link:hover .brand-wordmark {
+      opacity: 1;
+      transform: translateY(-0.5px);
+    }
+
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink-muted);
     }
 
     .desktop-nav a {
+      position: relative;
       padding: 6px 2px;
       transition: color 0.15s ease;
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--cerise);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .desktop-nav a:hover::after,
+    .desktop-nav a.active::after {
+      transform: scaleX(1);
     }
 
     .desktop-nav a:hover,
@@ -292,15 +313,11 @@
       color: var(--cerise);
     }
 
-    .desktop-nav a.active,
-    .tablet-subnav a.active {
-      font-weight: 600;
-    }
-
     .header-controls {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .mini-player-wrap {
@@ -317,7 +334,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 4px;
-      height: 42px;
+      height: 40px;
       box-shadow: var(--shadow-sm);
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
@@ -332,8 +349,8 @@
     }
 
     .mini-play-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
       background: var(--cerise);
@@ -358,9 +375,9 @@
     .mini-picker-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 32px;
-      padding: 0 10px 0 6px;
+      gap: 6px;
+      height: 30px;
+      padding: 0 9px 0 6px;
       border: none;
       border-radius: 999px;
       background: transparent;
@@ -378,7 +395,7 @@
     }
 
     .mini-track-label {
-      max-width: 155px;
+      max-width: 145px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -416,24 +433,20 @@
       height: 4px;
       border-radius: 999px;
       background: var(--cerise);
-      transition: height 0.2s ease;
     }
 
     .mini-eq span:nth-child(2) {
       height: 7px;
     }
 
-    .mini-player.is-playing .mini-eq span:nth-child(1),
     .is-playing .mini-eq span:nth-child(1) {
       animation: eqBounce 0.65s ease-in-out infinite alternate;
     }
 
-    .mini-player.is-playing .mini-eq span:nth-child(2),
     .is-playing .mini-eq span:nth-child(2) {
       animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate;
     }
 
-    .mini-player.is-playing .mini-eq span:nth-child(3),
     .is-playing .mini-eq span:nth-child(3) {
       animation: eqBounce 0.7s ease-in-out 0.3s infinite alternate;
     }
@@ -642,8 +655,8 @@
     }
 
     .icon-btn {
-      min-width: 42px;
-      height: 42px;
+      min-width: 40px;
+      height: 40px;
       padding: 0 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -674,163 +687,108 @@
       border-top: 1px solid var(--border);
       overflow-x: auto;
       white-space: nowrap;
-      padding: 6px 18px;
+      padding: 7px 18px;
       gap: 18px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink-muted);
     }
 
+    /* Improved Mobile Drawer Navigation */
     .mobile-drawer {
       display: none;
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 14px 18px 18px;
-      max-height: calc(100dvh - 64px);
+      padding: 12px 16px 18px;
+      max-height: calc(100dvh - 61px);
       overflow-y: auto;
+      box-shadow: 0 18px 36px rgba(15, 18, 24, 0.14);
+    }
+
+    :root[data-theme="dark"] .mobile-drawer {
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
     .mobile-drawer.open {
       display: block;
+      animation: drawerSlideDown 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .mobile-drawer-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
+    @keyframes drawerSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .mobile-drawer-links a {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
+    .mobile-drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-link:hover,
+    .drawer-link:active {
+      background: var(--surface-subtle);
+      color: var(--cerise);
+    }
+
+    .drawer-link.active {
+      background: rgba(204, 46, 103, 0.08);
+      border-color: rgba(204, 46, 103, 0.24);
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .drawer-link.active {
+      background: rgba(235, 92, 144, 0.12);
+      border-color: rgba(235, 92, 144, 0.28);
+      color: var(--cerise-400);
+    }
+
+    .drawer-link-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 500;
-      background: var(--bg);
-      transition: border-color 0.15s ease;
-    }
-
-    .mobile-drawer-links a:hover {
-      border-color: var(--cerise);
-    }
-
-    /* Mobile Drawer Audio Widget */
-    .drawer-audio-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-    }
-
-    .drawer-audio-card.is-playing {
-      border-color: var(--cerise);
-    }
-
-    .drawer-audio-top {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding-bottom: 11px;
-      margin-bottom: 11px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-audio-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .drawer-audio-kicker {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--cerise);
-      margin-bottom: 2px;
-    }
-
-    .drawer-audio-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .drawer-audio-sub {
-      font-size: 12px;
       color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .drawer-track-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .drawer-track-btn {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .drawer-track-btn:hover {
-      border-color: var(--border-strong);
-    }
-
-    .drawer-track-btn.active {
-      border-color: var(--cerise-600);
-      background: var(--surface);
-      box-shadow: inset 3px 0 0 var(--cerise-700);
-    }
-
-    .drawer-track-ens {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      margin-bottom: 1px;
-    }
-
-    .drawer-track-btn.active .drawer-track-ens {
+    .drawer-link.active .drawer-link-meta {
       color: var(--cerise);
     }
 
-    .drawer-track-name {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .drawer-mvt-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 9px;
-      padding-top: 9px;
+    .drawer-footer-row {
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding-left: 4px;
+      padding-right: 4px;
     }
 
+    /* --- Main Layout & Typography --- */
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -963,19 +921,41 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, color 0.18s ease;
     }
 
-    .btn:hover {
+    .btn:not(.btn-primary):hover {
       background: var(--surface-subtle);
       border-color: var(--cerise);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(20, 24, 32, 0.06);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.985);
     }
 
     .btn-primary {
+      position: relative;
+      overflow: hidden;
       background: var(--cerise-btn-gradient);
       border-color: var(--cerise-700);
       color: #FFFFFF;
       box-shadow: 0 3px 12px rgba(204, 46, 103, 0.22);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(120%);
     }
 
     .btn-primary:hover {
@@ -983,10 +963,6 @@
       border-color: var(--cerise-800);
       transform: translateY(-1px);
       box-shadow: 0 6px 18px rgba(204, 46, 103, 0.32);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0);
     }
 
     .hero-media {
@@ -1006,6 +982,11 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-media-frame:hover img {
+      transform: scale(1.025);
     }
 
     .hero-caption {
@@ -1082,12 +1063,34 @@
     }
 
     .progress-fill {
+      position: relative;
+      overflow: hidden;
       height: 100%;
       width: 0%;
       background: var(--cerise-gradient);
       border-radius: 999px;
       box-shadow: 0 0 10px rgba(204, 46, 103, 0.28);
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: progressSheen 2.8s ease-in-out infinite;
+    }
+
+    @keyframes progressSheen {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      55%,
+      100% {
+        transform: translateX(160%);
+      }
     }
 
     .ensemble-stats {
@@ -1104,7 +1107,11 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-left: 3px solid var(--cerise);
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-box[data-filter-ens] {
+      cursor: pointer;
     }
 
     .stat-box:nth-child(1) {
@@ -1122,6 +1129,7 @@
     .stat-box:hover {
       border-color: rgba(204, 46, 103, 0.35);
       background: var(--surface-subtle);
+      transform: translateY(-2px);
     }
 
     .stat-num {
@@ -1155,12 +1163,13 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card:hover {
       border-color: rgba(204, 46, 103, 0.34);
       box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
     .card-accent-cerise {
@@ -1301,6 +1310,92 @@
       color: var(--ink-muted);
     }
 
+    /* Domestic Alternative Proof of Concept */
+    .alt-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .alt-metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .alt-metric-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .alt-metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .alt-metric-sub {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .alt-budget-card {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .alt-budget-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .alt-budget-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .alt-budget-cost {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cerise);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .alt-budget-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .alt-budget-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: block;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
     .case-list {
       border-top: 1px solid var(--border);
     }
@@ -1313,11 +1408,12 @@
       border-bottom: 1px solid var(--border);
       align-items: start;
       border-radius: var(--radius);
-      transition: background-color 0.16s ease;
+      transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .case-row:hover {
       background: var(--surface);
+      transform: translateX(3px);
     }
 
     .case-num {
@@ -1335,6 +1431,12 @@
       color: #FFFFFF;
       line-height: 1;
       margin-top: 2px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .case-row:hover .case-num {
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(204, 46, 103, 0.28);
     }
 
     .case-row:nth-child(1) .case-num {
@@ -1381,10 +1483,6 @@
       border-bottom-color: var(--cerise-600);
     }
 
-    .ensemble-card:nth-child(3) .ensemble-img-wrap {
-      border-bottom-color: var(--cerise-400);
-    }
-
     .ensemble-card img {
       width: 100%;
       height: 100%;
@@ -1415,6 +1513,12 @@
       padding: 24px;
       box-shadow: var(--shadow-md);
       overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .listening-room.is-playing {
+      border-color: rgba(204, 46, 103, 0.45);
+      box-shadow: 0 10px 30px rgba(204, 46, 103, 0.11);
     }
 
     .listening-room::before {
@@ -1445,12 +1549,13 @@
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, color 0.18s ease;
     }
 
     .work-tab:hover:not(.active) {
       border-color: var(--cerise);
       background: var(--surface-subtle);
+      transform: translateY(-1px);
     }
 
     .work-tab.active {
@@ -1543,13 +1648,18 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .step-circle:hover {
       border-color: var(--cerise-600);
       background: var(--surface-subtle);
       color: var(--cerise-700);
+      transform: scale(1.07);
+    }
+
+    .step-circle:active {
+      transform: scale(0.94);
     }
 
     .play-circle {
@@ -1565,13 +1675,31 @@
       cursor: pointer;
       flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(204, 46, 103, 0.28);
-      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+      transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
 
     .play-circle:hover {
       background: var(--cerise-hover);
       transform: scale(1.05);
       box-shadow: 0 5px 16px rgba(204, 46, 103, 0.34);
+    }
+
+    .play-circle.is-playing {
+      animation: playPulse 2s ease-out infinite;
+    }
+
+    @keyframes playPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.42), 0 4px 14px rgba(204, 46, 103, 0.28);
+      }
+
+      70% {
+        box-shadow: 0 0 0 11px rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
+      }
     }
 
     .scrubber-wrap {
@@ -1651,12 +1779,13 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .mvt-btn:hover {
+    .mvt-btn:hover:not(.active) {
       border-color: var(--cerise);
       background: var(--surface-subtle);
+      transform: translateY(-1px);
     }
 
     .mvt-btn.active {
@@ -1680,23 +1809,6 @@
       border-left: 4px solid var(--cerise-700);
       margin-bottom: 20px;
       font-size: 14.5px;
-    }
-
-    .privacy-banner details {
-      margin-top: 8px;
-    }
-
-    .privacy-banner summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--cerise);
-      font-size: 13.5px;
-    }
-
-    .privacy-banner details p {
-      margin: 8px 0 0;
-      font-size: 14px;
-      color: var(--ink-muted);
     }
 
     .wall-status-bar {
@@ -1740,6 +1852,14 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    .cycle-table tbody tr {
+      transition: background-color 0.18s ease;
+    }
+
+    .cycle-table tbody tr:hover {
       background: var(--surface-subtle);
     }
 
@@ -1811,7 +1931,21 @@
       border-left: 3px solid var(--cerise);
       border-radius: var(--radius);
       padding: 14px 16px;
+      animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--item-delay, 0ms);
       transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .supporter-item[data-ensemble="orchestra"] {
@@ -1861,72 +1995,52 @@
       color: var(--ink-muted);
     }
 
+    /* --- Timeline Grid (Completed Steps Greyed Out) --- */
     .timeline-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
-    .timeline-grid .card:nth-child(1) {
-      border-top: 3.5px solid var(--cerise-900);
+    .timeline-grid .card.step-done {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      border-top: 3px solid var(--border-strong);
+      opacity: 0.62;
+      box-shadow: none;
     }
 
-    .timeline-grid .card:nth-child(2) {
-      border-top: 3.5px solid var(--cerise-700);
+    .timeline-grid .card.step-done:hover {
+      opacity: 0.78;
+      transform: none;
+      box-shadow: none;
+      border-color: var(--border-strong);
     }
 
-    .timeline-grid .card:nth-child(3) {
-      border-top: 3.5px solid var(--cerise-500);
+    .timeline-grid .card.step-done .card-kicker {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--ink-muted);
     }
 
-    .timeline-grid .card:nth-child(4) {
-      border-top: 3.5px solid var(--cerise-400);
+    .timeline-grid .card.step-done h3 {
+      color: var(--ink-muted);
     }
 
-    .timeline-grid .card:nth-child(1) .card-kicker {
-      border-color: var(--cerise-900);
-      color: var(--cerise-900);
-    }
-
-    .timeline-grid .card:nth-child(2) .card-kicker {
-      border-color: var(--cerise-700);
-      color: var(--cerise-700);
-    }
-
-    .timeline-grid .card:nth-child(3) .card-kicker {
-      border-color: var(--cerise-600);
-      color: var(--cerise-600);
-    }
-
-    .timeline-grid .card:nth-child(4) .card-kicker {
-      border-color: var(--cerise-400);
-      color: var(--cerise-600);
-    }
-
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(1) .card-kicker {
-      border-color: var(--cerise-800);
-      color: var(--cerise-400);
-    }
-
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(2) .card-kicker {
-      border-color: var(--cerise-700);
-      color: var(--cerise-500);
-    }
-
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(3) .card-kicker {
-      border-color: var(--cerise-600);
-      color: var(--cerise-500);
-    }
-
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(4) .card-kicker {
-      border-color: var(--cerise-400);
-      color: var(--cerise-400);
-    }
-
-    .card.step-active {
+    .timeline-grid .card.step-active {
+      border-top: 3.5px solid var(--cerise-600);
       border-color: var(--cerise-600);
       background: var(--surface);
       box-shadow: var(--shadow-md);
+    }
+
+    .timeline-grid .card.step-active .card-kicker {
+      border-color: var(--cerise-600);
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .timeline-grid .card.step-active .card-kicker {
+      color: var(--cerise-400);
     }
 
     .faq-list {
@@ -1997,6 +2111,22 @@
       font-size: 15px;
     }
 
+    details.faq-item[open] p {
+      animation: faqReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes faqReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .site-footer {
       position: relative;
       background: var(--surface);
@@ -2058,10 +2188,6 @@
     :root[data-theme="dark"] .footer-wordmark {
       filter: none;
       opacity: 0.95;
-    }
-
-    .footer-brand-link:hover .footer-wordmark {
-      opacity: 1;
     }
 
     .footer-tagline {
@@ -2218,9 +2344,22 @@
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(15, 18, 24, 0.24);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 120;
       white-space: nowrap;
+    }
+
+    .toast::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cerise-400);
+      flex-shrink: 0;
     }
 
     .toast.show {
@@ -2231,193 +2370,6 @@
     .print-only-header,
     .print-only-footer {
       display: none;
-    }
-
-    /* --- Smooth Animations & Tactile Enhancements --- */
-    .site-header {
-      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .site-header.is-scrolled {
-      box-shadow: 0 6px 24px rgba(15, 18, 24, 0.07);
-    }
-
-    :root[data-theme="dark"] .site-header.is-scrolled {
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-    }
-
-    .desktop-nav a {
-      position: relative;
-    }
-
-    .desktop-nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--cerise);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .desktop-nav a:hover::after,
-    .desktop-nav a.active::after {
-      transform: scaleX(1);
-    }
-
-    .btn {
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, color 0.18s ease;
-    }
-
-    .btn:not(.btn-primary):hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(20, 24, 32, 0.06);
-    }
-
-    .btn:active {
-      transform: translateY(0) scale(0.985);
-    }
-
-    .card {
-      transition: border-color 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-    }
-
-    .stat-box {
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .stat-box:hover {
-      transform: translateY(-2px);
-    }
-
-    .case-row {
-      transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .case-row:hover {
-      transform: translateX(3px);
-    }
-
-    .hero-media img {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hero-media-frame:hover img {
-      transform: scale(1.025);
-    }
-
-    .progress-fill {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
-      transform: translateX(-100%);
-      animation: progressSheen 2.8s ease-in-out infinite;
-    }
-
-    @keyframes progressSheen {
-      0% {
-        transform: translateX(-100%);
-      }
-
-      55%,
-      100% {
-        transform: translateX(160%);
-      }
-    }
-
-    .play-circle {
-      transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-    }
-
-    .play-circle.is-playing {
-      animation: playPulse 2s ease-out infinite;
-    }
-
-    @keyframes playPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.42), 0 4px 14px rgba(204, 46, 103, 0.28);
-      }
-
-      70% {
-        box-shadow: 0 0 0 11px rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
-      }
-    }
-
-    .work-tab,
-    .mvt-btn {
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, color 0.18s ease;
-    }
-
-    .work-tab:hover:not(.active),
-    .mvt-btn:hover:not(.active) {
-      transform: translateY(-1px);
-    }
-
-    details.faq-item[open] p {
-      animation: faqReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes faqReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .mobile-drawer.open {
-      animation: drawerSlideDown 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes drawerSlideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .supporter-item {
-      animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--item-delay, 0ms);
-    }
-
-    @keyframes cardFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -2632,7 +2584,7 @@
       gap: 10px;
       cursor: pointer;
       text-align: left;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .custom-select-option:hover,
@@ -2690,76 +2642,6 @@
     .custom-select-option.is-selected .custom-select-check {
       opacity: 1;
       transform: scale(1);
-    }
-
-    .brand-link:hover .brand-wordmark {
-      opacity: 1;
-      transform: translateY(-0.5px);
-    }
-
-    .stat-box[data-filter-ens] {
-      cursor: pointer;
-    }
-
-    .stat-box[data-filter-ens]:active {
-      transform: translateY(0) scale(0.985);
-    }
-
-    .btn-primary {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
-      transform: translateX(-120%);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .btn-primary:hover::after {
-      transform: translateX(120%);
-    }
-
-    .case-num {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-    }
-
-    .case-row:hover .case-num {
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(204, 46, 103, 0.28);
-    }
-
-    .cycle-table tbody tr {
-      transition: background-color 0.18s ease;
-    }
-
-    .cycle-table tbody tr:hover {
-      background: var(--surface-subtle);
-    }
-
-    .step-circle {
-      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .step-circle:hover {
-      transform: scale(1.07);
-    }
-
-    .step-circle:active {
-      transform: scale(0.94);
-    }
-
-    .listening-room {
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .listening-room.is-playing {
-      border-color: rgba(204, 46, 103, 0.45);
-      box-shadow: 0 10px 30px rgba(204, 46, 103, 0.11);
     }
 
     .track-swap-anim {
@@ -2835,34 +2717,6 @@
       transform: translateY(-3px);
     }
 
-    .toast {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 12px 28px rgba(15, 18, 24, 0.24);
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .toast::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cerise-400);
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 640px) {
-      .custom-select {
-        flex: 1;
-        min-width: 180px;
-      }
-
-      .custom-select-menu {
-        min-width: 100%;
-      }
-    }
-
     @media (max-width: 1024px) {
       .desktop-nav {
         display: none;
@@ -2883,7 +2737,8 @@
       }
 
       .grid-3,
-      .timeline-grid {
+      .timeline-grid,
+      .alt-budget-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -2992,11 +2847,11 @@
       .header-inner {
         padding-left: max(14px, env(safe-area-inset-left, 14px));
         padding-right: max(14px, env(safe-area-inset-right, 14px));
-        gap: 8px;
+        gap: 6px;
       }
 
       .brand-wordmark {
-        height: 19px;
+        height: 18px;
       }
 
       .header-controls {
@@ -3004,33 +2859,33 @@
       }
 
       .mini-player {
-        height: 40px;
+        height: 38px;
         padding: 3px;
         gap: 2px;
       }
 
       .mini-play-btn {
-        width: 32px;
-        height: 32px;
+        width: 30px;
+        height: 30px;
       }
 
       .mini-picker-btn {
-        height: 32px;
-        padding: 0 8px 0 6px;
-        gap: 5px;
+        height: 30px;
+        padding: 0 7px 0 5px;
+        gap: 4px;
       }
 
       .track-popover {
         position: fixed;
-        top: calc(58px + env(safe-area-inset-top, 0px));
+        top: calc(56px + env(safe-area-inset-top, 0px));
         left: 12px;
         right: 12px;
         width: auto;
       }
 
       .icon-btn {
-        height: 40px;
-        min-width: 40px;
+        height: 38px;
+        min-width: 38px;
         padding: 0 11px;
       }
 
@@ -3063,7 +2918,9 @@
         grid-column: 1 / -1;
       }
 
-      .ensemble-stats {
+      .ensemble-stats,
+      .alt-summary-strip,
+      .alt-budget-grid {
         grid-template-columns: 1fr;
       }
 
@@ -3080,6 +2937,15 @@
 
       .status-panel {
         padding: 22px 18px;
+      }
+
+      .custom-select {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .custom-select-menu {
+        min-width: 100%;
       }
 
       .mobile-float-bar {
@@ -3110,11 +2976,11 @@
 
       #theme-toggle {
         padding: 0;
-        width: 40px;
+        width: 38px;
       }
 
       .brand-wordmark {
-        height: 17px;
+        height: 16px;
       }
     }
 
@@ -3257,6 +3123,8 @@
       .status-panel,
       .case-row,
       .ensemble-card,
+      .alt-metric,
+      .alt-budget-card,
       details.faq-item {
         border: 0.75pt solid #000000 !important;
         padding: 10pt !important;
@@ -3289,6 +3157,7 @@
       <nav class="desktop-nav" aria-label="Primary sections">
         <a href="#status">Status</a>
         <a href="#context">Context</a>
+        <a href="#alternative">UK Alternative</a>
         <a href="#case">The Case</a>
         <a href="#ensembles">Ensembles</a>
         <a href="#programme">Music</a>
@@ -3335,7 +3204,7 @@
         </button>
 
         <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false"
-          aria-controls="mobile-drawer" aria-label="Open menu">
+          aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg id="mobile-menu-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -3350,44 +3219,52 @@
     <nav class="tablet-subnav" aria-label="Tablet sections">
       <a href="#status">Meeting Update</a>
       <a href="#context">Context</a>
+      <a href="#alternative">UK Alternative</a>
       <a href="#case">The Case</a>
       <a href="#ensembles">Ensembles</a>
       <a href="#programme">Programme Audio</a>
       <a href="#wall">Supporter Wall</a>
-      <a href="#faq">FAQ</a>
+      <a href="#faq">Timeline &amp; FAQ</a>
     </nav>
 
     <div class="mobile-drawer" id="mobile-drawer">
-      <div class="mobile-drawer-links">
-        <a href="#status" class="drawer-link">Meeting Update</a>
-        <a href="#context" class="drawer-link">Context</a>
-        <a href="#case" class="drawer-link">The Case</a>
-        <a href="#ensembles" class="drawer-link">Ensembles</a>
-        <a href="#programme" class="drawer-link">Programme Audio</a>
-        <a href="#wall" class="drawer-link">Supporter Wall</a>
-        <a href="#faq" class="drawer-link">FAQ</a>
-      </div>
-
-      <div class="drawer-audio-card" id="drawer-audio-card">
-        <div class="drawer-audio-top">
-          <button type="button" class="mini-play-btn" id="drawer-play-btn"
-            aria-label="Play or pause programme recording" style="width:38px; height:38px;">
-            <svg id="drawer-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
-              aria-hidden="true">
-              <polygon points="6,4 20,12 6,20"></polygon>
-            </svg>
-          </button>
-          <div class="drawer-audio-meta">
-            <div class="drawer-audio-kicker">
-              <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span id="drawer-audio-ens">Symphony Orchestra</span>
-            </div>
-            <div class="drawer-audio-title" id="drawer-audio-title">Schumann — Symphony No. 3</div>
-            <div class="drawer-audio-sub" id="drawer-audio-sub">I. Lebhaft</div>
-          </div>
-        </div>
-        <div class="drawer-track-grid" id="drawer-track-grid"></div>
-        <div class="drawer-mvt-row" id="drawer-mvt-row"></div>
+      <nav class="mobile-drawer-list" aria-label="Mobile sections">
+        <a href="#status" class="drawer-link">
+          <span>Meeting Update</span>
+          <span class="drawer-link-meta">Current</span>
+        </a>
+        <a href="#context" class="drawer-link">
+          <span>Background &amp; Context</span>
+          <span class="drawer-link-meta">16 Nov</span>
+        </a>
+        <a href="#alternative" class="drawer-link">
+          <span>UK Domestic Alternative</span>
+          <span class="drawer-link-meta">Proof of Concept</span>
+        </a>
+        <a href="#case" class="drawer-link">
+          <span>The Case for 2027</span>
+          <span class="drawer-link-meta">01–03</span>
+        </a>
+        <a href="#ensembles" class="drawer-link">
+          <span>Ensembles</span>
+          <span class="drawer-link-meta">Orch &amp; Choir</span>
+        </a>
+        <a href="#programme" class="drawer-link">
+          <span>Programme Audio</span>
+          <span class="drawer-link-meta">Schumann &amp; Faur&eacute;</span>
+        </a>
+        <a href="#wall" class="drawer-link">
+          <span>Verified Supporters</span>
+          <span class="drawer-link-meta" id="drawer-sig-count">Archive</span>
+        </a>
+        <a href="#faq" class="drawer-link">
+          <span>Timeline &amp; FAQ</span>
+          <span class="drawer-link-meta">Step 04</span>
+        </a>
+      </nav>
+      <div class="drawer-footer-row">
+        <span>Signatures closed</span>
+        <a href="mailto:savethetour@gmail.com" style="color:var(--cerise); font-weight:600;">savethetour@gmail.com</a>
       </div>
     </div>
   </header>
@@ -3402,12 +3279,14 @@
       <h1>Save the Summer 2027 Germany Music Tour</h1>
       <p class="lead">
         Thank you to every musician who signed. We have now met with the Head and the Senior Deputy Head to present the
-        petition and our 2027 &rarr; 2029 proposal, and we are currently awaiting their follow-up.
+        petition, our 2027 &rarr; 2029 biennial proposal, and a domestic weekend tour proof of concept, and we are
+        currently awaiting their follow-up.
       </p>
 
       <div class="quick-actions">
         <a href="#status" class="btn btn-primary">Read Meeting Update</a>
-        <a href="#wall" class="btn">View Final Supporters</a>
+        <a href="#alternative" class="btn">UK Tour Alternative</a>
+        <a href="#wall" class="btn">Supporter Wall</a>
         <button type="button" class="btn" id="copy-link-btn">Copy Link</button>
         <button type="button" class="btn" id="print-dossier-btn">Print / Save PDF</button>
       </div>
@@ -3465,17 +3344,20 @@
         <div class="status-panel-grid">
           <div class="status-summary">
             <p>
-              Representatives from Symphony Orchestra and Chapel Choir met with <strong>the Head, Mr Windsor</strong>,
+              Three Upper Sixth pupils representing Abingdon Musicians met with <strong>the Head, Mr Windsor</strong>,
               and <strong>the Senior Deputy Head</strong> to present the verified student signatures alongside our
               compromise proposal to honour Summer 2027 and begin the biennial cycle from 2027 to 2029.
             </p>
             <p>
-              During the meeting, they listened carefully to the points raised by three Upper Sixth pupils on behalf of all Abingdon Musicians,
-              and said they will <strong>reflect on and discuss the proposal</strong> before following up with us.
+              Alongside the Germany 2027 &rarr; 2029 schedule, a <a href="#alternative"
+                style="color:var(--cerise); font-weight:600; text-decoration:underline;">3-day UK weekend tour
+                proof of concept</a> (Liverpool &amp; Manchester) was also put forward in case an overseas trip
+              remains impossible in 2027.
             </p>
             <p>
-              While Senior Leadership considers the matter, we are pausing active campaigning and keeping this page
-              online as a record of our case, programme, and verified supporter wall.
+              They listened carefully to the points raised and confirmed they will <strong>reflect on and discuss the
+                proposals</strong> before following up with us. While Senior Leadership considers the matter, active
+              campaigning is paused.
             </p>
           </div>
 
@@ -3577,6 +3459,124 @@
       </div>
     </section>
 
+    <section id="alternative">
+      <p class="eyebrow">Fallback Proof of Concept</p>
+      <h2>Proposed 3-Day Domestic Tour (Liverpool &amp; Manchester)</h2>
+      <p class="lead">
+        Alongside our primary request to honour Germany in Summer 2027, a rough proof-of-concept proposal for a compact
+        Friday&ndash;Sunday UK weekend tour was also put forward to show how students could still tour in 2027 with far
+        lower cost and administrative overhead.
+      </p>
+
+      <div class="alt-summary-strip">
+        <div class="alt-metric">
+          <span class="alt-metric-label">Format &amp; Duration</span>
+          <span class="alt-metric-val">3 Days, 2 Nights (Fri&ndash;Sun)</span>
+          <span class="alt-metric-sub">Single central Liverpool base; zero weekday lessons missed</span>
+        </div>
+        <div class="alt-metric">
+          <span class="alt-metric-label">Musical Theme</span>
+          <span class="alt-metric-val">Cologne Twin-City Link</span>
+          <span class="alt-metric-sub">Liverpool (twinned with Cologne) + Manchester jazz &amp; RNCM day trip</span>
+        </div>
+        <div class="alt-metric">
+          <span class="alt-metric-label">Rough Cost Estimate</span>
+          <span class="alt-metric-val">&pound;170 &ndash; &pound;255 per pupil</span>
+          <span class="alt-metric-sub">AI-assisted estimate based on ~100 participants</span>
+        </div>
+      </div>
+
+      <div class="cycle-table-wrap" role="region" aria-label="Proposed 3-day Liverpool and Manchester itinerary">
+        <table class="cycle-table">
+          <thead>
+            <tr>
+              <th>Day &amp; Time</th>
+              <th>Location</th>
+              <th>Ensembles</th>
+              <th>Proposed Activity / Venue Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Day &amp; Time">Friday &middot; Morning</td>
+              <td data-label="Location">Abingdon &rarr; Liverpool</td>
+              <td data-label="Ensembles">All Ensembles</td>
+              <td data-label="Proposed Activity">Coach transfer from Abingdon to Liverpool; check into central
+                accommodation</td>
+            </tr>
+            <tr>
+              <td data-label="Day &amp; Time">Friday &middot; Late Afternoon</td>
+              <td data-label="Location">Liverpool</td>
+              <td data-label="Ensembles">Chapel Choir</td>
+              <td data-label="Proposed Activity">Sing Evensong at a local church or cathedral</td>
+            </tr>
+            <tr>
+              <td data-label="Day &amp; Time">Friday &middot; Evening</td>
+              <td data-label="Location">Liverpool</td>
+              <td data-label="Ensembles">Symphony Orchestra</td>
+              <td data-label="Proposed Activity">Evening concert at a local hall (e.g. Liverpool Parish Church)</td>
+            </tr>
+            <tr>
+              <td data-label="Day &amp; Time">Saturday &middot; Morning &amp; Lunch</td>
+              <td data-label="Location">Manchester (Day Trip)</td>
+              <td data-label="Ensembles">All &middot; Big Band</td>
+              <td data-label="Proposed Activity">Short coach transfer to Manchester; lunchtime outdoor jazz set by Big
+                Band (e.g. Piccadilly Gardens)</td>
+            </tr>
+            <tr class="row-highlight">
+              <td data-label="Day &amp; Time">Saturday &middot; Evening</td>
+              <td data-label="Location">Manchester</td>
+              <td data-label="Ensembles">Big Band &amp; Symphony Orchestra</td>
+              <td data-label="Proposed Activity">Joint evening concert at a local venue (e.g. Royal Northern College of
+                Music)</td>
+            </tr>
+            <tr>
+              <td data-label="Day &amp; Time">Sunday &middot; Morning &amp; Afternoon</td>
+              <td data-label="Location">Liverpool &rarr; Abingdon</td>
+              <td data-label="Ensembles">Chapel Choir &rarr; All</td>
+              <td data-label="Proposed Activity">Chapel Choir sings Sunday morning Eucharist, followed by afternoon
+                coach return to Abingdon</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alt-budget-card">
+        <span class="card-kicker">Indicative Breakdown &middot; 100 Pupils</span>
+        <h3>Rough Per-Person Cost Estimate</h3>
+        <p style="margin:0; font-size:14px; color:var(--ink-muted);">
+          Generated as a rough order-of-magnitude illustration to demonstrate financial feasibility compared with an
+          overseas tour:
+        </p>
+        <div class="alt-budget-grid">
+          <div class="alt-budget-item">
+            <span class="alt-budget-cost">&pound;50 &ndash; &pound;75</span>
+            <span class="alt-budget-name">Accommodation</span>
+            <span class="alt-budget-note">2 nights at a central youth hostel (e.g. YHA Liverpool) in shared dorms,
+              typically including breakfast.</span>
+          </div>
+          <div class="alt-budget-item">
+            <span class="alt-budget-cost">&pound;45 &ndash; &pound;65</span>
+            <span class="alt-budget-name">Coach Transport</span>
+            <span class="alt-budget-note">Two 50-seater coaches for 3 days (Abingdon&ndash;Liverpool, Saturday
+              Manchester trip, return, and driver accommodation).</span>
+          </div>
+          <div class="alt-budget-item">
+            <span class="alt-budget-cost">&pound;60 &ndash; &pound;90</span>
+            <span class="alt-budget-name">Food &amp; Meals</span>
+            <span class="alt-budget-note">Approx. &pound;20&ndash;&pound;30 per day for lunches and dinners alongside
+              hostel breakfast.</span>
+          </div>
+          <div class="alt-budget-item">
+            <span class="alt-budget-cost">&pound;15 &ndash; &pound;25</span>
+            <span class="alt-budget-name">Venues &amp; Logistics</span>
+            <span class="alt-budget-note">Buffer for church donations, venue hire, and a transit van for large Big
+              Band / orchestral percussion.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="case">
       <p class="eyebrow">The Case</p>
       <h2>Why 2027, Not 2028</h2>
@@ -3613,8 +3613,7 @@
           <div>
             <h3>Easing Organiser Workload Through Practical Support</h3>
             <p>
-              Whilst the Music department is in charge of concerts, external specialist tour operators handle transport,
-              venues, accommodation, and risk-assessment logistics, and Sixth Form pupils can assist with repertoire
+              Whilst the Music department is in charge of concerts, Sixth Form pupils can assist with repertoire
               packs, stage management, and tour administration under staff supervision.
             </p>
           </div>
@@ -3855,29 +3854,29 @@
       <h2>Timeline &amp; FAQ</h2>
 
       <div class="timeline-grid" style="margin-bottom:32px;">
-        <div class="card">
-          <span class="card-kicker">Step 01 &middot; Done</span>
+        <div class="card step-done">
+          <span class="card-kicker">Step 01 &middot; Completed</span>
           <h3>Signatures Gathered</h3>
           <p style="margin:0; font-size:14px; color:var(--ink-muted);">Collected verified pupil signatures across
             Symphony Orchestra and Chapel Choir.</p>
         </div>
-        <div class="card">
-          <span class="card-kicker card-kicker-deep">Step 02 &middot; Done</span>
+        <div class="card step-done">
+          <span class="card-kicker">Step 02 &middot; Completed</span>
           <h3>Parent Follow-Up</h3>
           <p style="margin:0; font-size:14px; color:var(--ink-muted);">Families who submitted expressions of interest
             followed up via the Head's Office.</p>
         </div>
-        <div class="card">
-          <span class="card-kicker">Step 03 &middot; Done</span>
+        <div class="card step-done">
+          <span class="card-kicker">Step 03 &middot; Completed</span>
           <h3>Leadership Meeting</h3>
           <p style="margin:0; font-size:14px; color:var(--ink-muted);">Met with the Head and Senior Deputy Head to
-            present the petition and 2027 &rarr; 2029 proposal.</p>
+            present the petition, 2027 &rarr; 2029 schedule, and UK alternative.</p>
         </div>
         <div class="card step-active">
-          <span class="card-kicker card-kicker-deep">Step 04 &middot; Current</span>
+          <span class="card-kicker">Step 04 &middot; Current</span>
           <h3>Awaiting Outcome</h3>
           <p style="margin:0; font-size:14px; color:var(--ink-muted);">Senior Leadership is reflecting on and discussing
-            the proposal before following up.</p>
+            the proposals before following up.</p>
         </div>
       </div>
 
@@ -3891,9 +3890,10 @@
 
         <details class="faq-item">
           <summary>What happened in the meeting with the Head and Senior Deputy Head? <span>+</span></summary>
-          <p>We shared the strength of pupil support across Symphony Orchestra and Chapel Choir and outlined our
-            compromise proposal to honour Summer 2027 before moving to a 2027 &rarr; 2029 biennial rhythm. They gave us
-            a fair hearing and noted they would reflect on and discuss the points raised before following up.</p>
+          <p>We shared the strength of pupil support across Symphony Orchestra and Chapel Choir, outlined our
+            compromise proposal to honour Summer 2027 before moving to a 2027 &rarr; 2029 biennial rhythm, and shared a
+            proof of concept for a 3-day Liverpool &amp; Manchester weekend tour. They gave us a fair hearing and noted
+            they would reflect on and discuss the points raised before following up.</p>
         </details>
 
         <details class="faq-item">
@@ -3938,6 +3938,7 @@
             <ul class="footer-nav-list">
               <li><a href="#status">Meeting Update</a></li>
               <li><a href="#context">Context</a></li>
+              <li><a href="#alternative">UK Alternative</a></li>
               <li><a href="#case">The Case</a></li>
               <li><a href="#ensembles">Ensembles</a></li>
             </ul>
@@ -3954,7 +3955,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-disclaimer">Independent student campaign, not affiliated with Abingdon School.</p>
+        <p class="footer-disclaimer">Independent student campaign, not affiliated with any School.</p>
         <a href="#top" class="back-to-top-link">Back to top <span class="top-arrow" aria-hidden="true">&uarr;</span></a>
       </div>
     </div>
@@ -4051,7 +4052,7 @@
     const MENU_CLOSE_SVG = '<line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>';
 
     function closeMobileDrawer() {
-      if (mobileDrawer.classList.contains("open")) {
+      if (mobileDrawer && mobileDrawer.classList.contains("open")) {
         mobileDrawer.classList.remove("open");
         mobileMenuBtn.setAttribute("aria-expanded", "false");
         if (mobileMenuText) mobileMenuText.textContent = "Menu";
@@ -4059,7 +4060,8 @@
       }
     }
 
-    mobileMenuBtn.addEventListener("click", () => {
+    mobileMenuBtn.addEventListener("click", e => {
+      e.stopPropagation();
       closeTrackPopover();
       const isOpen = mobileDrawer.classList.toggle("open");
       mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
@@ -4104,7 +4106,7 @@
         statusObs.observe(statusSection);
       }
 
-      const navLinks = document.querySelectorAll(".desktop-nav a, .tablet-subnav a");
+      const navLinks = document.querySelectorAll(".desktop-nav a, .tablet-subnav a, .drawer-link");
       const trackedSections = document.querySelectorAll("main section[id]");
       const navObs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -4209,14 +4211,6 @@
     const popoverTrackList = document.getElementById("popover-track-list");
     const popoverMvtsWrap = document.getElementById("popover-mvts-wrap");
     const popoverMvtStrip = document.getElementById("popover-mvt-strip");
-    const drawerAudioCard = document.getElementById("drawer-audio-card");
-    const drawerPlayBtn = document.getElementById("drawer-play-btn");
-    const drawerPlayIcon = document.getElementById("drawer-play-icon");
-    const drawerAudioEns = document.getElementById("drawer-audio-ens");
-    const drawerAudioTitle = document.getElementById("drawer-audio-title");
-    const drawerAudioSub = document.getElementById("drawer-audio-sub");
-    const drawerTrackGrid = document.getElementById("drawer-track-grid");
-    const drawerMvtRow = document.getElementById("drawer-mvt-row");
     const mainPlayBtn = document.getElementById("main-play-btn");
     const mainPlayIcon = document.getElementById("main-play-icon");
     const miniPlayBtn = document.getElementById("mini-play-btn");
@@ -4265,6 +4259,9 @@
       if (miniPlayerWrap && !miniPlayerWrap.contains(e.target)) {
         closeTrackPopover();
       }
+      if (siteHeader && !siteHeader.contains(e.target)) {
+        closeMobileDrawer();
+      }
     });
 
     document.addEventListener("keydown", e => {
@@ -4286,7 +4283,6 @@
       const work = PROGRAMME_WORKS[currentWorkIdx];
       mainPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       miniPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
-      if (drawerPlayIcon) drawerPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       if (floatPlayIcon) floatPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       mainPlayBtn.setAttribute("aria-label", playing ? "Pause selected movement" : "Play selected movement");
       miniPlayBtn.setAttribute("aria-label", playing ? "Pause programme recording" : "Play programme recording");
@@ -4294,7 +4290,6 @@
       miniPlayer.classList.toggle("is-playing", playing);
       const listeningRoom = document.querySelector(".listening-room");
       if (listeningRoom) listeningRoom.classList.toggle("is-playing", playing);
-      if (drawerAudioCard) drawerAudioCard.classList.toggle("is-playing", playing);
       if (mobileFloatPlay) mobileFloatPlay.classList.toggle("is-playing", playing);
       if (floatPlayLabel) floatPlayLabel.textContent = (playing ? "Pause · " : "Play · ") + work.shortName;
       if ("mediaSession" in navigator) {
@@ -4353,42 +4348,6 @@
           });
         } else {
           popoverMvtsWrap.style.display = "none";
-        }
-      }
-
-      if (drawerAudioEns) drawerAudioEns.textContent = activeWork.ensemble;
-      if (drawerAudioTitle) drawerAudioTitle.textContent = `${activeWork.composer} — ${activeWork.shortTitle}`;
-      if (drawerAudioSub) drawerAudioSub.textContent = activeMvt.label;
-
-      if (drawerTrackGrid) {
-        drawerTrackGrid.innerHTML = "";
-        PROGRAMME_WORKS.forEach((w, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "drawer-track-btn" + (idx === workIdx ? " active" : "");
-          btn.innerHTML = `
-            <span class="drawer-track-ens">${w.ensemble}</span>
-            <span class="drawer-track-name">${w.shortName}</span>
-          `;
-          btn.addEventListener("click", () => loadTrack(idx, 0, true));
-          drawerTrackGrid.appendChild(btn);
-        });
-      }
-
-      if (drawerMvtRow) {
-        if (activeWork.movements.length > 1) {
-          drawerMvtRow.style.display = "flex";
-          drawerMvtRow.innerHTML = "";
-          activeWork.movements.forEach((m, idx) => {
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "popover-mvt-chip" + (idx === mvtIdx ? " active" : "");
-            chip.textContent = m.label;
-            chip.addEventListener("click", () => loadTrack(workIdx, idx, true));
-            drawerMvtRow.appendChild(chip);
-          });
-        } else {
-          drawerMvtRow.style.display = "none";
         }
       }
     }
@@ -4649,7 +4608,6 @@
     document.getElementById("next-track-btn").addEventListener("click", () => stepTrack(1));
     mainPlayBtn.addEventListener("click", togglePlayPause);
     miniPlayBtn.addEventListener("click", togglePlayPause);
-    if (drawerPlayBtn) drawerPlayBtn.addEventListener("click", togglePlayPause);
     mobileFloatPlay.addEventListener("click", togglePlayPause);
 
     document.querySelectorAll(".work-tab[data-work]").forEach(btn => {
@@ -4761,6 +4719,11 @@
       const rawPct = Math.round((total / SIGNATURE_GOAL) * 100);
       const barPct = Math.min(100, rawPct);
       const pctWrap = document.getElementById("progress-pct-wrap");
+      const drawerSigCount = document.getElementById("drawer-sig-count");
+
+      if (drawerSigCount && total > 0) {
+        drawerSigCount.textContent = total + " signed";
+      }
 
       animateNumber("total-count", total, 520);
       if (total >= SIGNATURE_GOAL) {
@@ -5082,6 +5045,8 @@
         ".status-panel",
         ".grid-2 .card",
         ".cycle-table-wrap",
+        ".alt-summary-strip",
+        ".alt-budget-card",
         ".case-row",
         ".ensemble-card",
         ".listening-room",
