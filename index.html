@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Save the 2027 Germany Music Tour</title>
-  <meta name="description" content="A student-led petition asking Senior Leadership to reinstate the Summer 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir." />
+  <title>Save the 2027 Germany Music Tour — Campaign Update</title>
+  <meta name="description"
+    content="Campaign update: Signatures are now closed following our meeting with the Head and Senior Deputy Head regarding the Summer 2027 Germany Music Tour." />
   <link rel="canonical" href="https://savethetour.de/" />
 
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -17,8 +19,9 @@
   <meta property="og:site_name" content="Save the 2027 Germany Music Tour" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://savethetour.de/" />
-  <meta property="og:title" content="Save the 2027 Germany Music Tour" />
-  <meta property="og:description" content="A petition asking Senior Leadership to reinstate the Summer 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir." />
+  <meta property="og:title" content="Save the 2027 Germany Music Tour — Campaign Update" />
+  <meta property="og:description"
+    content="Signatures are now closed following our meeting with the Head and Senior Deputy Head. Awaiting Senior Leadership's follow-up." />
   <meta property="og:image" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:secure_url" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -27,14 +30,17 @@
   <meta property="og:image:alt" content="Cologne Cathedral" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Save the 2027 Germany Music Tour" />
-  <meta name="twitter:description" content="Petition for Abingdon's Symphony Orchestra and Chapel Choir." />
+  <meta name="twitter:title" content="Save the 2027 Germany Music Tour — Campaign Update" />
+  <meta name="twitter:description"
+    content="Signatures are closed following our meeting with the Head and Senior Deputy Head. Awaiting follow-up." />
   <meta name="twitter:image" content="https://savethetour.de/cathedral.jpg" />
   <meta name="twitter:image:alt" content="Cologne Cathedral" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Fira+Code:wght@400;500;600&family=Lato:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Fira+Code:wght@400;500;600&family=Lato:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet" />
 
   <style>
     :root {
@@ -90,7 +96,9 @@
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -105,7 +113,10 @@
       html {
         scroll-behavior: auto;
       }
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
@@ -196,7 +207,10 @@
       text-decoration: none;
     }
 
-    button, input, select, textarea {
+    button,
+    input,
+    select,
+    textarea {
       font-family: var(--font-sans);
       color: inherit;
     }
@@ -413,18 +427,25 @@
     .is-playing .mini-eq span:nth-child(1) {
       animation: eqBounce 0.65s ease-in-out infinite alternate;
     }
+
     .mini-player.is-playing .mini-eq span:nth-child(2),
     .is-playing .mini-eq span:nth-child(2) {
       animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate;
     }
+
     .mini-player.is-playing .mini-eq span:nth-child(3),
     .is-playing .mini-eq span:nth-child(3) {
       animation: eqBounce 0.7s ease-in-out 0.3s infinite alternate;
     }
 
     @keyframes eqBounce {
-      from { height: 3px; }
-      to { height: 12px; }
+      from {
+        height: 3px;
+      }
+
+      to {
+        height: 12px;
+      }
     }
 
     .track-popover {
@@ -456,6 +477,7 @@
         opacity: 0;
         transform: translateY(-6px) scale(0.98);
       }
+
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -847,6 +869,35 @@
       flex-shrink: 0;
     }
 
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--cerise-600);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cerise-700);
+      margin-bottom: 14px;
+    }
+
+    :root[data-theme="dark"] .status-pill {
+      color: var(--cerise-400);
+    }
+
+    .status-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cerise);
+      flex-shrink: 0;
+    }
+
     h1 {
       font-family: var(--font-serif);
       font-size: clamp(2.1rem, 4.4vw, 3.35rem);
@@ -1056,9 +1107,17 @@
       transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .stat-box:nth-child(1) { border-left-color: var(--cerise-900); }
-    .stat-box:nth-child(2) { border-left-color: var(--cerise-700); }
-    .stat-box:nth-child(3) { border-left-color: var(--cerise-500); }
+    .stat-box:nth-child(1) {
+      border-left-color: var(--cerise-900);
+    }
+
+    .stat-box:nth-child(2) {
+      border-left-color: var(--cerise-700);
+    }
+
+    .stat-box:nth-child(3) {
+      border-left-color: var(--cerise-500);
+    }
 
     .stat-box:hover {
       border-color: rgba(204, 46, 103, 0.35);
@@ -1138,6 +1197,108 @@
     :root[data-theme="dark"] .card-kicker-deep {
       border-color: var(--cerise-700);
       color: var(--cerise-400);
+    }
+
+    /* Meeting Status Box */
+    .status-panel {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .status-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--cerise-gradient);
+    }
+
+    .status-panel-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    .status-summary p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+    }
+
+    .status-summary p:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-summary strong {
+      color: var(--ink);
+    }
+
+    .status-checklist {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .status-badge-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-badge-icon.done {
+      background: var(--cerise-700);
+      color: #FFFFFF;
+    }
+
+    .status-badge-icon.pending {
+      background: var(--surface);
+      border: 1.5px solid var(--cerise-600);
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .status-badge-icon.pending {
+      color: var(--cerise-400);
+    }
+
+    .status-panel-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-muted);
     }
 
     .case-list {
@@ -1538,215 +1699,6 @@
       color: var(--ink-muted);
     }
 
-    .form-frame-box {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      min-height: 760px;
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 14px;
-      transition: border-color 0.2s ease, min-height 0.25s ease;
-    }
-
-    .form-frame-box.is-compact {
-      min-height: 0;
-    }
-
-    .form-embed-stage {
-      position: relative;
-      flex: 1;
-      min-height: 760px;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      background: var(--surface);
-    }
-
-    .form-frame-box.is-compact .form-embed-stage {
-      display: none;
-    }
-
-    .form-frame-box iframe {
-      width: 100%;
-      height: 760px;
-      border: 0;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.28s ease;
-    }
-
-    .form-frame-box.is-loaded iframe {
-      opacity: 1;
-    }
-
-    .form-loading-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 28px;
-      text-align: center;
-      background: var(--surface);
-      z-index: 2;
-      transition: opacity 0.24s ease, visibility 0.24s ease;
-    }
-
-    .form-frame-box.is-loaded .form-loading-overlay {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .form-spinner {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2.5px solid var(--border);
-      border-top-color: var(--cerise);
-      animation: spin360 0.8s linear infinite;
-    }
-
-    .form-loading-title {
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--ink);
-    }
-
-    .form-loading-sub {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      max-width: 42ch;
-      margin: 0;
-    }
-
-    .form-fallback-card {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 26px;
-      gap: 10px;
-      border-top: 3.5px solid var(--cerise);
-      background: var(--surface);
-    }
-
-    .form-frame-box.is-compact .form-fallback-card {
-      display: flex;
-      animation: faqReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .form-fallback-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      color: var(--cerise);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 4px;
-    }
-
-    .form-fallback-card h3 {
-      margin: 0;
-      font-size: 1.25rem;
-    }
-
-    .form-fallback-card p {
-      margin: 0 0 8px;
-      max-width: 48ch;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-    }
-
-    .form-fallback-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .form-dock-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 13.5px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .form-frame-box.is-compact .form-dock-bar {
-      display: none;
-    }
-
-    .form-dock-bar.is-highlighted {
-      border-top-color: rgba(204, 46, 103, 0.35);
-      box-shadow: inset 4px 0 0 var(--cerise);
-      background: var(--surface-subtle);
-    }
-
-    .form-dock-text {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .form-dock-text strong {
-      color: var(--ink);
-      font-size: 13.5px;
-    }
-
-    .form-dock-text span {
-      color: var(--ink-muted);
-      font-size: 13px;
-    }
-
-    .form-dock-bar .btn {
-      flex-shrink: 0;
-      white-space: nowrap;
-      min-height: 36px;
-      padding: 6px 13px;
-      font-size: 13px;
-    }
-
-    .post-sign-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    .post-sign-bar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .post-sign-bar .btn {
-      min-height: 38px;
-      padding: 7px 14px;
-      font-size: 13px;
-    }
-
     .wall-status-bar {
       display: flex;
       justify-content: space-between;
@@ -1862,9 +1814,17 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .supporter-item[data-ensemble="orchestra"] { border-left-color: var(--cerise-900); }
-    .supporter-item[data-ensemble="choir"]     { border-left-color: var(--cerise-700); }
-    .supporter-item[data-ensemble="multiple"]  { border-left-color: var(--cerise-400); }
+    .supporter-item[data-ensemble="orchestra"] {
+      border-left-color: var(--cerise-900);
+    }
+
+    .supporter-item[data-ensemble="choir"] {
+      border-left-color: var(--cerise-700);
+    }
+
+    .supporter-item[data-ensemble="multiple"] {
+      border-left-color: var(--cerise-400);
+    }
 
     .supporter-head {
       display: flex;
@@ -1901,106 +1861,73 @@
       color: var(--ink-muted);
     }
 
-    .letter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .personaliser-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field-group label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .letter-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    #formal-letter-sheet {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-top: 3px solid var(--cerise);
-      border-radius: var(--radius);
-      padding: 44px 48px;
-      box-shadow: var(--shadow-md);
-      max-width: 780px;
-      margin: 0 auto;
-      font-family: var(--font-sans);
-      font-size: 15.5px;
-      line-height: 1.65;
-      color: var(--ink);
-    }
-
-    .letter-sender-block {
-      text-align: right;
-      margin-bottom: 24px;
-      color: var(--ink-muted);
-      font-size: 14px;
-    }
-
-    .letter-recipient-block {
-      margin-bottom: 22px;
-      font-size: 14.5px;
-    }
-
-    .letter-subject {
-      font-weight: 700;
-      margin-bottom: 18px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .letter-body p {
-      margin: 0 0 14px;
-      text-align: justify;
-    }
-
-    .letter-signoff {
-      margin-top: 24px;
-    }
-
-    .letter-sig-space {
-      height: 44px;
-    }
-
     .timeline-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
-    .timeline-grid .card:nth-child(1) { border-top: 3.5px solid var(--cerise-900); }
-    .timeline-grid .card:nth-child(2) { border-top: 3.5px solid var(--cerise-700); }
-    .timeline-grid .card:nth-child(3) { border-top: 3.5px solid var(--cerise-500); }
-    .timeline-grid .card:nth-child(4) { border-top: 3.5px solid var(--cerise-400); }
+    .timeline-grid .card:nth-child(1) {
+      border-top: 3.5px solid var(--cerise-900);
+    }
 
-    .timeline-grid .card:nth-child(1) .card-kicker { border-color: var(--cerise-900); color: var(--cerise-900); }
-    .timeline-grid .card:nth-child(2) .card-kicker { border-color: var(--cerise-700); color: var(--cerise-700); }
-    .timeline-grid .card:nth-child(3) .card-kicker { border-color: var(--cerise-600); color: var(--cerise-600); }
-    .timeline-grid .card:nth-child(4) .card-kicker { border-color: var(--cerise-400); color: var(--cerise-600); }
+    .timeline-grid .card:nth-child(2) {
+      border-top: 3.5px solid var(--cerise-700);
+    }
 
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(1) .card-kicker { border-color: var(--cerise-800); color: var(--cerise-400); }
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(2) .card-kicker { border-color: var(--cerise-700); color: var(--cerise-500); }
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(3) .card-kicker { border-color: var(--cerise-600); color: var(--cerise-500); }
-    :root[data-theme="dark"] .timeline-grid .card:nth-child(4) .card-kicker { border-color: var(--cerise-400); color: var(--cerise-400); }
+    .timeline-grid .card:nth-child(3) {
+      border-top: 3.5px solid var(--cerise-500);
+    }
+
+    .timeline-grid .card:nth-child(4) {
+      border-top: 3.5px solid var(--cerise-400);
+    }
+
+    .timeline-grid .card:nth-child(1) .card-kicker {
+      border-color: var(--cerise-900);
+      color: var(--cerise-900);
+    }
+
+    .timeline-grid .card:nth-child(2) .card-kicker {
+      border-color: var(--cerise-700);
+      color: var(--cerise-700);
+    }
+
+    .timeline-grid .card:nth-child(3) .card-kicker {
+      border-color: var(--cerise-600);
+      color: var(--cerise-600);
+    }
+
+    .timeline-grid .card:nth-child(4) .card-kicker {
+      border-color: var(--cerise-400);
+      color: var(--cerise-600);
+    }
+
+    :root[data-theme="dark"] .timeline-grid .card:nth-child(1) .card-kicker {
+      border-color: var(--cerise-800);
+      color: var(--cerise-400);
+    }
+
+    :root[data-theme="dark"] .timeline-grid .card:nth-child(2) .card-kicker {
+      border-color: var(--cerise-700);
+      color: var(--cerise-500);
+    }
+
+    :root[data-theme="dark"] .timeline-grid .card:nth-child(3) .card-kicker {
+      border-color: var(--cerise-600);
+      color: var(--cerise-500);
+    }
+
+    :root[data-theme="dark"] .timeline-grid .card:nth-child(4) .card-kicker {
+      border-color: var(--cerise-400);
+      color: var(--cerise-400);
+    }
+
+    .card.step-active {
+      border-color: var(--cerise-600);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
 
     .faq-list {
       border-top: 1px solid var(--border);
@@ -2243,7 +2170,7 @@
       gap: 8px;
     }
 
-    .mobile-float-bar.hidden-on-sign {
+    .mobile-float-bar.hidden-on-status {
       display: none !important;
     }
 
@@ -2402,8 +2329,14 @@
     }
 
     @keyframes progressSheen {
-      0% { transform: translateX(-100%); }
-      55%, 100% { transform: translateX(160%); }
+      0% {
+        transform: translateX(-100%);
+      }
+
+      55%,
+      100% {
+        transform: translateX(160%);
+      }
     }
 
     .play-circle {
@@ -2415,9 +2348,17 @@
     }
 
     @keyframes playPulse {
-      0% { box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.42), 0 4px 14px rgba(204, 46, 103, 0.28); }
-      70% { box-shadow: 0 0 0 11px rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28); }
-      100% { box-shadow: 0 0 0 0 rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28); }
+      0% {
+        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.42), 0 4px 14px rgba(204, 46, 103, 0.28);
+      }
+
+      70% {
+        box-shadow: 0 0 0 11px rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
+      }
     }
 
     .work-tab,
@@ -2439,6 +2380,7 @@
         opacity: 0;
         transform: translateY(-6px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -2454,6 +2396,7 @@
         opacity: 0;
         transform: translateY(-8px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -2470,6 +2413,7 @@
         opacity: 0;
         transform: translateY(10px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -2477,21 +2421,40 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .hero > * {
+      .hero>* {
         animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      .hero > *:nth-child(1) { animation-delay: 40ms; }
-      .hero > *:nth-child(2) { animation-delay: 100ms; }
-      .hero > *:nth-child(3) { animation-delay: 160ms; }
-      .hero > *:nth-child(4) { animation-delay: 220ms; }
-      .hero > *:nth-child(5) { animation-delay: 280ms; }
-      .hero > *:nth-child(6) { animation-delay: 340ms; }
+
+      .hero>*:nth-child(1) {
+        animation-delay: 40ms;
+      }
+
+      .hero>*:nth-child(2) {
+        animation-delay: 100ms;
+      }
+
+      .hero>*:nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .hero>*:nth-child(4) {
+        animation-delay: 220ms;
+      }
+
+      .hero>*:nth-child(5) {
+        animation-delay: 280ms;
+      }
+
+      .hero>*:nth-child(6) {
+        animation-delay: 340ms;
+      }
 
       @keyframes heroFadeUp {
         from {
           opacity: 0;
           transform: translateY(14px);
         }
+
         to {
           opacity: 1;
           transform: translateY(0);
@@ -2808,6 +2771,7 @@
         opacity: 0;
         transform: translateY(4px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -2820,8 +2784,15 @@
     }
 
     @keyframes themeIconPop {
-      0% { transform: rotate(-90deg) scale(0.6); opacity: 0.4; }
-      100% { transform: rotate(0deg) scale(1); opacity: 1; }
+      0% {
+        transform: rotate(-90deg) scale(0.6);
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+      }
     }
 
     .refresh-icon {
@@ -2836,7 +2807,9 @@
     }
 
     @keyframes spin360 {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .wall-status-wrap {
@@ -2845,30 +2818,17 @@
       gap: 8px;
     }
 
-    .live-dot {
+    .archive-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--cerise);
       flex-shrink: 0;
-      box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.55);
-      animation: liveDotPulse 2.4s ease-out infinite;
     }
 
-    @keyframes liveDotPulse {
-      0% { box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.55); }
-      70% { box-shadow: 0 0 0 6px rgba(204, 46, 103, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(204, 46, 103, 0); }
-    }
-
-    .ext-arrow,
     .top-arrow {
       display: inline-block;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .btn:hover .ext-arrow {
-      transform: translate(2px, -2px);
     }
 
     .back-to-top-link:hover .top-arrow {
@@ -2897,6 +2857,7 @@
         flex: 1;
         min-width: 180px;
       }
+
       .custom-select-menu {
         min-width: 100%;
       }
@@ -2911,7 +2872,9 @@
         display: flex;
       }
 
-      input, select, textarea {
+      input,
+      select,
+      textarea {
         font-size: 16px !important;
       }
 
@@ -2919,12 +2882,13 @@
         aspect-ratio: 16 / 8;
       }
 
-      .grid-3, .timeline-grid {
+      .grid-3,
+      .timeline-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      #formal-letter-sheet {
-        padding: 34px 36px;
+      .status-panel-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -3019,6 +2983,7 @@
     }
 
     @media (max-width: 640px) {
+
       .tablet-subnav,
       .mini-track-label {
         display: none;
@@ -3102,7 +3067,9 @@
         grid-template-columns: 1fr;
       }
 
-      .grid-2, .grid-3, .timeline-grid, .personaliser-grid {
+      .grid-2,
+      .grid-3,
+      .timeline-grid {
         grid-template-columns: 1fr;
       }
 
@@ -3111,27 +3078,7 @@
         gap: 10px;
       }
 
-      .form-dock-bar .btn,
-      .form-fallback-actions,
-      .post-sign-bar-actions {
-        width: 100%;
-      }
-
-      .form-fallback-actions .btn,
-      .post-sign-bar-actions .btn {
-        flex: 1;
-      }
-
-      .form-frame-box:not(.is-compact),
-      .form-embed-stage {
-        min-height: 880px;
-      }
-
-      .form-frame-box iframe {
-        height: 880px;
-      }
-
-      #formal-letter-sheet {
+      .status-panel {
         padding: 22px 18px;
       }
 
@@ -3177,7 +3124,8 @@
         margin: 20mm;
       }
 
-      html, body {
+      html,
+      body {
         background: #FFFFFF !important;
         color: #000000 !important;
         margin: 0 !important;
@@ -3202,14 +3150,7 @@
       .quick-actions,
       .listening-room,
       .work-tabs,
-      .letter-tabs,
-      .personaliser-grid,
-      .letter-actions,
       .wall-controls,
-      .form-dock-bar,
-      .form-loading-overlay,
-      .form-fallback-card,
-      .post-sign-bar,
       .toast,
       .icon-btn,
       .btn {
@@ -3264,35 +3205,14 @@
       }
 
       .reveal,
-      .hero > *,
+      .hero>*,
       .supporter-item {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
       }
 
-      body.print-letter-only section:not(#letters),
-      body.print-letter-only .site-footer,
-      body.print-letter-only #letters > .eyebrow,
-      body.print-letter-only #letters > h2,
-      body.print-letter-only #letters > .lead {
-        display: none !important;
-      }
-
-      body.print-letter-only #letters {
-        padding: 0 !important;
-        border: none !important;
-      }
-
-      body.print-letter-only #formal-letter-sheet {
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        max-width: 100% !important;
-        width: 100% !important;
-      }
-
-      body:not(.print-letter-only) .print-only-header {
+      body .print-only-header {
         display: block !important;
         border-bottom: 1.5pt solid #000000 !important;
         padding-bottom: 8pt !important;
@@ -3301,7 +3221,7 @@
         font-weight: bold !important;
       }
 
-      body:not(.print-letter-only) .print-only-footer {
+      body .print-only-footer {
         display: block !important;
         border-top: 1pt solid #000000 !important;
         padding-top: 8pt !important;
@@ -3309,21 +3229,20 @@
         text-align: center !important;
       }
 
-      body:not(.print-letter-only) h1 {
+      body h1 {
         font-size: 18pt !important;
         font-weight: bold !important;
         margin-bottom: 8pt !important;
       }
 
-      body:not(.print-letter-only) h2 {
+      body h2 {
         font-size: 14pt !important;
         font-weight: bold !important;
         margin-bottom: 6pt !important;
         page-break-after: avoid !important;
       }
 
-      body:not(.print-letter-only) h3,
-      body:not(.print-letter-only) .letter-subject {
+      body h3 {
         font-size: 12pt !important;
         font-weight: bold !important;
       }
@@ -3333,7 +3252,12 @@
         border-bottom: 0.75pt solid #000000 !important;
       }
 
-      .card, .counter-card, .case-row, .ensemble-card, #formal-letter-sheet, details.faq-item {
+      .card,
+      .counter-card,
+      .status-panel,
+      .case-row,
+      .ensemble-card,
+      details.faq-item {
         border: 0.75pt solid #000000 !important;
         padding: 10pt !important;
         margin-bottom: 10pt !important;
@@ -3341,27 +3265,19 @@
         break-inside: avoid !important;
       }
 
-      .hero-media-frame, .ensemble-card img {
+      .hero-media-frame,
+      .ensemble-card img {
         max-height: 180pt !important;
         border: 0.75pt solid #000000 !important;
-      }
-
-      .form-frame-box iframe {
-        display: none !important;
-      }
-
-      .form-frame-box::after {
-        content: "Online Verification Portal: Sign with your School Google account at https://savethetour.de/#sign";
-        display: block;
-        font-weight: bold;
       }
     }
   </style>
 </head>
+
 <body>
 
   <div class="print-only-header">
-    Independent Petition · https://savethetour.de
+    Independent Petition Archive &amp; Status · https://savethetour.de
   </div>
 
   <header class="site-header">
@@ -3371,11 +3287,11 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary sections">
+        <a href="#status">Status</a>
         <a href="#context">Context</a>
         <a href="#case">The Case</a>
         <a href="#ensembles">Ensembles</a>
         <a href="#programme">Music</a>
-        <a href="#sign">Sign</a>
         <a href="#wall">Supporters</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -3384,12 +3300,19 @@
         <div class="mini-player-wrap" id="mini-player-wrap">
           <div class="mini-player" id="mini-player" role="region" aria-label="Programme audio mini-player">
             <button type="button" class="mini-play-btn" id="mini-play-btn" aria-label="Play programme recording">
-              <svg id="mini-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+              <svg id="mini-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"
+                aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
             </button>
-            <button type="button" class="mini-picker-btn" id="mini-picker-btn" aria-expanded="false" aria-controls="mini-picker-popover" aria-label="Choose programme piece or movement">
+            <button type="button" class="mini-picker-btn" id="mini-picker-btn" aria-expanded="false"
+              aria-controls="mini-picker-popover" aria-label="Choose programme piece or movement">
               <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
               <span class="mini-track-label" id="mini-track-label">Schumann · I. Lebhaft</span>
-              <svg class="mini-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 7.5 10 12.5 15 7.5"></polyline></svg>
+              <svg class="mini-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="5 7.5 10 12.5 15 7.5"></polyline>
+              </svg>
             </button>
           </div>
 
@@ -3411,38 +3334,48 @@
           <span id="theme-label">Dark</span>
         </button>
 
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
-          <svg id="mobile-menu-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false"
+          aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg id="mobile-menu-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
           <span id="mobile-menu-text">Menu</span>
         </button>
       </div>
     </div>
 
     <nav class="tablet-subnav" aria-label="Tablet sections">
+      <a href="#status">Meeting Update</a>
       <a href="#context">Context</a>
       <a href="#case">The Case</a>
       <a href="#ensembles">Ensembles</a>
       <a href="#programme">Programme Audio</a>
-      <a href="#sign">Sign Petition</a>
       <a href="#wall">Supporter Wall</a>
       <a href="#faq">FAQ</a>
     </nav>
 
     <div class="mobile-drawer" id="mobile-drawer">
       <div class="mobile-drawer-links">
+        <a href="#status" class="drawer-link">Meeting Update</a>
         <a href="#context" class="drawer-link">Context</a>
         <a href="#case" class="drawer-link">The Case</a>
         <a href="#ensembles" class="drawer-link">Ensembles</a>
         <a href="#programme" class="drawer-link">Programme Audio</a>
-        <a href="#sign" class="drawer-link">Sign Petition</a>
         <a href="#wall" class="drawer-link">Supporter Wall</a>
         <a href="#faq" class="drawer-link">FAQ</a>
       </div>
 
       <div class="drawer-audio-card" id="drawer-audio-card">
         <div class="drawer-audio-top">
-          <button type="button" class="mini-play-btn" id="drawer-play-btn" aria-label="Play or pause programme recording" style="width:38px; height:38px;">
-            <svg id="drawer-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+          <button type="button" class="mini-play-btn" id="drawer-play-btn"
+            aria-label="Play or pause programme recording" style="width:38px; height:38px;">
+            <svg id="drawer-play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"
+              aria-hidden="true">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
           </button>
           <div class="drawer-audio-meta">
             <div class="drawer-audio-kicker">
@@ -3462,26 +3395,26 @@
   <main id="top" class="container">
 
     <section class="hero">
-      <p class="eyebrow">AS Music</p>
+      <div class="status-pill" role="status">
+        <span class="status-pill-dot" aria-hidden="true"></span>
+        <span>Campaign Update &middot; Signatures Closed</span>
+      </div>
       <h1>Save the Summer 2027 Germany Music Tour</h1>
       <p class="lead">
-        A student petition asking Senior Leadership to reconsider their decision not to proceed with the Summer 2027 Music tour, and begin the new biennial cycle <em>after</em> 2027.
+        Thank you to every musician who signed. We have now met with the Head and the Senior Deputy Head to present the
+        petition and our 2027 &rarr; 2029 proposal, and we are currently awaiting their follow-up.
       </p>
 
       <div class="quick-actions">
-        <a href="#sign" class="btn btn-primary">Sign the Petition</a>
-        <button type="button" class="btn" id="whatsapp-share-btn">Share on WhatsApp</button>
+        <a href="#status" class="btn btn-primary">Read Meeting Update</a>
+        <a href="#wall" class="btn">View Final Supporters</a>
         <button type="button" class="btn" id="copy-link-btn">Copy Link</button>
         <button type="button" class="btn" id="print-dossier-btn">Print / Save PDF</button>
       </div>
 
       <figure class="hero-media">
         <div class="hero-media-frame">
-          <img
-            src="/cathedral.jpg"
-            alt="Cologne Cathedral"
-            fetchpriority="high"
-          />
+          <img src="/cathedral.jpg" alt="Cologne Cathedral" fetchpriority="high" />
         </div>
         <figcaption class="hero-caption">
           <span>Cologne Cathedral &mdash; proposed destination for the Summer 2027 tour</span>
@@ -3490,25 +3423,95 @@
 
       <div class="counter-card" aria-live="polite">
         <div class="counter-top">
-          <div class="counter-main"><span id="total-count">0</span> / 100 verified signatures</div>
-          <div class="counter-pct" id="progress-pct-wrap"><span id="progress-pct">0%</span> of student target</div>
+          <div class="counter-main"><span id="total-count">0</span> verified signatures collected</div>
+          <div class="counter-pct" id="progress-pct-wrap">Signatures closed &middot; <span id="progress-pct">0%</span>
+            of initial 100 target</div>
         </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+          id="progress-bar-role">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
         <div class="ensemble-stats">
-          <div class="stat-box" data-filter-ens="More than one Ensemble" role="button" tabindex="0" title="Filter supporters by Multiple Ensembles">
+          <div class="stat-box" data-filter-ens="More than one Ensemble" role="button" tabindex="0"
+            title="Filter supporters by Multiple Ensembles">
             <span class="stat-num" id="count-multiple">0</span>
             <span class="stat-label">Multiple Ensembles</span>
           </div>
-          <div class="stat-box" data-filter-ens="Symphony Orchestra" role="button" tabindex="0" title="Filter supporters by Symphony Orchestra">
+          <div class="stat-box" data-filter-ens="Symphony Orchestra" role="button" tabindex="0"
+            title="Filter supporters by Symphony Orchestra">
             <span class="stat-num" id="count-orchestra">0</span>
             <span class="stat-label">Symphony Orchestra</span>
           </div>
-          <div class="stat-box" data-filter-ens="Chapel Choir" role="button" tabindex="0" title="Filter supporters by Chapel Choir">
+          <div class="stat-box" data-filter-ens="Chapel Choir" role="button" tabindex="0"
+            title="Filter supporters by Chapel Choir">
             <span class="stat-num" id="count-choir">0</span>
             <span class="stat-label">Chapel Choir</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status">
+      <p class="eyebrow">Current Status</p>
+      <h2>Meeting Held &mdash; Awaiting Outcome</h2>
+      <p class="lead">
+        Signature collection has now closed so the tally presented to Senior Leadership remains fixed and accurate.
+      </p>
+
+      <div class="status-panel" role="region" aria-label="Campaign meeting status update">
+        <span class="card-kicker">Update &middot; Leadership Review</span>
+        <h3>Constructive Discussion with the Head &amp; Senior Deputy Head</h3>
+
+        <div class="status-panel-grid">
+          <div class="status-summary">
+            <p>
+              Representatives from Symphony Orchestra and Chapel Choir met with <strong>the Head, Mr Windsor</strong>,
+              and <strong>the Senior Deputy Head</strong> to present the verified student signatures alongside our
+              compromise proposal to honour Summer 2027 and begin the biennial cycle from 2027 to 2029.
+            </p>
+            <p>
+              During the meeting, they listened carefully to the points raised on behalf of current Upper Sixth, Lower
+              Sixth, and Fifth Form musicians and said they will <strong>reflect on and discuss the proposal</strong>
+              before following up with us.
+            </p>
+            <p>
+              While Senior Leadership considers the matter, we are pausing active campaigning and keeping this page
+              online as a record of our case, programme, and verified supporter wall.
+            </p>
+          </div>
+
+          <div class="status-checklist" aria-label="Campaign milestones">
+            <div class="status-check-item">
+              <span class="status-badge-icon done" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Petition Closed &amp; Verified</strong><br />
+                <span style="color:var(--ink-muted); font-size:13px;">No further signatures are being collected.</span>
+              </div>
+            </div>
+            <div class="status-check-item">
+              <span class="status-badge-icon done" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Meeting Completed</strong><br />
+                <span style="color:var(--ink-muted); font-size:13px;">Presented to the Head &amp; Senior Deputy
+                  Head.</span>
+              </div>
+            </div>
+            <div class="status-check-item">
+              <span class="status-badge-icon pending" aria-hidden="true">&bull;</span>
+              <div>
+                <strong>Awaiting Follow-Up</strong><br />
+                <span style="color:var(--ink-muted); font-size:13px;">Senior Leadership is reflecting &amp; discussing
+                  internally.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-panel-footer">
+          <span>Questions or updates? Contact <a href="mailto:savethetour@gmail.com"
+              style="color:var(--cerise); font-weight:600;">savethetour@gmail.com</a></span>
+          <a href="#wall" class="btn" style="min-height:38px; padding:7px 14px; font-size:13px;">Browse Supporter Wall
+            &darr;</a>
         </div>
       </div>
     </section>
@@ -3517,7 +3520,8 @@
       <p class="eyebrow">Background &amp; Context</p>
       <h2>The 16 November 2026 Decision</h2>
       <p class="lead">
-        The decision not to proceed in Summer 2027 was taken at School Administration level, which is why our appeal is addressed respectfully to the Head and Senior Leadership.
+        The decision not to proceed in Summer 2027 was taken at School Administration level, which is why our appeal was
+        addressed respectfully to the Head and Senior Leadership.
       </p>
 
       <div class="grid-2">
@@ -3525,7 +3529,10 @@
           <span class="card-kicker card-kicker-deep">16 November 2026</span>
           <h3>Why the Tour Was Deferred to 2028</h3>
           <p>
-            In his letter to families on 16 November 2026, the Head, Mr Windsor, confirmed that despite a healthy level of parental and pupil interest, the proposed Summer 2027 Germany tour would not proceed. School Leadership has moved most multi-year-group trips to a biennial cycle, proposing the next overseas Music tour for Summer 2028 in order to balance educational visits across school activities and ease organisational workload.
+            In his letter to families on 16 November 2026, the Head, Mr Windsor, confirmed that despite a healthy level
+            of parental and pupil interest, the proposed Summer 2027 Germany tour would not proceed. School Leadership
+            has moved most multi-year-group trips to a biennial cycle, proposing the next overseas Music tour for Summer
+            2028 in order to balance educational visits across school activities and ease organisational workload.
           </p>
         </article>
 
@@ -3533,7 +3540,10 @@
           <span class="card-kicker">Our Proposal</span>
           <h3>Start the Biennial Cycle After 2027</h3>
           <p>
-            We appreciate the School's aim of balancing trips and protecting staff workload. However, because expressions of interest for Germany 2027 had already been gathered, and because current Upper Sixth Form musicians will have left Abingdon by Summer 2028, we ask Leadership to honour the 2027 tour and run the biennial cycle from 2027 to 2029 instead.
+            We appreciate the School's aim of balancing trips and protecting staff workload. However, because
+            expressions of interest for Germany 2027 had already been gathered, and because current Upper Sixth Form
+            musicians will have left Abingdon by Summer 2028, we asked Leadership to honour the 2027 tour and run the
+            biennial cycle from 2027 to 2029 instead.
           </p>
         </article>
       </div>
@@ -3553,13 +3563,15 @@
               <td data-label="Scheduling Option">Current Deferral</td>
               <td data-label="Overseas Music Tours">Summer 2028, Summer 2030</td>
               <td data-label="Cycle Rhythm">2-year cycle (starts 2028)</td>
-              <td data-label="Impact on Current Musicians">Current Upper Sixth leave without a tour; Fifth Year face GCSEs in 2028</td>
+              <td data-label="Impact on Current Musicians">Current Upper Sixth leave without a tour; Fifth Year face
+                GCSEs in 2028</td>
             </tr>
             <tr class="row-highlight">
               <td data-label="Scheduling Option">Student Compromise</td>
               <td data-label="Overseas Music Tours">Summer 2027, Summer 2029, Summer 2031</td>
               <td data-label="Cycle Rhythm">Exact 2-year cycle (starts 2027)</td>
-              <td data-label="Impact on Current Musicians">Honours existing 2027 family sign-ups, then locks in a strict biennial rhythm</td>
+              <td data-label="Impact on Current Musicians">Honours existing 2027 family sign-ups, then locks in a strict
+                biennial rhythm</td>
             </tr>
           </tbody>
         </table>
@@ -3576,7 +3588,10 @@
           <div>
             <h3>Current Senior &amp; Exam-Year Pupils Will Miss Out</h3>
             <p>
-              Pupils across the Upper Sixth, Lower Sixth, and Fifth Year rehearse weekly in Symphony Orchestra and Chapel Choir. Deferring the tour from 2027 to 2028 means Upper Sixth section principals and choir leads leave Abingdon without ever representing the School musically abroad, while current Fourth Years face GCSE public examinations in Summer 2028.
+              Pupils across the Upper Sixth, Lower Sixth, and Fifth Year rehearse weekly in Symphony Orchestra and
+              Chapel Choir. Deferring the tour from 2027 to 2028 means Upper Sixth section principals and choir leads
+              leave Abingdon without ever representing the School musically abroad, while current Fourth Years face GCSE
+              public examinations in Summer 2028.
             </p>
           </div>
         </div>
@@ -3586,7 +3601,10 @@
           <div>
             <h3>A Fair Biennial Compromise: 2027 &rarr; 2029</h3>
             <p>
-              We fully support a sustainable biennial rhythm for overseas trips. Honouring the already-announced Summer 2027 Germany tour, where healthy family demand is already proven, and scheduling the following overseas Music tour for Summer 2029 preserves the exact two-year cycle without penalising the cohort that signed up in good faith.
+              We fully support a sustainable biennial rhythm for overseas trips. Honouring the already-announced Summer
+              2027 Germany tour, where healthy family demand is already proven, and scheduling the following overseas
+              Music tour for Summer 2029 preserves the exact two-year cycle without penalising the cohort that signed up
+              in good faith.
             </p>
           </div>
         </div>
@@ -3596,7 +3614,9 @@
           <div>
             <h3>Easing Organiser Workload Through Practical Support</h3>
             <p>
-              Whilst the Music department is in charge of concerts, external specialist tour operators handle transport, venues, accommodation, and risk-assessment logistics, and Sixth Form pupils can assist with repertoire packs, stage management, and tour administration under staff supervision.
+              Whilst the Music department is in charge of concerts, external specialist tour operators handle transport,
+              venues, accommodation, and risk-assessment logistics, and Sixth Form pupils can assist with repertoire
+              packs, stage management, and tour administration under staff supervision.
             </p>
           </div>
         </div>
@@ -3607,37 +3627,27 @@
       <p class="eyebrow">The Ensembles</p>
       <h2>Symphony Orchestra &amp; Chapel Choir</h2>
       <p class="lead">
-        Bringing ensembles together allows Abingdon to perform symphonic masterworks in German concert halls alongside sacred choral repertoire in historic Rhineland cathedrals.
+        Bringing ensembles together allows Abingdon to perform symphonic masterworks in German concert halls alongside
+        sacred choral repertoire in historic Rhineland cathedrals.
       </p>
 
       <div class="grid-2">
         <article class="ensemble-card">
           <div class="ensemble-img-wrap">
-            <img
-              src="/symphony.jpg"
-              alt="String and wind players of a symphony orchestra in concert"
-              width="800"
-              height="500"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="/symphony.jpg" alt="String and wind players of a symphony orchestra in concert" width="800"
+              height="500" loading="lazy" decoding="async" />
           </div>
           <div class="ensemble-card-body">
             <h3>Symphony Orchestra</h3>
-            <p>Performing Schumann's Symphony No. 3 ("Rhenish") in the Rhineland cities that inspired its five movements.</p>
+            <p>Performing Schumann's Symphony No. 3 ("Rhenish") in the Rhineland cities that inspired its five
+              movements.</p>
           </div>
         </article>
 
         <article class="ensemble-card">
           <div class="ensemble-img-wrap">
-            <img
-              src="/choir.jpg"
-              alt="Choral singers performing sacred repertoire in a resonant stone church"
-              width="800"
-              height="500"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="/choir.jpg" alt="Choral singers performing sacred repertoire in a resonant stone church"
+              width="800" height="500" loading="lazy" decoding="async" />
           </div>
           <div class="ensemble-card-body">
             <h3>Chapel Choir</h3>
@@ -3685,19 +3695,29 @@
 
           <div class="player-controls">
             <button type="button" class="step-circle" id="prev-track-btn" aria-label="Previous movement or work">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="19,20 9,12 19,4"></polygon><rect x="5" y="4" width="2.5" height="16"></rect></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="19,20 9,12 19,4"></polygon>
+                <rect x="5" y="4" width="2.5" height="16"></rect>
+              </svg>
             </button>
             <button type="button" class="play-circle" id="main-play-btn" aria-label="Play selected movement">
-              <svg id="main-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+              <svg id="main-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
             </button>
             <button type="button" class="step-circle" id="next-track-btn" aria-label="Next movement or work">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5,4 15,12 5,20"></polygon><rect x="16.5" y="4" width="2.5" height="16"></rect></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="5,4 15,12 5,20"></polygon>
+                <rect x="16.5" y="4" width="2.5" height="16"></rect>
+              </svg>
             </button>
           </div>
         </div>
 
         <div class="scrubber-wrap">
-          <div class="scrubber-hitzone" id="scrubber-hitzone" role="slider" aria-label="Audio seek bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="scrubber-hitzone" id="scrubber-hitzone" role="slider" aria-label="Audio seek bar"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
             <div class="scrubber-bar">
               <div class="scrubber-progress" id="scrubber-progress"></div>
             </div>
@@ -3712,134 +3732,115 @@
       </div>
 
       <ul class="print-repertoire-list">
-        <li><strong>Symphony Orchestra:</strong> Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")</li>
-        <li><strong>Chapel Choir:</strong> Gabriel Fauré — Requiem in D minor, Op. 48 &amp; Cathedral Evensong repertoire</li>
+        <li><strong>Symphony Orchestra:</strong> Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")
+        </li>
+        <li><strong>Chapel Choir:</strong> Gabriel Fauré — Requiem in D minor, Op. 48 &amp; Cathedral Evensong
+          repertoire</li>
       </ul>
 
       <audio id="programme-audio" preload="none"></audio>
     </section>
 
-    <section id="sign">
-      <p class="eyebrow">The Petition</p>
-      <h2>Sign with Your School Account</h2>
-      <p class="lead">
-        To ensure credibility, only current pupils may sign the petition using Google Forms.
-      </p>
+    <section id="wall">
+      <p class="eyebrow">Verified Signatures &middot; Closed</p>
+      <h2>Supporters</h2>
 
       <div class="privacy-banner">
-        <strong>Your details stay private.</strong> School Google login is only used to verify you are a current pupil&mdash;your email, full name, and year group are never published.
-        <details>
-          <summary>How we handle your data</summary>
-          <p>
-            Only the student campaign organiser can view form responses to verify totals for Senior Leadership. On this website, only your initials (or &ldquo;Abingdon Musician&rdquo;), ensemble, and approved supportive comments are shown. All form responses will be permanently deleted once the petition is presented.
-          </p>
-        </details>
+        <strong>Signature collection is now closed.</strong> Only verified initials (or &ldquo;Abingdon
+        Musician&rdquo;), ensemble, and approved supportive notes are shown below; all underlying form responses will be
+        permanently deleted once the process concludes.
       </div>
-
-      <div class="form-frame-box" id="form-container" role="region" aria-label="Petition Google Form">
-        <div class="form-embed-stage" id="form-embed-stage">
-          <div class="form-loading-overlay" id="form-loading-overlay" aria-live="polite">
-            <div class="form-spinner" aria-hidden="true"></div>
-            <div class="form-loading-title">Loading verified petition form&hellip;</div>
-            <p class="form-loading-sub">Sign in with your School Google account when prompted.</p>
-          </div>
-        </div>
-
-        <div class="form-fallback-card" id="form-fallback-card" aria-live="polite">
-          <div class="form-fallback-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-          </div>
-          <h3 id="form-fallback-title">Open the Petition Form Directly</h3>
-          <p id="form-fallback-desc">Your browser or network may be blocking the embedded Google Form. Open it directly in a new tab to sign with your School Google account.</p>
-          <div class="form-fallback-actions">
-            <a href="https://forms.gle/3vtXWwWyg96toSUu6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Open Form in New Tab <span class="ext-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-            <button type="button" class="btn" id="form-retry-btn">Try Embedded Form</button>
-          </div>
-        </div>
-
-        <div class="form-dock-bar" id="form-dock-bar">
-          <div class="form-dock-text">
-            <strong id="form-dock-title">Embedded form not loading or showing a sign-in error?</strong>
-            <span id="form-dock-sub">Open the Google Form directly in a new tab instead.</span>
-          </div>
-          <a href="https://forms.gle/3vtXWwWyg96toSUu6" target="_blank" rel="noopener noreferrer" class="btn">
-            Open Form in New Tab <span class="ext-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="post-sign-bar" role="region" aria-label="Next steps after signing">
-        <span><strong>Just submitted your signature?</strong> Check the wall or share with your ensemble chat:</span>
-        <div class="post-sign-bar-actions">
-          <button type="button" class="btn" id="post-sign-refresh-btn">Check Supporter Wall</button>
-          <button type="button" class="btn" id="post-sign-share-btn">Share on WhatsApp</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="wall">
-      <p class="eyebrow">Verified Signatures</p>
-      <h2>Supporters</h2>
 
       <div class="wall-controls">
         <div class="wall-search-wrap">
-          <svg class="wall-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg>
-          <input type="search" id="wall-search" class="input-field" placeholder="Search by initials or note..." aria-label="Search supporters" />
+          <svg class="wall-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="wall-search" class="input-field" placeholder="Search by initials or note..."
+            aria-label="Search supporters" />
           <button type="button" class="wall-search-clear" id="wall-search-clear" aria-label="Clear search">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
           </button>
         </div>
 
         <div class="custom-select" id="wall-filter-select">
           <input type="hidden" id="wall-filter" value="ALL" />
-          <button type="button" class="custom-select-trigger" id="wall-filter-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="wall-filter-menu" aria-label="Filter by ensemble">
+          <button type="button" class="custom-select-trigger" id="wall-filter-trigger" aria-haspopup="listbox"
+            aria-expanded="false" aria-controls="wall-filter-menu" aria-label="Filter by ensemble">
             <span class="custom-select-label" id="wall-filter-label">All Ensembles</span>
-            <svg class="custom-select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 7.5 10 12.5 15 7.5"></polyline></svg>
+            <svg class="custom-select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="5 7.5 10 12.5 15 7.5"></polyline>
+            </svg>
           </button>
           <div class="custom-select-menu" id="wall-filter-menu" role="listbox" aria-label="Ensemble filter options">
-            <button type="button" class="custom-select-option is-selected" role="option" aria-selected="true" data-value="ALL">
+            <button type="button" class="custom-select-option is-selected" role="option" aria-selected="true"
+              data-value="ALL">
               <span>All Ensembles</span>
               <span class="custom-select-opt-right">
                 <span class="custom-select-count" data-count-for="ALL">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>
+                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
+                </svg>
               </span>
             </button>
-            <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="More than one Ensemble">
+            <button type="button" class="custom-select-option" role="option" aria-selected="false"
+              data-value="More than one Ensemble">
               <span>Multiple Ensembles</span>
               <span class="custom-select-opt-right">
                 <span class="custom-select-count" data-count-for="More than one Ensemble">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>
+                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
+                </svg>
               </span>
             </button>
-            <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="Symphony Orchestra">
+            <button type="button" class="custom-select-option" role="option" aria-selected="false"
+              data-value="Symphony Orchestra">
               <span>Symphony Orchestra</span>
               <span class="custom-select-opt-right">
                 <span class="custom-select-count" data-count-for="Symphony Orchestra">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>
+                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
+                </svg>
               </span>
             </button>
-            <button type="button" class="custom-select-option" role="option" aria-selected="false" data-value="Chapel Choir">
+            <button type="button" class="custom-select-option" role="option" aria-selected="false"
+              data-value="Chapel Choir">
               <span>Chapel Choir</span>
               <span class="custom-select-opt-right">
                 <span class="custom-select-count" data-count-for="Chapel Choir">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8 14.5 16 6"></polyline></svg>
+                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
+                </svg>
               </span>
             </button>
           </div>
         </div>
 
         <button type="button" class="btn" id="refresh-wall-btn">
-          <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
           <span>Refresh</span>
         </button>
       </div>
 
       <div class="wall-status-bar">
         <span class="wall-status-wrap">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="wall-count-status" aria-live="polite">Syncing verified signatures…</span>
+          <span class="archive-dot" aria-hidden="true"></span>
+          <span id="wall-count-status" aria-live="polite">Loading verified signatures…</span>
         </span>
       </div>
 
@@ -3851,51 +3852,62 @@
     </section>
 
     <section id="faq">
-      <p class="eyebrow">Next Steps &amp; Questions</p>
+      <p class="eyebrow">Progress &amp; Questions</p>
       <h2>Timeline &amp; FAQ</h2>
 
       <div class="timeline-grid" style="margin-bottom:32px;">
         <div class="card">
-          <span class="card-kicker">Step 01</span>
-          <h3>Gather Signatures</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Collect 100+ signatures from Symphony Orchestra and Chapel Choir pupils.</p>
+          <span class="card-kicker">Step 01 &middot; Done</span>
+          <h3>Signatures Gathered</h3>
+          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Collected verified pupil signatures across
+            Symphony Orchestra and Chapel Choir.</p>
         </div>
         <div class="card">
-          <span class="card-kicker card-kicker-deep">Step 02</span>
+          <span class="card-kicker card-kicker-deep">Step 02 &middot; Done</span>
           <h3>Parent Follow-Up</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Families who submitted expressions of interest follow up via the Head's Office.</p>
+          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Families who submitted expressions of interest
+            followed up via the Head's Office.</p>
         </div>
         <div class="card">
-          <span class="card-kicker">Step 03</span>
-          <h3>Student Meeting</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Students request a meeting with Mr Windsor to present the tally and 2027 &rarr; 2029 proposal.</p>
+          <span class="card-kicker">Step 03 &middot; Done</span>
+          <h3>Leadership Meeting</h3>
+          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Met with the Head and Senior Deputy Head to
+            present the petition and 2027 &rarr; 2029 proposal.</p>
         </div>
-        <div class="card">
-          <span class="card-kicker card-kicker-deep">Step 04</span>
-          <h3>Tour Confirmation</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Work with tour operators and staff so rehearsals for Germany Summer 2027 can proceed smoothly.</p>
+        <div class="card step-active">
+          <span class="card-kicker card-kicker-deep">Step 04 &middot; Current</span>
+          <h3>Awaiting Outcome</h3>
+          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Senior Leadership is reflecting on and discussing
+            the proposal before following up.</p>
         </div>
       </div>
 
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>Why is the petition restricted to school accounts? <span>+</span></summary>
-          <p>Senior Leadership makes trip decisions based on genuine internal demand from current pupils and fee-paying families. Restricting signatures to verified Google accounts guarantees zero duplicate or outside entries.</p>
+        <details class="faq-item" open>
+          <summary>Why can I no longer sign the petition? <span>+</span></summary>
+          <p>We have already held our meeting with the Head and the Senior Deputy Head and presented the verified
+            signature count. To keep the record accurate while Senior Leadership reflects on our discussion, signature
+            collection has been closed.</p>
         </details>
 
         <details class="faq-item">
-          <summary>How can parents and OAs support the campaign? <span>+</span></summary>
-          <p>Parents and OAs can send a polite, direct email to Mr Mike Windsor's office expressing their support for keeping Summer 2027 in place before beginning the biennial cycle.</p>
+          <summary>What happened in the meeting with the Head and Senior Deputy Head? <span>+</span></summary>
+          <p>We shared the strength of pupil support across Symphony Orchestra and Chapel Choir and outlined our
+            compromise proposal to honour Summer 2027 before moving to a 2027 &rarr; 2029 biennial rhythm. They gave us
+            a fair hearing and noted they would reflect on and discuss the points raised before following up.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>When will we hear the final decision? <span>+</span></summary>
+          <p>Senior Leadership will follow up once they have had time to reflect and discuss internally. Any confirmed
+            update will be shared with ensemble members and posted here.</p>
         </details>
 
         <details class="faq-item">
           <summary>Is this campaign respectful of our Music teachers and School Leadership? <span>+</span></summary>
-          <p>Yes. Our Music staff organise nearly 90 concerts a year and wholeheartedly support pupil music-making. This petition is a polite, constructive student request asking Senior Leadership to honour the 2027 cohort before moving to a 2027 &rarr; 2029 biennial schedule.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>How is the Germany tour funded, and is there enough family demand? <span>+</span></summary>
-          <p>Overseas Music tours are self-funded by participating families and coordinated internally. As the Head noted in his 16 November 2026 letter, a healthy level of parental and pupil interest had already been registered before the tour was deferred.</p>
+          <p>Yes. Our Music staff organise nearly 90 concerts a year and wholeheartedly support pupil music-making. This
+            petition was a polite, constructive student request asking Senior Leadership to honour the 2027 cohort
+            before moving to a 2027 &rarr; 2029 biennial schedule.</p>
         </details>
       </div>
     </section>
@@ -3909,9 +3921,14 @@
           <a href="https://savethetour.de/" class="footer-brand-link" aria-label="Save the 2027 Germany Music Tour">
             <img src="stt wordmark.svg" alt="Save The Tour" class="footer-wordmark" width="135" height="20" />
           </a>
-          <p class="footer-tagline">Student campaign to reinstate the 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir.</p>
+          <p class="footer-tagline">Student campaign regarding the 2027 Germany Music Tour for Symphony Orchestra and
+            Chapel Choir. Signatures closed; awaiting Leadership follow-up.</p>
           <a href="mailto:savethetour@gmail.com" class="footer-contact">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
             <span>savethetour@gmail.com</span>
           </a>
         </div>
@@ -3920,18 +3937,18 @@
           <div>
             <h3 class="footer-col-title">Campaign</h3>
             <ul class="footer-nav-list">
+              <li><a href="#status">Meeting Update</a></li>
               <li><a href="#context">Context</a></li>
               <li><a href="#case">The Case</a></li>
               <li><a href="#ensembles">Ensembles</a></li>
-              <li><a href="#programme">Programme Audio</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="footer-col-title">Take Action</h3>
+            <h3 class="footer-col-title">Archive</h3>
             <ul class="footer-nav-list">
-              <li><a href="#sign">Sign Petition</a></li>
+              <li><a href="#programme">Programme Audio</a></li>
               <li><a href="#wall">Supporter Wall</a></li>
-              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#faq">Timeline &amp; FAQ</a></li>
             </ul>
           </div>
         </nav>
@@ -3945,25 +3962,25 @@
   </footer>
 
   <div class="print-only-footer">
-    Printed from https://savethetour.de · Student Music Petition
+    Printed from https://savethetour.de · Student Music Petition Archive
   </div>
 
   <div class="mobile-float-bar" id="mobile-float-bar">
     <button type="button" class="btn" id="mobile-float-play" aria-label="Play or pause programme music">
-      <svg id="float-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+      <svg id="float-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6,4 20,12 6,20"></polygon>
+      </svg>
       <span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>
       <span class="float-play-label" id="float-play-label">Schumann</span>
     </button>
-    <a href="#sign" class="btn btn-primary">Sign Petition</a>
+    <a href="#status" class="btn btn-primary">Meeting Update</a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const GOOGLE_FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLScNF1AGP5XfFQdrR7sgww6hIrFCRbDnY7LugOu2weKuiYM3Lw/viewform?embedded=true";
-    const GOOGLE_FORM_DIRECT_URL = "https://forms.gle/3vtXWwWyg96toSUu6";
-    const GOOGLE_SHEET_CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSAJCE4VogF2_ALbLzfcmRIbe-dNh4g_EACIoCS2E9H2krpjwIVgUYzdDNVCTliq3mOUpbFOXqSjfg4/pub?gid=996191535&single=true&output=csv";
-    const SIGNATURE_GOAL        = 100;
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSAJCE4VogF2_ALbLzfcmRIbe-dNh4g_EACIoCS2E9H2krpjwIVgUYzdDNVCTliq3mOUpbFOXqSjfg4/pub?gid=996191535&single=true&output=csv";
+    const SIGNATURE_GOAL = 100;
 
     const storageHelper = (() => {
       const memory = {};
@@ -3979,7 +3996,7 @@
           memory[key] = val;
           try {
             window.localStorage.setItem(key, val);
-          } catch (e) {}
+          } catch (e) { }
         }
       };
     })();
@@ -3993,8 +4010,8 @@
     }
 
     const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon   = document.getElementById("theme-icon");
-    const themeLabel  = document.getElementById("theme-label");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
 
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
@@ -4027,11 +4044,11 @@
       themeIcon.classList.add("theme-spin");
     });
 
-    const mobileMenuBtn  = document.getElementById("mobile-menu-btn");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     const mobileMenuText = document.getElementById("mobile-menu-text");
     const mobileMenuIcon = document.getElementById("mobile-menu-icon");
-    const mobileDrawer   = document.getElementById("mobile-drawer");
-    const MENU_OPEN_SVG  = '<line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>';
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    const MENU_OPEN_SVG = '<line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>';
     const MENU_CLOSE_SVG = '<line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>';
 
     function closeMobileDrawer() {
@@ -4076,16 +4093,16 @@
     window.addEventListener("resize", updateScrollProgress, { passive: true });
     updateScrollProgress();
 
-    const signSection = document.getElementById("sign");
+    const statusSection = document.getElementById("status");
     const mobileFloat = document.getElementById("mobile-float-bar");
     if ("IntersectionObserver" in window) {
-      if (signSection && mobileFloat) {
-        const signObs = new IntersectionObserver(entries => {
+      if (statusSection && mobileFloat) {
+        const statusObs = new IntersectionObserver(entries => {
           entries.forEach(entry => {
-            mobileFloat.classList.toggle("hidden-on-sign", entry.isIntersecting);
+            mobileFloat.classList.toggle("hidden-on-status", entry.isIntersecting);
           });
         }, { threshold: 0.15 });
-        signObs.observe(signSection);
+        statusObs.observe(statusSection);
       }
 
       const navLinks = document.querySelectorAll(".desktop-nav a, .tablet-subnav a");
@@ -4184,47 +4201,47 @@
       }
     ];
 
-    const audioEl          = document.getElementById("programme-audio");
-    const miniPlayerWrap   = document.getElementById("mini-player-wrap");
-    const miniPlayer       = document.getElementById("mini-player");
-    const miniPickerBtn    = document.getElementById("mini-picker-btn");
-    const miniPickerPop    = document.getElementById("mini-picker-popover");
-    const miniTrackLabel   = document.getElementById("mini-track-label");
+    const audioEl = document.getElementById("programme-audio");
+    const miniPlayerWrap = document.getElementById("mini-player-wrap");
+    const miniPlayer = document.getElementById("mini-player");
+    const miniPickerBtn = document.getElementById("mini-picker-btn");
+    const miniPickerPop = document.getElementById("mini-picker-popover");
+    const miniTrackLabel = document.getElementById("mini-track-label");
     const popoverTrackList = document.getElementById("popover-track-list");
-    const popoverMvtsWrap  = document.getElementById("popover-mvts-wrap");
-    const popoverMvtStrip  = document.getElementById("popover-mvt-strip");
-    const drawerAudioCard  = document.getElementById("drawer-audio-card");
-    const drawerPlayBtn    = document.getElementById("drawer-play-btn");
-    const drawerPlayIcon   = document.getElementById("drawer-play-icon");
-    const drawerAudioEns   = document.getElementById("drawer-audio-ens");
+    const popoverMvtsWrap = document.getElementById("popover-mvts-wrap");
+    const popoverMvtStrip = document.getElementById("popover-mvt-strip");
+    const drawerAudioCard = document.getElementById("drawer-audio-card");
+    const drawerPlayBtn = document.getElementById("drawer-play-btn");
+    const drawerPlayIcon = document.getElementById("drawer-play-icon");
+    const drawerAudioEns = document.getElementById("drawer-audio-ens");
     const drawerAudioTitle = document.getElementById("drawer-audio-title");
-    const drawerAudioSub   = document.getElementById("drawer-audio-sub");
-    const drawerTrackGrid  = document.getElementById("drawer-track-grid");
-    const drawerMvtRow     = document.getElementById("drawer-mvt-row");
-    const mainPlayBtn      = document.getElementById("main-play-btn");
-    const mainPlayIcon     = document.getElementById("main-play-icon");
-    const miniPlayBtn      = document.getElementById("mini-play-btn");
-    const miniPlayIcon     = document.getElementById("mini-play-icon");
-    const mobileFloatPlay  = document.getElementById("mobile-float-play");
-    const floatPlayIcon    = document.getElementById("float-play-icon");
-    const floatPlayLabel   = document.getElementById("float-play-label");
-    const playerBadge      = document.getElementById("player-ensemble-badge");
-    const playerTitle      = document.getElementById("player-work-title");
-    const playerSubtitle   = document.getElementById("player-mvt-subtitle");
-    const playerStatus     = document.getElementById("player-status");
-    const mvtContainer     = document.getElementById("movement-pills");
-    const scrubberZone     = document.getElementById("scrubber-hitzone");
-    const scrubberProg     = document.getElementById("scrubber-progress");
-    const timeCurr         = document.getElementById("time-current");
-    const timeDur          = document.getElementById("time-duration");
+    const drawerAudioSub = document.getElementById("drawer-audio-sub");
+    const drawerTrackGrid = document.getElementById("drawer-track-grid");
+    const drawerMvtRow = document.getElementById("drawer-mvt-row");
+    const mainPlayBtn = document.getElementById("main-play-btn");
+    const mainPlayIcon = document.getElementById("main-play-icon");
+    const miniPlayBtn = document.getElementById("mini-play-btn");
+    const miniPlayIcon = document.getElementById("mini-play-icon");
+    const mobileFloatPlay = document.getElementById("mobile-float-play");
+    const floatPlayIcon = document.getElementById("float-play-icon");
+    const floatPlayLabel = document.getElementById("float-play-label");
+    const playerBadge = document.getElementById("player-ensemble-badge");
+    const playerTitle = document.getElementById("player-work-title");
+    const playerSubtitle = document.getElementById("player-mvt-subtitle");
+    const playerStatus = document.getElementById("player-status");
+    const mvtContainer = document.getElementById("movement-pills");
+    const scrubberZone = document.getElementById("scrubber-hitzone");
+    const scrubberProg = document.getElementById("scrubber-progress");
+    const timeCurr = document.getElementById("time-current");
+    const timeDur = document.getElementById("time-duration");
 
     let currentWorkIdx = 0;
-    let currentMvtIdx  = 0;
-    let sourceTryIdx   = 0;
-    let isPlaying      = false;
-    let isScrubbing    = false;
+    let currentMvtIdx = 0;
+    let sourceTryIdx = 0;
+    let isPlaying = false;
+    let isScrubbing = false;
 
-    const PLAY_SVG  = '<polygon points="6,4 20,12 6,20"></polygon>';
+    const PLAY_SVG = '<polygon points="6,4 20,12 6,20"></polygon>';
     const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
 
     function closeTrackPopover() {
@@ -4288,7 +4305,7 @@
 
     function renderCustomTrackPickers(workIdx, mvtIdx) {
       const activeWork = PROGRAMME_WORKS[workIdx];
-      const activeMvt  = activeWork.movements[mvtIdx];
+      const activeMvt = activeWork.movements[mvtIdx];
 
       if (miniTrackLabel) {
         miniTrackLabel.textContent = activeWork.movements.length > 1
@@ -4391,13 +4408,13 @@
           playbackRate: audioEl.playbackRate || 1,
           position: Math.min(audioEl.currentTime || 0, audioEl.duration)
         });
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function setMediaHandler(action, handler) {
       try {
         navigator.mediaSession.setActionHandler(action, handler);
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function updateMediaSession(work, mvt) {
@@ -4414,7 +4431,7 @@
             { src: artUrl, sizes: "800x500", type: "image/jpeg" }
           ]
         });
-      } catch (e) {}
+      } catch (e) { }
 
       setMediaHandler("play", () => {
         if (audioEl.paused) togglePlayPause();
@@ -4439,11 +4456,11 @@
 
     function loadTrack(workIdx, mvtIdx, autoPlay) {
       currentWorkIdx = workIdx;
-      currentMvtIdx  = mvtIdx;
-      sourceTryIdx   = 0;
+      currentMvtIdx = mvtIdx;
+      sourceTryIdx = 0;
 
       const work = PROGRAMME_WORKS[workIdx];
-      const mvt  = work.movements[mvtIdx];
+      const mvt = work.movements[mvtIdx];
 
       document.querySelectorAll(".work-tab[data-work]").forEach(btn => {
         const active = Number(btn.dataset.work) === workIdx;
@@ -4453,17 +4470,17 @@
 
       renderCustomTrackPickers(workIdx, mvtIdx);
 
-      playerBadge.textContent    = work.ensemble;
-      playerTitle.textContent    = work.title;
+      playerBadge.textContent = work.ensemble;
+      playerTitle.textContent = work.title;
       playerSubtitle.textContent = mvt.subtitle;
       [playerTitle, playerSubtitle].forEach(el => {
         el.classList.remove("track-swap-anim");
         void el.offsetWidth;
         el.classList.add("track-swap-anim");
       });
-      scrubberProg.style.width   = "0%";
-      timeCurr.textContent       = "0:00";
-      timeDur.textContent        = "--:--";
+      scrubberProg.style.width = "0%";
+      timeCurr.textContent = "0:00";
+      timeDur.textContent = "--:--";
 
       mvtContainer.innerHTML = "";
       work.movements.forEach((item, idx) => {
@@ -4561,7 +4578,7 @@
         scrubberProg.style.width = pct + "%";
         scrubberZone.setAttribute("aria-valuenow", String(Math.round(pct)));
         timeCurr.textContent = formatTime(audioEl.currentTime);
-        timeDur.textContent  = formatTime(audioEl.duration);
+        timeDur.textContent = formatTime(audioEl.duration);
       }
     });
 
@@ -4588,7 +4605,7 @@
     scrubberZone.addEventListener("pointerdown", e => {
       isScrubbing = true;
       scrubberZone.classList.add("scrubbing");
-      try { scrubberZone.setPointerCapture(e.pointerId); } catch (err) {}
+      try { scrubberZone.setPointerCapture(e.pointerId); } catch (err) { }
       scrubAtClientX(e.clientX);
     });
 
@@ -4600,7 +4617,7 @@
       if (!isScrubbing) return;
       isScrubbing = false;
       scrubberZone.classList.remove("scrubbing");
-      try { scrubberZone.releasePointerCapture(e.pointerId); } catch (err) {}
+      try { scrubberZone.releasePointerCapture(e.pointerId); } catch (err) { }
     }
 
     scrubberZone.addEventListener("pointerup", endScrub);
@@ -4641,157 +4658,6 @@
     });
 
     loadTrack(0, 0, false);
-
-    (() => {
-      const formContainer   = document.getElementById("form-container");
-      const embedStage      = document.getElementById("form-embed-stage");
-      const fallbackTitle   = document.getElementById("form-fallback-title");
-      const fallbackDesc    = document.getElementById("form-fallback-desc");
-      const retryBtn        = document.getElementById("form-retry-btn");
-      const dockBar         = document.getElementById("form-dock-bar");
-      const dockTitle       = document.getElementById("form-dock-title");
-      const dockSub         = document.getElementById("form-dock-sub");
-
-      if (!formContainer || !embedStage) return;
-
-      const ua = navigator.userAgent || "";
-      const isInAppBrowser = /WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|TikTok|BytedanceWebview|LinkedInApp|Twitter/i.test(ua)
-        || (/(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(ua));
-      const isSafariLike = (/^((?!chrome|android|crios|fxios).)*safari/i.test(ua))
-        || (/iPhone|iPad|iPod/i.test(ua) && !isInAppBrowser);
-
-      let loadTimer = null;
-      let hasStartedMount = false;
-
-      function showCompactFallback(title, desc, retryLabel) {
-        clearTimeout(loadTimer);
-        formContainer.classList.remove("is-loaded");
-        formContainer.classList.add("is-compact");
-        if (fallbackTitle) fallbackTitle.textContent = title;
-        if (fallbackDesc) fallbackDesc.textContent = desc;
-        if (retryBtn) retryBtn.textContent = retryLabel || "Try Again";
-      }
-
-      function highlightDock(title, sub) {
-        if (!dockBar) return;
-        dockBar.classList.add("is-highlighted");
-        if (title && dockTitle) dockTitle.textContent = title;
-        if (sub && dockSub) dockSub.textContent = sub;
-      }
-
-      function mountEmbeddedForm() {
-        if (!GOOGLE_FORM_EMBED_URL || !GOOGLE_FORM_EMBED_URL.startsWith("https://")) {
-          showCompactFallback(
-            "Open the Petition Form Directly",
-            "Sign with your School Google account in a new tab.",
-            "Reload"
-          );
-          return;
-        }
-
-        if (navigator.onLine === false) {
-          showCompactFallback(
-            "You appear to be offline",
-            "Reconnect to the internet to load the petition form, or open it directly once you're back online.",
-            "Try Again"
-          );
-          return;
-        }
-
-        clearTimeout(loadTimer);
-        formContainer.classList.remove("is-compact", "is-loaded");
-
-        const existingIframe = embedStage.querySelector("iframe");
-        if (existingIframe) existingIframe.remove();
-
-        const iframe = document.createElement("iframe");
-        iframe.src = GOOGLE_FORM_EMBED_URL;
-        iframe.title = "Official Petition Google Form";
-        iframe.setAttribute("aria-label", "Official Petition Google Form");
-
-        const mountStart = performance.now();
-        let settled = false;
-
-        iframe.addEventListener("load", () => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(loadTimer);
-          formContainer.classList.add("is-loaded");
-
-          const elapsed = performance.now() - mountStart;
-          if (elapsed < 180) {
-            highlightDock(
-              "Seeing a blank box or refused connection?",
-              "Your browser may have blocked the embedded Google sign-in — open the form directly instead."
-            );
-          } else if (isSafariLike) {
-            highlightDock(
-              "Safari / iPhone sign-in issue?",
-              "Apple's privacy settings can occasionally block Google login inside embeds. Tap to open directly."
-            );
-          }
-        });
-
-        iframe.addEventListener("error", () => {
-          if (settled) return;
-          settled = true;
-          showCompactFallback(
-            "Embedded form couldn't load",
-            "Your browser or school network blocked the embedded Google Form. Open it directly in a new tab to sign.",
-            "Try Again"
-          );
-        });
-
-        embedStage.appendChild(iframe);
-
-        loadTimer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          showCompactFallback(
-            "Embedded form is taking too long to load",
-            "Google Forms can sometimes stall inside embedded frames. Open it directly in a new tab — it only takes a few seconds.",
-            "Try Embedded Form Again"
-          );
-        }, 7000);
-      }
-
-      if (retryBtn) {
-        retryBtn.addEventListener("click", () => {
-          hasStartedMount = true;
-          mountEmbeddedForm();
-        });
-      }
-
-      function initFormSmartly() {
-        if (hasStartedMount) return;
-        hasStartedMount = true;
-
-        if (isInAppBrowser) {
-          showCompactFallback(
-            "Open in your browser to sign",
-            "In-app browsers (like WhatsApp or Instagram) usually block School Google Sign-In inside embedded forms. Open the form directly to sign smoothly.",
-            "Try Embedded Form Anyway"
-          );
-          return;
-        }
-
-        mountEmbeddedForm();
-      }
-
-      if ("IntersectionObserver" in window && window.location.hash !== "#sign") {
-        const formObs = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              initFormSmartly();
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: "320px 0px" });
-        formObs.observe(formContainer);
-      } else {
-        initFormSmartly();
-      }
-    })();
 
     let verifiedSigners = [];
     const displayedCounts = {};
@@ -4900,10 +4766,10 @@
       animateNumber("total-count", total, 520);
       if (total >= SIGNATURE_GOAL) {
         pctWrap.classList.add("goal-hit");
-        pctWrap.innerHTML = `<span id="progress-pct">${rawPct}%</span> · Target reached!`;
+        pctWrap.innerHTML = `Signatures closed &middot; <span id="progress-pct">${rawPct}%</span> of initial target`;
       } else {
         pctWrap.classList.remove("goal-hit");
-        pctWrap.innerHTML = `<span id="progress-pct">${rawPct}%</span> of student target`;
+        pctWrap.innerHTML = `Signatures closed &middot; <span id="progress-pct">${rawPct}%</span> of initial 100 target`;
       }
 
       document.getElementById("progress-fill").style.width = barPct + "%";
@@ -4932,13 +4798,13 @@
       const e = (ensemble || "").toLowerCase();
       if (isMultipleOrBigBand(e)) return "multiple";
       if (e.includes("orchestra")) return "orchestra";
-      if (e.includes("choir"))     return "choir";
+      if (e.includes("choir")) return "choir";
       return "multiple";
     }
 
     function renderSupporterWall() {
-      const grid   = document.getElementById("wall-grid");
-      const query  = document.getElementById("wall-search").value.trim().toLowerCase();
+      const grid = document.getElementById("wall-grid");
+      const query = document.getElementById("wall-search").value.trim().toLowerCase();
       const filter = document.getElementById("wall-filter").value;
 
       const filtered = verifiedSigners.filter(s => {
@@ -4955,9 +4821,9 @@
       const wallStatusEl = document.getElementById("wall-count-status");
       if (wallStatusEl) {
         if (verifiedSigners.length === 0) {
-          wallStatusEl.textContent = "0 verified signatures synced yet";
+          wallStatusEl.textContent = "0 verified signatures recorded";
         } else if (filter === "ALL" && !query) {
-          wallStatusEl.textContent = `Showing all ${verifiedSigners.length} verified signature${verifiedSigners.length === 1 ? "" : "s"}`;
+          wallStatusEl.textContent = `Showing all ${verifiedSigners.length} verified signature${verifiedSigners.length === 1 ? "" : "s"} (petition closed)`;
         } else {
           wallStatusEl.textContent = `Showing ${filtered.length} of ${verifiedSigners.length} verified signature${verifiedSigners.length === 1 ? "" : "s"}`;
         }
@@ -4966,12 +4832,11 @@
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="wall-empty">
-            <strong>${verifiedSigners.length === 0 ? "No verified signatures synced yet." : "No matching signatures found."}</strong>
-            <p style="margin:6px 0 0; font-size:14px;">${
-              verifiedSigners.length === 0
-                ? "Once the Google Form and Public_Wall CSV link are connected, verified signatures will appear here automatically."
-                : "Try clearing your search box or selecting All Ensembles."
-            }</p>
+            <strong>${verifiedSigners.length === 0 ? "No verified signatures recorded." : "No matching signatures found."}</strong>
+            <p style="margin:6px 0 0; font-size:14px;">${verifiedSigners.length === 0
+            ? "Verified signatures could not be loaded right now."
+            : "Try clearing your search box or selecting All Ensembles."
+          }</p>
           </div>`;
         return;
       }
@@ -5038,7 +4903,6 @@
         renderSupporterWall();
         realignInitialHash();
         if (refreshBtn) refreshBtn.classList.remove("is-syncing");
-        if (notify) showToast("Connect GOOGLE_SHEET_CSV_URL in index.html to sync");
         return;
       }
 
@@ -5066,10 +4930,10 @@
 
         updateCounters(verifiedSigners);
         renderSupporterWall();
-        if (notify) showToast("Synced " + verifiedSigners.length + " verified signatures");
+        if (notify) showToast("Loaded " + verifiedSigners.length + " verified signatures");
       } catch (err) {
         renderSupporterWall();
-        if (notify) showToast("Could not reach Public_Wall CSV right now");
+        if (notify) showToast("Could not reach supporter archive right now");
       } finally {
         if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("is-syncing"), 320);
         realignInitialHash();
@@ -5194,30 +5058,10 @@
     document.getElementById("refresh-wall-btn").addEventListener("click", () => syncPublicWall(true));
     syncPublicWall(false);
 
-    const SHARE_URL  = "https://savethetour.de/";
-    const SHARE_TEXT = "Sign the student petition to save the Summer 2027 Germany Music Tour for Symphony Orchestra and Chapel Choir: https://savethetour.de/";
+    const SHARE_URL = "https://savethetour.de/";
 
     document.getElementById("print-dossier-btn").addEventListener("click", () => {
-      document.body.classList.remove("print-letter-only");
       window.print();
-    });
-
-    window.addEventListener("afterprint", () => {
-      document.body.classList.remove("print-letter-only");
-    });
-
-    document.getElementById("post-sign-refresh-btn").addEventListener("click", () => {
-      const wallEl = document.getElementById("wall");
-      if (wallEl) wallEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      syncPublicWall(true);
-    });
-
-    document.getElementById("post-sign-share-btn").addEventListener("click", () => {
-      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener,noreferrer");
-    });
-
-    document.getElementById("whatsapp-share-btn").addEventListener("click", () => {
-      window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("copy-link-btn").addEventListener("click", async () => {
@@ -5225,11 +5069,10 @@
         await navigator.clipboard.writeText(SHARE_URL);
         showToast("Copied https://savethetour.de/");
       } catch (e) {
-        showToast("Share link: https://savethetour.de/");
+        showToast("Link: https://savethetour.de/");
       }
     });
 
-    // Smooth scroll-triggered reveals with subtle stagger
     (() => {
       document.documentElement.classList.add("js-ready");
 
@@ -5237,14 +5080,13 @@
         "main section:not(.hero) > .eyebrow",
         "main section:not(.hero) > h2",
         "main section:not(.hero) > .lead",
+        ".status-panel",
         ".grid-2 .card",
         ".cycle-table-wrap",
         ".case-row",
         ".ensemble-card",
         ".listening-room",
         ".privacy-banner",
-        ".form-frame-box",
-        ".post-sign-bar",
         ".timeline-grid .card",
         ".faq-item"
       ];
@@ -5278,4 +5120,5 @@
     })();
   </script>
 </body>
+
 </html>
