@@ -9,6 +9,19 @@
     content="Campaign update: Signatures are now closed following our meeting with the Head and Senior Deputy Head regarding the Summer 2027 Germany Music Tour." />
   <link rel="canonical" href="https://savethetour.de/" />
 
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("savethetour_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) { }
+    })();
+  </script>
+
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -38,6 +51,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://docs.google.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Fira+Code:wght@400;500;600&family=Lato:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap"
     rel="stylesheet" />
@@ -45,9 +59,11 @@
   <style>
     :root {
       --bg: #F8F7F4;
+      --bg-alt: #F2F0EA;
       --surface: #FFFFFF;
       --surface-subtle: #F1EFEA;
       --ink: #141820;
+      --ink-body: #2C3340;
       --ink-muted: #525B6C;
       --border: #E2DFD7;
       --border-strong: #C9C4B8;
@@ -59,24 +75,28 @@
       --cerise-400: #ED6697;
       --cerise: var(--cerise-600);
       --cerise-hover: var(--cerise-700);
+      --cerise-tint: rgba(204, 46, 103, 0.07);
       --cerise-gradient: linear-gradient(90deg, var(--cerise-800), var(--cerise-600), var(--cerise-500), var(--cerise-400));
       --cerise-btn-gradient: linear-gradient(135deg, #D93872, #A82051);
       --cerise-btn-hover: linear-gradient(135deg, #C22B61, #8C1A43);
-      --header-bg: rgba(248, 247, 244, 0.94);
+      --header-bg: rgba(248, 247, 244, 0.92);
       --shadow-sm: 0 2px 8px rgba(20, 24, 32, 0.04);
-      --shadow-md: 0 8px 24px rgba(20, 24, 32, 0.08);
+      --shadow-md: 0 10px 28px rgba(20, 24, 32, 0.07);
+      --shadow-lg: 0 16px 38px rgba(20, 24, 32, 0.11);
       --font-serif: 'Asul', Georgia, serif;
       --font-sans: 'Nunito', 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius: 8px;
-      --max-w: 1040px;
+      --radius: 12px;
+      --max-w: 1080px;
     }
 
     :root[data-theme="dark"] {
       --bg: #0F1218;
+      --bg-alt: #131720;
       --surface: #171C26;
       --surface-subtle: #1F2633;
       --ink: #F1F3F5;
+      --ink-body: #D5DBE5;
       --ink-muted: #A1AAB8;
       --border: #2A3242;
       --border-strong: #3C475C;
@@ -88,12 +108,14 @@
       --cerise-400: #F57DA9;
       --cerise: var(--cerise-500);
       --cerise-hover: var(--cerise-400);
+      --cerise-tint: rgba(235, 92, 144, 0.11);
       --cerise-gradient: linear-gradient(90deg, var(--cerise-800), var(--cerise-700), var(--cerise-500), var(--cerise-400));
       --cerise-btn-gradient: linear-gradient(135deg, #E0467E, #AB2253);
       --cerise-btn-hover: linear-gradient(135deg, #EB5C90, #C22B61);
-      --header-bg: rgba(15, 18, 24, 0.94);
+      --header-bg: rgba(15, 18, 24, 0.92);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
     }
 
     *,
@@ -128,10 +150,35 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
       overflow-wrap: break-word;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 200;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--cerise-700);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: var(--shadow-md);
+      transition: top 0.16s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
     }
 
     ::-webkit-scrollbar {
@@ -201,16 +248,97 @@
       color: inherit;
     }
 
+    /* --- Top Dismissible Site Alert --- */
+    .site-alert {
+      background: linear-gradient(90deg, var(--cerise-900), var(--cerise-700));
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13.5px;
+      line-height: 1.45;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .site-alert[hidden] {
+      display: none;
+    }
+
+    .site-alert-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 9px max(22px, env(safe-area-inset-right, 22px)) 9px max(22px, env(safe-area-inset-left, 22px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-alert-body {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      min-width: 0;
+    }
+
+    .site-alert-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .site-alert-text {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .site-alert-link {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .site-alert-link:hover {
+      opacity: 0.88;
+    }
+
+    .site-alert-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .site-alert-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
     /* --- Header & Navigation --- */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 90;
       background: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding-top: env(safe-area-inset-top, 0px);
       transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
@@ -239,7 +367,7 @@
     .header-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 10px max(18px, env(safe-area-inset-right, 18px)) 10px max(18px, env(safe-area-inset-left, 18px));
+      padding: 10px max(22px, env(safe-area-inset-right, 22px)) 10px max(22px, env(safe-area-inset-left, 22px));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -259,7 +387,7 @@
       display: block;
       filter: brightness(0);
       opacity: 0.92;
-      transition: filter 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+      transition: filter 0.2s ease, opacity 0.2s ease;
     }
 
     :root[data-theme="dark"] .brand-wordmark {
@@ -269,13 +397,12 @@
 
     .brand-link:hover .brand-wordmark {
       opacity: 1;
-      transform: translateY(-0.5px);
     }
 
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-muted);
@@ -298,7 +425,7 @@
       background: var(--cerise);
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.2s ease;
     }
 
     .desktop-nav a:hover::after,
@@ -320,6 +447,7 @@
       flex-shrink: 0;
     }
 
+    /* --- Mini Player --- */
     .mini-player-wrap {
       position: relative;
       display: inline-flex;
@@ -336,7 +464,7 @@
       padding: 4px;
       height: 40px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .mini-player:hover,
@@ -346,6 +474,7 @@
 
     .mini-player.is-playing {
       border-color: var(--cerise);
+      box-shadow: 0 0 0 3px var(--cerise-tint);
     }
 
     .mini-play-btn {
@@ -365,11 +494,10 @@
 
     .mini-play-btn:hover {
       background: var(--cerise-hover);
-      transform: scale(1.04);
     }
 
     .mini-play-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.94);
     }
 
     .mini-picker-btn {
@@ -386,7 +514,7 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .mini-picker-btn:hover,
@@ -406,7 +534,7 @@
       height: 13px;
       color: var(--ink-muted);
       flex-shrink: 0;
-      transition: transform 0.18s ease, color 0.15s ease;
+      transition: transform 0.18s ease;
     }
 
     .mini-player.is-open .mini-chevron {
@@ -432,6 +560,11 @@
       width: 2.5px;
       height: 4px;
       border-radius: 999px;
+      background: currentColor;
+    }
+
+    .mini-player .mini-eq span,
+    .mobile-float-bar .mini-eq span {
       background: var(--cerise);
     }
 
@@ -469,15 +602,11 @@
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
-      box-shadow: 0 18px 44px rgba(15, 18, 24, 0.18);
+      box-shadow: var(--shadow-lg);
       padding: 12px;
       z-index: 110;
       display: none;
       text-align: left;
-    }
-
-    :root[data-theme="dark"] .track-popover {
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
     }
 
     .track-popover.open {
@@ -564,9 +693,6 @@
     }
 
     .popover-track-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 600;
@@ -640,7 +766,6 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .popover-mvt-chip:hover {
@@ -687,14 +812,26 @@
       border-top: 1px solid var(--border);
       overflow-x: auto;
       white-space: nowrap;
-      padding: 7px 18px;
+      padding: 7px 20px;
       gap: 18px;
       font-size: 13px;
       font-weight: 600;
       color: var(--ink-muted);
     }
 
-    /* Improved Mobile Drawer Navigation */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 24, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 88;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
     .mobile-drawer {
       display: none;
       border-top: 1px solid var(--border);
@@ -702,28 +839,12 @@
       padding: 12px 16px 18px;
       max-height: calc(100dvh - 61px);
       overflow-y: auto;
-      box-shadow: 0 18px 36px rgba(15, 18, 24, 0.14);
-    }
-
-    :root[data-theme="dark"] .mobile-drawer {
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      overscroll-behavior: contain;
+      box-shadow: var(--shadow-lg);
     }
 
     .mobile-drawer.open {
       display: block;
-      animation: drawerSlideDown 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes drawerSlideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     .mobile-drawer-list {
@@ -742,23 +863,20 @@
       font-size: 15px;
       font-weight: 600;
       color: var(--ink);
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .drawer-link:hover,
-    .drawer-link:active {
+    .drawer-link:hover {
       background: var(--surface-subtle);
       color: var(--cerise);
     }
 
     .drawer-link.active {
-      background: rgba(204, 46, 103, 0.08);
+      background: var(--cerise-tint);
       border-color: rgba(204, 46, 103, 0.24);
       color: var(--cerise-700);
     }
 
     :root[data-theme="dark"] .drawer-link.active {
-      background: rgba(235, 92, 144, 0.12);
       border-color: rgba(235, 92, 144, 0.28);
       color: var(--cerise-400);
     }
@@ -766,12 +884,7 @@
     .drawer-link-meta {
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 500;
       color: var(--ink-muted);
-    }
-
-    .drawer-link.active .drawer-link-meta {
-      color: var(--cerise);
     }
 
     .drawer-footer-row {
@@ -788,20 +901,24 @@
       padding-right: 4px;
     }
 
-    /* --- Main Layout & Typography --- */
+    /* --- Layout & Editorial Sections --- */
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 max(20px, env(safe-area-inset-right, 20px)) 0 max(20px, env(safe-area-inset-left, 20px));
+      padding: 0 max(22px, env(safe-area-inset-right, 22px)) 0 max(22px, env(safe-area-inset-left, 22px));
     }
 
-    section {
-      padding: 56px 0;
+    .page-section {
+      padding: clamp(72px, 8.5vw, 96px) 0;
       border-bottom: 1px solid var(--border);
-      scroll-margin-top: 72px;
+      scroll-margin-top: 68px;
     }
 
-    section:last-of-type {
+    .page-section.is-alt {
+      background-color: var(--bg-alt);
+    }
+
+    .page-section:last-of-type {
       border-bottom: none;
     }
 
@@ -809,19 +926,19 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cerise);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
 
     .eyebrow::before {
       content: "";
-      width: 18px;
-      height: 2.5px;
+      width: 16px;
+      height: 2px;
       border-radius: 999px;
       background: var(--cerise-gradient);
       flex-shrink: 0;
@@ -833,15 +950,15 @@
       gap: 8px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--cerise-600);
+      background: var(--cerise-tint);
+      border: 1px solid rgba(204, 46, 103, 0.35);
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--cerise-700);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     :root[data-theme="dark"] .status-pill {
@@ -858,18 +975,18 @@
 
     h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
-      line-height: 1.12;
+      font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+      line-height: 1.1;
       font-weight: 700;
       letter-spacing: -0.015em;
       text-wrap: balance;
-      margin: 0 0 18px;
+      margin: 0 0 20px;
     }
 
     h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      line-height: 1.2;
+      font-size: clamp(1.75rem, 3.1vw, 2.35rem);
+      line-height: 1.18;
       font-weight: 700;
       text-wrap: balance;
       margin: 0 0 14px;
@@ -879,32 +996,46 @@
       font-family: var(--font-serif);
       font-size: 1.25rem;
       line-height: 1.3;
-      font-weight: 600;
+      font-weight: 700;
       text-wrap: balance;
-      margin: 0 0 8px;
+      margin: 0 0 10px;
     }
 
     .lead {
-      font-size: clamp(1.02rem, 1.5vw, 1.15rem);
-      color: var(--ink-muted);
-      max-width: 68ch;
+      font-size: clamp(1.04rem, 1.4vw, 1.14rem);
+      line-height: 1.68;
+      color: var(--ink-body);
+      max-width: 62ch;
       text-wrap: pretty;
-      margin: 0 0 26px;
+      margin: 0 0 32px;
     }
 
     p {
       text-wrap: pretty;
     }
 
+    /* --- Slimmed-Down Hero --- */
     .hero {
-      padding-top: 44px;
+      padding-top: clamp(44px, 6vw, 68px);
+      padding-bottom: clamp(56px, 7vw, 80px);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-top-grid .lead {
+      margin-bottom: 28px;
     }
 
     .quick-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 30px;
+      gap: 12px;
     }
 
     .btn {
@@ -921,59 +1052,40 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, color 0.18s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
 
     .btn:not(.btn-primary):hover {
       background: var(--surface-subtle);
       border-color: var(--cerise);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(20, 24, 32, 0.06);
     }
 
     .btn:active {
-      transform: translateY(0) scale(0.985);
+      transform: scale(0.985);
     }
 
     .btn-primary {
-      position: relative;
-      overflow: hidden;
       background: var(--cerise-btn-gradient);
       border-color: var(--cerise-700);
       color: #FFFFFF;
       box-shadow: 0 3px 12px rgba(204, 46, 103, 0.22);
     }
 
-    .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
-      transform: translateX(-120%);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .btn-primary:hover::after {
-      transform: translateX(120%);
-    }
-
     .btn-primary:hover {
       background: var(--cerise-btn-hover);
       border-color: var(--cerise-800);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(204, 46, 103, 0.32);
+      box-shadow: 0 5px 16px rgba(204, 46, 103, 0.3);
     }
 
     .hero-media {
-      margin: 0 0 28px;
+      margin: 0;
     }
 
     .hero-media-frame {
       border-radius: calc(var(--radius) + 2px);
       overflow: hidden;
       border: 1px solid var(--border);
-      aspect-ratio: 16 / 7;
+      aspect-ratio: 4 / 3;
       background: var(--surface-subtle);
       box-shadow: var(--shadow-md);
     }
@@ -982,31 +1094,22 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .hero-media-frame:hover img {
-      transform: scale(1.025);
     }
 
     .hero-caption {
-      margin-top: 8px;
+      margin-top: 10px;
       color: var(--ink-muted);
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      font-size: 12.5px;
     }
 
+    /* --- Compact Hero Counter Card --- */
     .counter-card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) + 2px);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-md);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
 
@@ -1026,13 +1129,13 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .counter-main {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
       font-weight: 600;
     }
 
@@ -1054,167 +1157,87 @@
 
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 10px;
       border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       overflow: hidden;
-      margin-bottom: 18px;
     }
 
     .progress-fill {
-      position: relative;
-      overflow: hidden;
       height: 100%;
       width: 0%;
       background: var(--cerise-gradient);
       border-radius: 999px;
-      box-shadow: 0 0 10px rgba(204, 46, 103, 0.28);
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
-      transform: translateX(-100%);
-      animation: progressSheen 2.8s ease-in-out infinite;
-    }
-
-    @keyframes progressSheen {
-      0% {
-        transform: translateX(-100%);
-      }
-
-      55%,
-      100% {
-        transform: translateX(160%);
-      }
-    }
-
-    .ensemble-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .stat-box {
-      padding: 11px 13px;
-      border-radius: var(--radius);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--cerise);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .stat-box[data-filter-ens] {
-      cursor: pointer;
-    }
-
-    .stat-box:nth-child(1) {
-      border-left-color: var(--cerise-900);
-    }
-
-    .stat-box:nth-child(2) {
-      border-left-color: var(--cerise-700);
-    }
-
-    .stat-box:nth-child(3) {
-      border-left-color: var(--cerise-500);
-    }
-
-    .stat-box:hover {
-      border-color: rgba(204, 46, 103, 0.35);
-      background: var(--surface-subtle);
-      transform: translateY(-2px);
-    }
-
-    .stat-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--ink);
-      display: block;
-    }
-
-    .stat-label {
-      font-size: 12.5px;
-      color: var(--ink-muted);
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      transition: border-color 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .card:hover {
-      border-color: rgba(204, 46, 103, 0.34);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
+    .card p {
+      margin: 0;
+      color: var(--ink-body);
+      font-size: 15.5px;
+      line-height: 1.68;
+      max-width: 62ch;
     }
 
     .card-accent-cerise {
-      border-top: 3px solid var(--cerise-600);
+      border-top: 3.5px solid var(--cerise-600);
     }
 
     .card-accent-deep {
-      border-top: 3px solid var(--cerise-900);
+      border-top: 3.5px solid var(--cerise-900);
     }
 
     .card-kicker {
       display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 3px 9px;
-      border-radius: 4px;
-      background: var(--bg);
-      border: 1px solid var(--cerise-600);
+      border-radius: 5px;
+      background: var(--cerise-tint);
+      border: 1px solid rgba(204, 46, 103, 0.35);
       color: var(--cerise-700);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .card-kicker-deep {
-      border-color: var(--cerise-900);
-      color: var(--cerise-900);
+      background: var(--bg);
+      border-color: var(--border-strong);
+      color: var(--ink-muted);
     }
 
     :root[data-theme="dark"] .card-kicker {
-      color: var(--cerise-500);
-    }
-
-    :root[data-theme="dark"] .card-kicker-deep {
-      border-color: var(--cerise-700);
       color: var(--cerise-400);
     }
 
-    /* Meeting Status Box */
+    :root[data-theme="dark"] .card-kicker-deep {
+      color: var(--ink-muted);
+    }
+
+    /* --- Status Panel --- */
     .status-panel {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) + 2px);
-      padding: 28px 30px;
+      padding: 30px 32px;
       box-shadow: var(--shadow-md);
       overflow: hidden;
     }
@@ -1232,14 +1255,17 @@
     .status-panel-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 24px;
+      gap: 32px;
       align-items: start;
       margin-top: 14px;
     }
 
     .status-summary p {
-      margin: 0 0 14px;
-      color: var(--ink-muted);
+      margin: 0 0 16px;
+      color: var(--ink-body);
+      font-size: 15.5px;
+      line-height: 1.7;
+      max-width: 62ch;
     }
 
     .status-summary p:last-child {
@@ -1254,23 +1280,35 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 18px;
+      position: relative;
     }
 
     .status-check-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .status-check-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 11.5px;
+      top: 26px;
+      bottom: -16px;
+      width: 1.5px;
+      background: var(--border-strong);
     }
 
     .status-badge-icon {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -1280,6 +1318,8 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
+      position: relative;
+      z-index: 1;
     }
 
     .status-badge-icon.done {
@@ -1289,8 +1329,9 @@
 
     .status-badge-icon.pending {
       background: var(--surface);
-      border: 1.5px solid var(--cerise-600);
+      border: 2px solid var(--cerise-600);
       color: var(--cerise-700);
+      box-shadow: 0 0 0 3px var(--cerise-tint);
     }
 
     :root[data-theme="dark"] .status-badge-icon.pending {
@@ -1298,7 +1339,7 @@
     }
 
     .status-panel-footer {
-      margin-top: 22px;
+      margin-top: 26px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -1310,152 +1351,338 @@
       color: var(--ink-muted);
     }
 
-    /* Domestic Alternative Proof of Concept */
-    .alt-summary-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
+    .doc-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3.5px solid var(--cerise);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
     }
 
-    .alt-metric {
+    .doc-callout:hover {
+      border-color: var(--cerise);
+      background: var(--surface-subtle);
+      transform: translateY(-1px);
+    }
+
+    .doc-callout-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: var(--cerise-tint);
+      color: var(--cerise-700);
+      border: 1px solid rgba(204, 46, 103, 0.3);
+      flex-shrink: 0;
+    }
+
+    :root[data-theme="dark"] .doc-callout-badge {
+      color: var(--cerise-400);
+    }
+
+    .doc-callout-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .doc-callout-link {
+      color: var(--cerise);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* --- Schedule Comparison Cards --- */
+    .schedule-compare {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .schedule-track {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .alt-metric-label {
-      display: block;
+    .schedule-track.is-muted {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+    }
+
+    .schedule-track.is-proposed {
+      border: 1.5px solid var(--cerise-600);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .schedule-track.is-proposed::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3.5px;
+      background: var(--cerise-gradient);
+    }
+
+    .schedule-track-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .schedule-track-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .schedule-track.is-proposed .schedule-track-title {
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .schedule-track.is-proposed .schedule-track-title {
+      color: var(--cerise-400);
+    }
+
+    .schedule-badge {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
       color: var(--ink-muted);
+    }
+
+    .schedule-badge.is-cerise {
+      background: var(--cerise-tint);
+      border-color: var(--cerise-600);
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .schedule-badge.is-cerise {
+      color: var(--cerise-400);
+    }
+
+    .tour-years-inline {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tour-years-inline .sep {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .tour-years-inline .year-highlight {
+      color: var(--cerise);
+      font-weight: 700;
+    }
+
+    .tour-cycle-note {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: auto;
+    }
+
+    .schedule-impact {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+      max-width: 58ch;
+    }
+
+    /* --- 3-Day UK Itinerary Columns --- */
+    .itinerary-days {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .day-column {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-column-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--cerise-600);
+    }
+
+    .day-column:nth-child(1) .day-column-head {
+      border-bottom-color: var(--cerise-800);
+    }
+
+    .day-column:nth-child(2) .day-column-head {
+      border-bottom-color: var(--cerise-600);
+    }
+
+    .day-column:nth-child(3) .day-column-head {
+      border-bottom-color: var(--cerise-400);
+    }
+
+    .day-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .day-city {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cerise);
+    }
+
+    .day-events {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .day-event {
+      position: relative;
+      padding-left: 14px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .day-event-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
       margin-bottom: 4px;
     }
 
-    .alt-metric-val {
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .alt-metric-sub {
-      display: block;
-      font-size: 13px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .alt-budget-card {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-    }
-
-    .alt-budget-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .alt-budget-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 14px;
-    }
-
-    .alt-budget-cost {
+    .day-event-time {
       font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--cerise);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .alt-budget-name {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      display: block;
-    }
-
-    .alt-budget-note {
-      font-size: 12.5px;
       color: var(--ink-muted);
-      display: block;
-      margin-top: 3px;
-      line-height: 1.4;
     }
 
-    .case-list {
-      border-top: 1px solid var(--border);
+    .day-event-ens {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cerise-700);
     }
 
-    .case-row {
+    :root[data-theme="dark"] .day-event-ens {
+      color: var(--cerise-400);
+    }
+
+    .day-event-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--ink-body);
+    }
+
+    /* --- Case 3-Column Bento --- */
+    .case-grid {
       display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      padding: 24px 12px;
-      border-bottom: 1px solid var(--border);
-      align-items: start;
-      border-radius: var(--radius);
-      transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
-    .case-row:hover {
+    .case-card {
       background: var(--surface);
-      transform: translateX(3px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
     }
 
     .case-num {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
       background: var(--cerise-600);
-      border: 1px solid transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: #FFFFFF;
       line-height: 1;
-      margin-top: 2px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
 
-    .case-row:hover .case-num {
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(204, 46, 103, 0.28);
-    }
-
-    .case-row:nth-child(1) .case-num {
+    .case-card:nth-child(1) .case-num {
       background: var(--cerise-800);
     }
 
-    .case-row:nth-child(2) .case-num {
+    .case-card:nth-child(2) .case-num {
       background: var(--cerise-600);
     }
 
-    .case-row:nth-child(3) .case-num {
+    .case-card:nth-child(3) .case-num {
       background: var(--cerise-500);
     }
 
-    .case-row p {
+    .case-card p {
       margin: 0;
-      color: var(--ink-muted);
+      color: var(--ink-body);
+      font-size: 15px;
+      line-height: 1.66;
     }
 
+    /* --- Ensembles --- */
     .ensemble-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1463,13 +1690,14 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
 
     .ensemble-card:hover {
       border-color: var(--cerise-600);
-      transform: translateY(-3px);
       box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
     .ensemble-img-wrap {
@@ -1487,38 +1715,39 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ensemble-card:hover img {
-      transform: scale(1.04);
+      transform: scale(1.025);
     }
 
     .ensemble-card-body {
-      padding: 18px 20px 20px;
+      padding: 22px 24px 24px;
       flex: 1;
     }
 
     .ensemble-card-body p {
       margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      max-width: 58ch;
     }
 
+    /* --- Listening Room --- */
     .listening-room {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) + 2px);
-      padding: 24px;
+      padding: 28px;
       box-shadow: var(--shadow-md);
       overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .listening-room.is-playing {
       border-color: rgba(204, 46, 103, 0.45);
-      box-shadow: 0 10px 30px rgba(204, 46, 103, 0.11);
     }
 
     .listening-room::before {
@@ -1534,13 +1763,13 @@
     .work-tabs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .work-tab {
       min-height: 44px;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1549,20 +1778,18 @@
       font-weight: 600;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, color 0.18s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .work-tab:hover:not(.active) {
       border-color: var(--cerise);
       background: var(--surface-subtle);
-      transform: translateY(-1px);
     }
 
     .work-tab.active {
       background: var(--cerise-btn-gradient);
       border-color: var(--cerise-700);
       color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(204, 46, 103, 0.24);
     }
 
     .work-card-tab {
@@ -1604,7 +1831,7 @@
 
     .work-card-title {
       font-family: var(--font-serif);
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 700;
       line-height: 1.25;
     }
@@ -1648,18 +1875,19 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
 
     .step-circle:hover {
       border-color: var(--cerise-600);
       background: var(--surface-subtle);
       color: var(--cerise-700);
-      transform: scale(1.07);
     }
 
-    .step-circle:active {
-      transform: scale(0.94);
+    .step-circle.is-muted {
+      border-color: var(--cerise-600);
+      background: var(--cerise-tint);
+      color: var(--cerise-700);
     }
 
     .play-circle {
@@ -1675,31 +1903,15 @@
       cursor: pointer;
       flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(204, 46, 103, 0.28);
-      transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      transition: background-color 0.16s ease, transform 0.12s ease;
     }
 
     .play-circle:hover {
       background: var(--cerise-hover);
-      transform: scale(1.05);
-      box-shadow: 0 5px 16px rgba(204, 46, 103, 0.34);
     }
 
-    .play-circle.is-playing {
-      animation: playPulse 2s ease-out infinite;
-    }
-
-    @keyframes playPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0.42), 0 4px 14px rgba(204, 46, 103, 0.28);
-      }
-
-      70% {
-        box-shadow: 0 0 0 11px rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(204, 46, 103, 0), 0 4px 14px rgba(204, 46, 103, 0.28);
-      }
+    .play-circle:active {
+      transform: scale(0.95);
     }
 
     .scrubber-wrap {
@@ -1713,6 +1925,28 @@
       cursor: pointer;
       touch-action: none;
       user-select: none;
+      position: relative;
+    }
+
+    .scrubber-tooltip {
+      position: absolute;
+      bottom: calc(100% - 4px);
+      transform: translateX(-50%);
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .scrubber-hitzone:hover .scrubber-tooltip.has-dur {
+      opacity: 1;
     }
 
     .scrubber-bar {
@@ -1722,6 +1956,11 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       position: relative;
+      transition: height 0.12s ease;
+    }
+
+    .scrubber-hitzone:hover .scrubber-bar {
+      height: 9px;
     }
 
     .scrubber-progress {
@@ -1743,27 +1982,29 @@
       border-radius: 50%;
       background: var(--cerise);
       box-shadow: 0 0 0 2.5px var(--surface), 0 2px 6px rgba(204, 46, 103, 0.35);
-      transition: transform 0.12s ease, background-color 0.12s ease;
-    }
-
-    .scrubber-hitzone:hover .scrubber-progress::after,
-    .scrubber-hitzone.scrubbing .scrubber-progress::after {
-      transform: translateY(-50%) scale(1.22);
     }
 
     .time-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--ink-muted);
     }
 
+    .kbd-hint {
+      font-size: 11px;
+      color: var(--ink-muted);
+      opacity: 0.8;
+    }
+
     .movement-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      padding-top: 4px;
     }
 
     .mvt-btn {
@@ -1779,13 +2020,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .mvt-btn:hover:not(.active) {
       border-color: var(--cerise);
       background: var(--surface-subtle);
-      transform: translateY(-1px);
     }
 
     .mvt-btn.active {
@@ -1801,14 +2041,92 @@
       opacity: 0.72;
     }
 
+    /* --- Supporter Wall --- */
     .privacy-banner {
       padding: 16px 20px;
       border-radius: var(--radius);
       background: var(--surface);
       border: 1px solid var(--border);
       border-left: 4px solid var(--cerise-700);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+
+    .privacy-banner p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .wall-filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      min-height: 54px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      border-left: 3.5px solid var(--cerise);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+    }
+
+    .filter-chip[data-filter-val="More than one Ensemble"] {
+      border-left-color: var(--cerise-900);
+    }
+
+    .filter-chip[data-filter-val="Symphony Orchestra"] {
+      border-left-color: var(--cerise-700);
+    }
+
+    .filter-chip[data-filter-val="Chapel Choir"] {
+      border-left-color: var(--cerise-500);
+    }
+
+    .filter-chip:hover:not(.is-selected) {
+      border-color: var(--cerise);
+      background: var(--surface-subtle);
+      transform: translateY(-1px);
+    }
+
+    .filter-chip.is-selected {
+      background: var(--cerise-700);
+      border-color: var(--cerise-700);
+      color: #FFFFFF;
+    }
+
+    .filter-chip-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .filter-chip.is-selected .filter-chip-count {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: transparent;
+      color: #FFFFFF;
     }
 
     .wall-status-bar {
@@ -1817,68 +2135,10 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       color: var(--ink-muted);
-    }
-
-    .cycle-table-wrap {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .cycle-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 14.5px;
-    }
-
-    .cycle-table th,
-    .cycle-table td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .cycle-table thead th {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      background: var(--surface-subtle);
-    }
-
-    .cycle-table tbody tr {
-      transition: background-color 0.18s ease;
-    }
-
-    .cycle-table tbody tr:hover {
-      background: var(--surface-subtle);
-    }
-
-    .cycle-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .cycle-table tr.row-highlight {
-      background: var(--bg);
-      box-shadow: inset 4px 0 0 var(--cerise-600);
-    }
-
-    .cycle-table tr.row-highlight td:first-child {
-      font-weight: 700;
-      color: var(--cerise-700);
-    }
-
-    :root[data-theme="dark"] .cycle-table tr.row-highlight td:first-child {
-      color: var(--cerise-400);
     }
 
     .print-repertoire-list {
@@ -1889,7 +2149,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .input-field {
@@ -1900,24 +2160,26 @@
       background: var(--surface);
       color: var(--ink);
       font-size: 15px;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .input-field:focus {
       outline: none;
       border-color: var(--cerise);
+      box-shadow: 0 0 0 3px var(--cerise-tint);
     }
 
     .wall-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
-      min-height: 320px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      min-height: 220px;
+      align-items: start;
     }
 
     .wall-empty {
       grid-column: 1 / -1;
-      padding: 32px 20px;
+      padding: 36px 20px;
       text-align: center;
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
@@ -1928,24 +2190,20 @@
     .supporter-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--cerise);
+      border-left: 3.5px solid var(--cerise);
       border-radius: var(--radius);
-      padding: 14px 16px;
-      animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: var(--item-delay, 0ms);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
-    @keyframes cardFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .supporter-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
     .supporter-item[data-ensemble="orchestra"] {
@@ -1963,10 +2221,9 @@
     .supporter-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 4px;
     }
 
     .supporter-name {
@@ -1979,10 +2236,6 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--cerise-700);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 4px;
     }
 
     :root[data-theme="dark"] .supporter-meta {
@@ -1990,31 +2243,48 @@
     }
 
     .supporter-note {
-      margin: 6px 0 0;
+      margin: 4px 0 0;
       font-size: 13.5px;
-      color: var(--ink-muted);
+      line-height: 1.55;
+      color: var(--ink-body);
     }
 
-    /* --- Timeline Grid (Completed Steps Greyed Out) --- */
+    .supporter-note.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .note-expand-btn {
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--cerise);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .note-expand-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* --- Timeline & FAQ --- */
     .timeline-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .timeline-grid .card.step-done {
       background: var(--surface-subtle);
       border-color: var(--border);
       border-top: 3px solid var(--border-strong);
-      opacity: 0.62;
-      box-shadow: none;
-    }
-
-    .timeline-grid .card.step-done:hover {
       opacity: 0.78;
-      transform: none;
       box-shadow: none;
-      border-color: var(--border-strong);
     }
 
     .timeline-grid .card.step-done .card-kicker {
@@ -2045,22 +2315,25 @@
 
     .faq-list {
       border-top: 1px solid var(--border);
+      max-width: 78ch;
     }
 
     details.faq-item {
       border-bottom: 1px solid var(--border);
-      padding: 16px 2px;
+      padding: 20px 2px;
     }
 
     details.faq-item summary {
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 16.5px;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       min-height: 28px;
+      transition: color 0.15s ease;
     }
 
     details.faq-item summary::-webkit-details-marker {
@@ -2081,7 +2354,7 @@
       font-family: var(--font-mono);
       font-size: 16px;
       line-height: 1;
-      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
     details.faq-item summary:hover span {
@@ -2095,7 +2368,7 @@
     }
 
     :root[data-theme="dark"] details.faq-item[open] summary {
-      color: var(--cerise-500);
+      color: var(--cerise-400);
     }
 
     details.faq-item[open] summary span {
@@ -2107,31 +2380,18 @@
 
     details.faq-item p {
       margin: 12px 0 0;
-      color: var(--ink-muted);
-      font-size: 15px;
+      color: var(--ink-body);
+      font-size: 15.5px;
+      line-height: 1.68;
+      max-width: 62ch;
     }
 
-    details.faq-item[open] p {
-      animation: faqReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes faqReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
+    /* --- Footer --- */
     .site-footer {
       position: relative;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 48px 0 calc(36px + env(safe-area-inset-bottom, 0px));
+      padding: 52px 0 calc(38px + env(safe-area-inset-bottom, 0px));
       color: var(--ink-muted);
       font-size: 13.5px;
     }
@@ -2144,10 +2404,6 @@
       right: 0;
       height: 3px;
       background: var(--cerise-gradient);
-    }
-
-    .site-footer a {
-      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
     }
 
     .site-footer a:hover {
@@ -2182,7 +2438,6 @@
       display: block;
       filter: brightness(0);
       opacity: 0.9;
-      transition: filter 0.2s ease, opacity 0.2s ease;
     }
 
     :root[data-theme="dark"] .footer-wordmark {
@@ -2211,6 +2466,19 @@
     .footer-contact svg {
       color: var(--cerise);
       flex-shrink: 0;
+    }
+
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .footer-tools .btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 12.5px;
     }
 
     .footer-nav-grid {
@@ -2279,6 +2547,7 @@
       background: var(--surface-subtle);
     }
 
+    /* --- Floating Mobile Bar & Toast --- */
     .mobile-float-bar {
       display: none;
       position: fixed;
@@ -2348,7 +2617,7 @@
       align-items: center;
       gap: 8px;
       box-shadow: 0 12px 28px rgba(15, 18, 24, 0.24);
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.24s ease, transform 0.24s ease;
       z-index: 120;
       white-space: nowrap;
     }
@@ -2372,62 +2641,6 @@
       display: none;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .hero>* {
-        animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-
-      .hero>*:nth-child(1) {
-        animation-delay: 40ms;
-      }
-
-      .hero>*:nth-child(2) {
-        animation-delay: 100ms;
-      }
-
-      .hero>*:nth-child(3) {
-        animation-delay: 160ms;
-      }
-
-      .hero>*:nth-child(4) {
-        animation-delay: 220ms;
-      }
-
-      .hero>*:nth-child(5) {
-        animation-delay: 280ms;
-      }
-
-      .hero>*:nth-child(6) {
-        animation-delay: 340ms;
-      }
-
-      @keyframes heroFadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      html.js-ready .reveal {
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: var(--reveal-delay, 0ms);
-        will-change: opacity, transform;
-      }
-
-      html.js-ready .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-        will-change: auto;
-      }
-    }
-
     .wall-search-wrap {
       position: relative;
       flex: 1;
@@ -2443,7 +2656,6 @@
       height: 16px;
       color: var(--ink-muted);
       pointer-events: none;
-      transition: color 0.18s ease;
     }
 
     .wall-search-wrap:focus-within .wall-search-icon {
@@ -2454,10 +2666,6 @@
       width: 100%;
       padding-left: 38px;
       padding-right: 36px;
-    }
-
-    .wall-search-wrap .input-field:focus {
-      box-shadow: 0 0 0 3px rgba(204, 46, 103, 0.14);
     }
 
     .wall-search-clear {
@@ -2475,14 +2683,12 @@
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.8);
-      transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.15s ease, color 0.15s ease;
+      transition: opacity 0.16s ease;
     }
 
     .wall-search-clear.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: scale(1);
     }
 
     .wall-search-clear:hover {
@@ -2490,198 +2696,10 @@
       color: #FFFFFF;
     }
 
-    .custom-select {
-      position: relative;
-      min-width: 215px;
-    }
-
-    .custom-select-trigger {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 14.5px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .custom-select-trigger:hover {
-      border-color: var(--cerise);
-      background: var(--surface-subtle);
-    }
-
-    .custom-select.is-open .custom-select-trigger {
-      border-color: var(--cerise);
-      box-shadow: 0 0 0 3px rgba(204, 46, 103, 0.14);
-    }
-
-    .custom-select-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .custom-select-chevron {
-      width: 15px;
-      height: 15px;
-      color: var(--ink-muted);
-      flex-shrink: 0;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease;
-    }
-
-    .custom-select.is-open .custom-select-chevron {
-      transform: rotate(180deg);
-      color: var(--cerise);
-    }
-
-    .custom-select-menu {
-      position: absolute;
-      top: calc(100% + 7px);
-      left: 0;
-      right: 0;
-      min-width: 235px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      box-shadow: 0 16px 38px rgba(15, 18, 24, 0.16);
-      padding: 6px;
-      z-index: 60;
-      display: none;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    :root[data-theme="dark"] .custom-select-menu {
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
-    }
-
-    .custom-select.is-open .custom-select-menu {
-      display: flex;
-      animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .custom-select-option {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .custom-select-option:hover,
-    .custom-select-option:focus-visible {
-      background: var(--surface-subtle);
-      color: var(--cerise);
-      outline: none;
-    }
-
-    .custom-select-option.is-selected {
-      background: rgba(204, 46, 103, 0.08);
-      border-color: rgba(204, 46, 103, 0.25);
-      color: var(--cerise-700);
-      font-weight: 600;
-    }
-
-    :root[data-theme="dark"] .custom-select-option.is-selected {
-      background: rgba(235, 92, 144, 0.14);
-      border-color: rgba(235, 92, 144, 0.3);
-      color: var(--cerise-400);
-    }
-
-    .custom-select-opt-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .custom-select-count {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .custom-select-option.is-selected .custom-select-count {
-      background: var(--cerise);
-      border-color: var(--cerise);
-      color: #FFFFFF;
-    }
-
-    .custom-select-check {
-      width: 14px;
-      height: 14px;
-      opacity: 0;
-      transform: scale(0.6);
-      color: var(--cerise);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-
-    .custom-select-option.is-selected .custom-select-check {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .track-swap-anim {
-      animation: trackTextSwap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes trackTextSwap {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .theme-spin {
-      display: inline-block;
-      animation: themeIconPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes themeIconPop {
-      0% {
-        transform: rotate(-90deg) scale(0.6);
-        opacity: 0.4;
-      }
-
-      100% {
-        transform: rotate(0deg) scale(1);
-        opacity: 1;
-      }
-    }
-
     .refresh-icon {
       width: 14px;
       height: 14px;
       flex-shrink: 0;
-      transition: transform 0.25s ease;
     }
 
     .btn.is-syncing .refresh-icon {
@@ -2708,13 +2726,16 @@
       flex-shrink: 0;
     }
 
-    .top-arrow {
-      display: inline-block;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    /* --- Subtle Scroll Reveal --- */
+    .reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .back-to-top-link:hover .top-arrow {
-      transform: translateY(-3px);
+    .reveal-ready [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     @media (max-width: 1024px) {
@@ -2732,13 +2753,22 @@
         font-size: 16px !important;
       }
 
+      .hero-top-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
       .hero-media-frame {
         aspect-ratio: 16 / 8;
       }
 
-      .grid-3,
+      .itinerary-days,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
       .timeline-grid,
-      .alt-budget-grid {
+      .wall-filter-pills {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -2748,92 +2778,12 @@
     }
 
     @media (max-width: 720px) {
-      .cycle-table-wrap {
-        background: transparent;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        overflow: visible;
-      }
-
-      .cycle-table,
-      .cycle-table tbody {
-        display: block;
-        width: 100%;
-      }
-
-      .cycle-table thead {
-        display: none;
-      }
-
-      .cycle-table tbody {
-        display: grid;
+      .schedule-compare {
         grid-template-columns: 1fr;
-        gap: 14px;
       }
 
-      .cycle-table tbody tr {
-        display: block;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 16px 18px;
-        box-shadow: var(--shadow-sm);
-      }
-
-      .cycle-table tbody tr.row-highlight {
-        background: var(--surface);
-        border: 1px solid var(--cerise-600);
-        border-left: 4px solid var(--cerise-600);
-      }
-
-      .cycle-table tbody td {
-        display: block;
-        width: 100%;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 14.5px;
-        line-height: 1.5;
-      }
-
-      .cycle-table tbody tr.row-highlight td {
-        border-bottom-color: rgba(204, 46, 103, 0.2);
-      }
-
-      .cycle-table tbody td:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
-
-      .cycle-table tbody td::before {
-        content: attr(data-label);
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--ink-muted);
-        margin-bottom: 2px;
-      }
-
-      .cycle-table tbody td:first-child {
-        padding-top: 0;
-        padding-bottom: 10px;
-        margin-bottom: 2px;
-        font-family: var(--font-serif);
-        font-size: 1.15rem;
-        font-weight: 700;
-        color: var(--ink);
-      }
-
-      .cycle-table tbody tr.row-highlight td:first-child {
-        color: var(--cerise);
-      }
-
-      .cycle-table tbody tr.row-highlight td:first-child::before {
-        content: attr(data-label);
-        color: var(--cerise);
+      .kbd-hint {
+        display: none;
       }
     }
 
@@ -2842,6 +2792,11 @@
       .tablet-subnav,
       .mini-track-label {
         display: none;
+      }
+
+      .site-alert-inner {
+        padding-left: max(14px, env(safe-area-inset-left, 14px));
+        padding-right: max(14px, env(safe-area-inset-right, 14px));
       }
 
       .header-inner {
@@ -2893,16 +2848,18 @@
         display: inline-flex;
       }
 
-      .work-tabs {
+      .work-tabs,
+      .timeline-grid,
+      .wall-filter-pills {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        padding-top: 28px;
+        padding-top: 32px;
       }
 
-      section {
-        padding: 40px 0;
+      .page-section {
+        padding: 56px 0;
       }
 
       .hero-media-frame {
@@ -2914,38 +2871,12 @@
         grid-template-columns: 1fr 1fr;
       }
 
-      .quick-actions .btn-primary {
-        grid-column: 1 / -1;
-      }
-
-      .ensemble-stats,
-      .alt-summary-strip,
-      .alt-budget-grid {
+      .grid-2 {
         grid-template-columns: 1fr;
-      }
-
-      .grid-2,
-      .grid-3,
-      .timeline-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .case-row {
-        grid-template-columns: 40px 1fr;
-        gap: 10px;
       }
 
       .status-panel {
         padding: 22px 18px;
-      }
-
-      .custom-select {
-        flex: 1;
-        min-width: 180px;
-      }
-
-      .custom-select-menu {
-        min-width: 100%;
       }
 
       .mobile-float-bar {
@@ -3008,19 +2939,29 @@
         text-shadow: none !important;
       }
 
+      .skip-link,
+      .site-alert,
       .site-header,
       .track-popover,
-      .custom-select-menu,
+      .drawer-backdrop,
       .mobile-drawer,
       .mobile-float-bar,
       .quick-actions,
       .listening-room,
       .work-tabs,
       .wall-controls,
+      .wall-filter-pills,
+      .note-expand-btn,
       .toast,
       .icon-btn,
       .btn {
         display: none !important;
+      }
+
+      .supporter-note.is-clamped {
+        display: block !important;
+        -webkit-line-clamp: unset !important;
+        overflow: visible !important;
       }
 
       .print-repertoire-list {
@@ -3032,50 +2973,9 @@
         margin-bottom: 4pt !important;
       }
 
-      .cycle-table {
-        display: table !important;
-        width: 100% !important;
-        border-collapse: collapse !important;
-        margin-top: 8pt !important;
-      }
-
-      .cycle-table thead {
-        display: table-header-group !important;
-      }
-
-      .cycle-table tbody {
-        display: table-row-group !important;
-      }
-
-      .cycle-table tr {
-        display: table-row !important;
-        border: none !important;
-        padding: 0 !important;
-      }
-
-      .cycle-table th,
-      .cycle-table td {
-        display: table-cell !important;
-        width: auto !important;
-        border: 0.75pt solid #000000 !important;
-        padding: 6pt 8pt !important;
-      }
-
-      .cycle-table td::before {
-        display: none !important;
-      }
-
       .container {
         max-width: 100% !important;
         padding: 0 !important;
-      }
-
-      .reveal,
-      .hero>*,
-      .supporter-item {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
       }
 
       body .print-only-header {
@@ -3113,7 +3013,7 @@
         font-weight: bold !important;
       }
 
-      section {
+      .page-section {
         padding: 12pt 0 !important;
         border-bottom: 0.75pt solid #000000 !important;
       }
@@ -3121,10 +3021,10 @@
       .card,
       .counter-card,
       .status-panel,
-      .case-row,
+      .schedule-track,
+      .day-column,
+      .case-card,
       .ensemble-card,
-      .alt-metric,
-      .alt-budget-card,
       details.faq-item {
         border: 0.75pt solid #000000 !important;
         padding: 10pt !important;
@@ -3144,9 +3044,30 @@
 
 <body>
 
+  <a href="#top" class="skip-link">Skip to content</a>
+
+  <div class="site-alert" id="site-alert" role="region" aria-label="Campaign announcement" hidden>
+    <div class="site-alert-inner">
+      <div class="site-alert-body">
+        <span class="site-alert-badge" id="site-alert-badge">Update</span>
+        <span class="site-alert-text" id="site-alert-text"></span>
+        <a class="site-alert-link" id="site-alert-link" href="#status" hidden></a>
+      </div>
+      <button type="button" class="site-alert-close" id="site-alert-close" aria-label="Dismiss announcement">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
   <div class="print-only-header">
     Independent Petition Archive &amp; Status · https://savethetour.de
   </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -3157,7 +3078,7 @@
       <nav class="desktop-nav" aria-label="Primary sections">
         <a href="#status">Status</a>
         <a href="#context">Context</a>
-        <a href="#alternative">UK Alternative</a>
+        <a href="#alternative">UK Option</a>
         <a href="#case">The Case</a>
         <a href="#ensembles">Ensembles</a>
         <a href="#programme">Music</a>
@@ -3218,13 +3139,14 @@
 
     <nav class="tablet-subnav" aria-label="Tablet sections">
       <a href="#status">Meeting Update</a>
-      <a href="#context">Context</a>
-      <a href="#alternative">UK Alternative</a>
+      <a href="#context">Background</a>
+      <a href="#alternative">UK Option</a>
       <a href="#case">The Case</a>
       <a href="#ensembles">Ensembles</a>
       <a href="#programme">Programme Audio</a>
       <a href="#wall">Supporter Wall</a>
-      <a href="#faq">Timeline &amp; FAQ</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
     <div class="mobile-drawer" id="mobile-drawer">
@@ -3235,14 +3157,14 @@
         </a>
         <a href="#context" class="drawer-link">
           <span>Background &amp; Context</span>
-          <span class="drawer-link-meta">16 Nov</span>
+          <span class="drawer-link-meta">2027 &rarr; 2029</span>
         </a>
         <a href="#alternative" class="drawer-link">
           <span>UK Domestic Alternative</span>
           <span class="drawer-link-meta">Proof of Concept</span>
         </a>
         <a href="#case" class="drawer-link">
-          <span>The Case for 2027</span>
+          <span>The Case</span>
           <span class="drawer-link-meta">01–03</span>
         </a>
         <a href="#ensembles" class="drawer-link">
@@ -3257,9 +3179,13 @@
           <span>Verified Supporters</span>
           <span class="drawer-link-meta" id="drawer-sig-count">Archive</span>
         </a>
-        <a href="#faq" class="drawer-link">
-          <span>Timeline &amp; FAQ</span>
+        <a href="#timeline" class="drawer-link">
+          <span>Campaign Progress</span>
           <span class="drawer-link-meta">Step 04</span>
+        </a>
+        <a href="#faq" class="drawer-link">
+          <span>FAQ</span>
+          <span class="drawer-link-meta">Answers</span>
         </a>
       </nav>
       <div class="drawer-footer-row">
@@ -3269,645 +3195,633 @@
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top" tabindex="-1">
 
-    <section class="hero">
-      <div class="status-pill" role="status">
-        <span class="status-pill-dot" aria-hidden="true"></span>
-        <span>Campaign Update &middot; Signatures Closed</span>
-      </div>
-      <h1>Save the Summer 2027 Germany Music Tour</h1>
-      <p class="lead">
-        Thank you to every musician who signed. We have now met with the Head and the Senior Deputy Head to present the
-        petition, our 2027 &rarr; 2029 biennial proposal, and a domestic weekend tour proof of concept, and we are
-        currently awaiting their follow-up.
-      </p>
-
-      <div class="quick-actions">
-        <a href="#status" class="btn btn-primary">Read Meeting Update</a>
-        <a href="#alternative" class="btn">UK Tour Alternative</a>
-        <a href="#wall" class="btn">Supporter Wall</a>
-        <button type="button" class="btn" id="copy-link-btn">Copy Link</button>
-        <button type="button" class="btn" id="print-dossier-btn">Print / Save PDF</button>
-      </div>
-
-      <figure class="hero-media">
-        <div class="hero-media-frame">
-          <img src="/cathedral.jpg" alt="Cologne Cathedral" fetchpriority="high" />
-        </div>
-        <figcaption class="hero-caption">
-          <span>Cologne Cathedral &mdash; proposed destination for the Summer 2027 tour</span>
-        </figcaption>
-      </figure>
-
-      <div class="counter-card" aria-live="polite">
-        <div class="counter-top">
-          <div class="counter-main"><span id="total-count">0</span> verified signatures collected</div>
-          <div class="counter-pct" id="progress-pct-wrap">Signatures closed &middot; <span id="progress-pct">0%</span>
-            of initial 100 target</div>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
-          id="progress-bar-role">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <div class="ensemble-stats">
-          <div class="stat-box" data-filter-ens="More than one Ensemble" role="button" tabindex="0"
-            title="Filter supporters by Multiple Ensembles">
-            <span class="stat-num" id="count-multiple">0</span>
-            <span class="stat-label">Multiple Ensembles</span>
-          </div>
-          <div class="stat-box" data-filter-ens="Symphony Orchestra" role="button" tabindex="0"
-            title="Filter supporters by Symphony Orchestra">
-            <span class="stat-num" id="count-orchestra">0</span>
-            <span class="stat-label">Symphony Orchestra</span>
-          </div>
-          <div class="stat-box" data-filter-ens="Chapel Choir" role="button" tabindex="0"
-            title="Filter supporters by Chapel Choir">
-            <span class="stat-num" id="count-choir">0</span>
-            <span class="stat-label">Chapel Choir</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="status">
-      <p class="eyebrow">Current Status</p>
-      <h2>Meeting Held &mdash; Awaiting Outcome</h2>
-      <p class="lead">
-        Signature collection has now closed so the tally presented to Senior Leadership remains fixed and accurate.
-      </p>
-
-      <div class="status-panel" role="region" aria-label="Campaign meeting status update">
-        <span class="card-kicker">Update &middot; Leadership Review</span>
-        <h3>Constructive Discussion with the Head &amp; Senior Deputy Head</h3>
-
-        <div class="status-panel-grid">
-          <div class="status-summary">
-            <p>
-              Three Upper Sixth pupils representing Abingdon Musicians met with <strong>the Head, Mr Windsor</strong>,
-              and <strong>the Senior Deputy Head</strong> to present the verified student signatures alongside our
-              compromise proposal to honour Summer 2027 and begin the biennial cycle from 2027 to 2029.
-            </p>
-            <p>
-              Alongside the Germany 2027 &rarr; 2029 schedule, a <a href="#alternative"
-                style="color:var(--cerise); font-weight:600; text-decoration:underline;">3-day UK weekend tour
-                proof of concept</a> (Liverpool &amp; Manchester) was also put forward in case an overseas trip
-              remains impossible in 2027.
-            </p>
-            <p>
-              They listened carefully to the points raised and confirmed they will <strong>reflect on and discuss the
-                proposals</strong> before following up with us. While Senior Leadership considers the matter, active
-              campaigning is paused.
-            </p>
-          </div>
-
-          <div class="status-checklist" aria-label="Campaign milestones">
-            <div class="status-check-item">
-              <span class="status-badge-icon done" aria-hidden="true">&#10003;</span>
-              <div>
-                <strong>Petition Closed &amp; Verified</strong><br />
-                <span style="color:var(--ink-muted); font-size:13px;">No further signatures are being collected.</span>
-              </div>
-            </div>
-            <div class="status-check-item">
-              <span class="status-badge-icon done" aria-hidden="true">&#10003;</span>
-              <div>
-                <strong>Meeting Completed</strong><br />
-                <span style="color:var(--ink-muted); font-size:13px;">Presented to the Head &amp; Senior Deputy
-                  Head.</span>
-              </div>
-            </div>
-            <div class="status-check-item">
-              <span class="status-badge-icon pending" aria-hidden="true">&bull;</span>
-              <div>
-                <strong>Awaiting Follow-Up</strong><br />
-                <span style="color:var(--ink-muted); font-size:13px;">Senior Leadership is reflecting &amp; discussing
-                  internally.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="status-panel-footer">
-          <span>Questions or updates? Contact <a href="mailto:savethetour@gmail.com"
-              style="color:var(--cerise); font-weight:600;">savethetour@gmail.com</a></span>
-          <a href="#wall" class="btn" style="min-height:38px; padding:7px 14px; font-size:13px;">Browse Supporter Wall
-            &darr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="context">
-      <p class="eyebrow">Background &amp; Context</p>
-      <h2>The 16 November 2026 Decision</h2>
-      <p class="lead">
-        The decision not to proceed in Summer 2027 was taken at School Administration level, which is why our appeal was
-        addressed respectfully to the Head and Senior Leadership.
-      </p>
-
-      <div class="grid-2">
-        <article class="card card-accent-deep">
-          <span class="card-kicker card-kicker-deep">16 November 2026</span>
-          <h3>Why the Tour Was Deferred to 2028</h3>
-          <p>
-            In his letter to families on 16 November 2026, the Head, Mr Windsor, confirmed that despite a healthy level
-            of parental and pupil interest, the proposed Summer 2027 Germany tour would not proceed. School Leadership
-            has moved most multi-year-group trips to a biennial cycle, proposing the next overseas Music tour for Summer
-            2028 in order to balance educational visits across school activities and ease organisational workload.
-          </p>
-        </article>
-
-        <article class="card card-accent-cerise">
-          <span class="card-kicker">Our Proposal</span>
-          <h3>Start the Biennial Cycle After 2027</h3>
-          <p>
-            We appreciate the School's aim of balancing trips and protecting staff workload. However, because
-            expressions of interest for Germany 2027 had already been gathered, and because current Upper Sixth Form
-            musicians will have left Abingdon by Summer 2028, we asked Leadership to honour the 2027 tour and run the
-            biennial cycle from 2027 to 2029 instead.
-          </p>
-        </article>
-      </div>
-
-      <div class="cycle-table-wrap" role="region" aria-label="Comparison of tour scheduling options">
-        <table class="cycle-table">
-          <thead>
-            <tr>
-              <th>Scheduling Option</th>
-              <th>Overseas Music Tours</th>
-              <th>Cycle Rhythm</th>
-              <th>Impact on Current Musicians</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Scheduling Option">Current Deferral</td>
-              <td data-label="Overseas Music Tours">Summer 2028, Summer 2030</td>
-              <td data-label="Cycle Rhythm">2-year cycle (starts 2028)</td>
-              <td data-label="Impact on Current Musicians">Current Upper Sixth leave without a tour; Fifth Year face
-                GCSEs in 2028</td>
-            </tr>
-            <tr class="row-highlight">
-              <td data-label="Scheduling Option">Student Compromise</td>
-              <td data-label="Overseas Music Tours">Summer 2027, Summer 2029, Summer 2031</td>
-              <td data-label="Cycle Rhythm">Exact 2-year cycle (starts 2027)</td>
-              <td data-label="Impact on Current Musicians">Honours existing 2027 family sign-ups, then locks in a strict
-                biennial rhythm</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="alternative">
-      <p class="eyebrow">Fallback Proof of Concept</p>
-      <h2>Proposed 3-Day Domestic Tour (Liverpool &amp; Manchester)</h2>
-      <p class="lead">
-        Alongside our primary request to honour Germany in Summer 2027, a rough proof-of-concept proposal for a compact
-        Friday&ndash;Sunday UK weekend tour was also put forward to show how students could still tour in 2027 with far
-        lower cost and administrative overhead.
-      </p>
-
-      <div class="alt-summary-strip">
-        <div class="alt-metric">
-          <span class="alt-metric-label">Format &amp; Duration</span>
-          <span class="alt-metric-val">3 Days, 2 Nights (Fri&ndash;Sun)</span>
-          <span class="alt-metric-sub">Single central Liverpool base; zero weekday lessons missed</span>
-        </div>
-        <div class="alt-metric">
-          <span class="alt-metric-label">Musical Theme</span>
-          <span class="alt-metric-val">Cologne Twin-City Link</span>
-          <span class="alt-metric-sub">Liverpool (twinned with Cologne) + Manchester jazz &amp; RNCM day trip</span>
-        </div>
-        <div class="alt-metric">
-          <span class="alt-metric-label">Rough Cost Estimate</span>
-          <span class="alt-metric-val">&pound;170 &ndash; &pound;255 per pupil</span>
-          <span class="alt-metric-sub">AI-assisted estimate based on ~100 participants</span>
-        </div>
-      </div>
-
-      <div class="cycle-table-wrap" role="region" aria-label="Proposed 3-day Liverpool and Manchester itinerary">
-        <table class="cycle-table">
-          <thead>
-            <tr>
-              <th>Day &amp; Time</th>
-              <th>Location</th>
-              <th>Ensembles</th>
-              <th>Proposed Activity / Venue Type</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Day &amp; Time">Friday &middot; Morning</td>
-              <td data-label="Location">Abingdon &rarr; Liverpool</td>
-              <td data-label="Ensembles">All Ensembles</td>
-              <td data-label="Proposed Activity">Coach transfer from Abingdon to Liverpool; check into central
-                accommodation</td>
-            </tr>
-            <tr>
-              <td data-label="Day &amp; Time">Friday &middot; Late Afternoon</td>
-              <td data-label="Location">Liverpool</td>
-              <td data-label="Ensembles">Chapel Choir</td>
-              <td data-label="Proposed Activity">Sing Evensong at a local church or cathedral</td>
-            </tr>
-            <tr>
-              <td data-label="Day &amp; Time">Friday &middot; Evening</td>
-              <td data-label="Location">Liverpool</td>
-              <td data-label="Ensembles">Symphony Orchestra</td>
-              <td data-label="Proposed Activity">Evening concert at a local hall (e.g. Liverpool Parish Church)</td>
-            </tr>
-            <tr>
-              <td data-label="Day &amp; Time">Saturday &middot; Morning &amp; Lunch</td>
-              <td data-label="Location">Manchester (Day Trip)</td>
-              <td data-label="Ensembles">All &middot; Big Band</td>
-              <td data-label="Proposed Activity">Short coach transfer to Manchester; lunchtime outdoor jazz set by Big
-                Band (e.g. Piccadilly Gardens)</td>
-            </tr>
-            <tr class="row-highlight">
-              <td data-label="Day &amp; Time">Saturday &middot; Evening</td>
-              <td data-label="Location">Manchester</td>
-              <td data-label="Ensembles">Big Band &amp; Symphony Orchestra</td>
-              <td data-label="Proposed Activity">Joint evening concert at a local venue (e.g. Royal Northern College of
-                Music)</td>
-            </tr>
-            <tr>
-              <td data-label="Day &amp; Time">Sunday &middot; Morning &amp; Afternoon</td>
-              <td data-label="Location">Liverpool &rarr; Abingdon</td>
-              <td data-label="Ensembles">Chapel Choir &rarr; All</td>
-              <td data-label="Proposed Activity">Chapel Choir sings Sunday morning Eucharist, followed by afternoon
-                coach return to Abingdon</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="alt-budget-card">
-        <span class="card-kicker">Indicative Breakdown &middot; 100 Pupils</span>
-        <h3>Rough Per-Person Cost Estimate</h3>
-        <p style="margin:0; font-size:14px; color:var(--ink-muted);">
-          Generated as a rough order-of-magnitude illustration to demonstrate financial feasibility compared with an
-          overseas tour:
-        </p>
-        <div class="alt-budget-grid">
-          <div class="alt-budget-item">
-            <span class="alt-budget-cost">&pound;50 &ndash; &pound;75</span>
-            <span class="alt-budget-name">Accommodation</span>
-            <span class="alt-budget-note">2 nights at a central youth hostel (e.g. YHA Liverpool) in shared dorms,
-              typically including breakfast.</span>
-          </div>
-          <div class="alt-budget-item">
-            <span class="alt-budget-cost">&pound;45 &ndash; &pound;65</span>
-            <span class="alt-budget-name">Coach Transport</span>
-            <span class="alt-budget-note">Two 50-seater coaches for 3 days (Abingdon&ndash;Liverpool, Saturday
-              Manchester trip, return, and driver accommodation).</span>
-          </div>
-          <div class="alt-budget-item">
-            <span class="alt-budget-cost">&pound;60 &ndash; &pound;90</span>
-            <span class="alt-budget-name">Food &amp; Meals</span>
-            <span class="alt-budget-note">Approx. &pound;20&ndash;&pound;30 per day for lunches and dinners alongside
-              hostel breakfast.</span>
-          </div>
-          <div class="alt-budget-item">
-            <span class="alt-budget-cost">&pound;15 &ndash; &pound;25</span>
-            <span class="alt-budget-name">Venues &amp; Logistics</span>
-            <span class="alt-budget-note">Buffer for church donations, venue hire, and a transit van for large Big
-              Band / orchestral percussion.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="case">
-      <p class="eyebrow">The Case</p>
-      <h2>Why 2027, Not 2028</h2>
-
-      <div class="case-list">
-        <div class="case-row">
-          <div class="case-num">01</div>
+    <section class="page-section hero">
+      <div class="container">
+        <div class="hero-top-grid">
           <div>
+            <div class="status-pill" role="status">
+              <span class="status-pill-dot" aria-hidden="true"></span>
+              <span>Signatures Closed</span>
+            </div>
+            <h1>Save the Summer 2027 Germany Music Tour</h1>
+            <p class="lead">
+              Thank you to every musician who signed. We have now met with the Head and the Senior Deputy Head to
+              present the
+              petition, our 2027 &rarr; 2029 biennial proposal, and a domestic weekend tour proof of concept, and we are
+              currently awaiting their follow-up.
+            </p>
+
+            <div class="quick-actions">
+              <a href="#status" class="btn btn-primary">Read Meeting Update</a>
+              <a href="#wall" class="btn">Supporter Wall</a>
+            </div>
+          </div>
+
+          <figure class="hero-media">
+            <div class="hero-media-frame">
+              <img src="/cathedral.jpg" alt="Cologne Cathedral" width="1200" height="630" fetchpriority="high" />
+            </div>
+            <figcaption class="hero-caption">
+              Cologne Cathedral &mdash; proposed destination for the Summer 2027 tour
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="counter-card" aria-live="polite">
+          <div class="counter-top">
+            <div class="counter-main"><span id="total-count">0</span> verified signatures collected</div>
+            <div class="counter-pct" id="progress-pct-wrap">Signatures closed &middot; <span id="progress-pct">0%</span>
+              of initial 100 target</div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Verified signatures progress" aria-valuemin="0"
+            aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="page-section is-alt">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Current Status</p>
+        <h2>Meeting Held &mdash; Awaiting Outcome</h2>
+        <p class="lead">
+          Signature collection has now closed so the tally presented to Senior Leadership remains fixed and accurate.
+        </p>
+
+        <div class="status-panel" role="region" aria-label="Campaign meeting status update">
+          <span class="card-kicker">Update &middot; Leadership Review</span>
+          <h3>Constructive Discussion with the Head &amp; Senior Deputy Head</h3>
+
+          <div class="status-panel-grid">
+            <div class="status-summary">
+              <p>
+                Three Upper Sixth pupils representing Abingdon Musicians met with <strong>the Head, Mr Windsor</strong>,
+                and <strong>the Senior Deputy Head</strong> to present the verified student signatures alongside our
+                compromise proposal to honour Summer 2027 and begin the biennial cycle from 2027 to 2029.
+              </p>
+              <p>
+                Alongside the Germany 2027 &rarr; 2029 schedule, a <a href="#alternative"
+                  style="color:var(--cerise); font-weight:600; text-decoration:underline;">3-day UK weekend tour
+                  proof of concept</a> (Liverpool &amp; Manchester) was also put forward in case an overseas trip
+                remains impossible in 2027.
+              </p>
+              <p>
+                They listened carefully to the points raised and confirmed they will <strong>reflect on and discuss the
+                  proposals</strong> before following up with us. While Senior Leadership considers the matter, we have
+                stopped the campaign.
+              </p>
+            </div>
+
+            <div class="status-checklist" aria-label="Campaign milestones">
+              <div class="status-check-item">
+                <span class="status-badge-icon done" aria-hidden="true">&#10003;</span>
+                <div>
+                  <strong>Petition Closed &amp; Verified</strong><br />
+                  <span style="color:var(--ink-muted); font-size:13px;">No further signatures are being collected.</span>
+                </div>
+              </div>
+              <div class="status-check-item">
+                <span class="status-badge-icon done" aria-hidden="true">&#10003;</span>
+                <div>
+                  <strong>Meeting Completed</strong><br />
+                  <span style="color:var(--ink-muted); font-size:13px;">Presented to the Head &amp; Senior Deputy
+                    Head.</span>
+                </div>
+              </div>
+              <div class="status-check-item">
+                <span class="status-badge-icon pending" aria-hidden="true">&bull;</span>
+                <div>
+                  <strong>Awaiting Follow-Up</strong><br />
+                  <span style="color:var(--ink-muted); font-size:13px;">Senior Leadership is reflecting &amp; discussing
+                    internally.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-panel-footer">
+            <span>Questions or updates? Contact <a href="mailto:savethetour@gmail.com"
+                style="color:var(--cerise); font-weight:600;">savethetour@gmail.com</a></span>
+            <a href="#wall" class="btn" style="min-height:38px; padding:7px 14px; font-size:13px;">Browse Supporter Wall
+              &darr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="context" class="page-section">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Background &amp; Context</p>
+        <h2>How We Got Here</h2>
+        <p class="lead">
+          The decision not to proceed in Summer 2027 was taken at School Administration level, which is why our
+          appeal was addressed respectfully to the Head and Senior Leadership.
+        </p>
+
+        <div class="grid-2">
+          <article class="card card-accent-deep">
+            <span class="card-kicker card-kicker-deep">16 November 2026</span>
+            <h3>Why the Tour Was Deferred to 2028</h3>
+            <p>
+              In his letter to families on 16 November 2026, the Head, Mr Windsor, confirmed that despite a healthy
+              level
+              of parental and pupil interest, the proposed Summer 2027 Germany tour would not proceed. School
+              Leadership
+              has moved most multi-year-group trips to a biennial cycle, proposing the next overseas Music tour for
+              Summer
+              2028 in order to balance educational visits across school activities and ease organisational workload.
+            </p>
+          </article>
+
+          <article class="card card-accent-cerise">
+            <span class="card-kicker">Our Proposal</span>
+            <h3>Starting the Biennial Cycle After 2027</h3>
+            <p>
+              We appreciate the School's aim of balancing trips and protecting staff workload. However, because
+              expressions of interest for Germany 2027 had already been gathered, and because current Upper Sixth Form
+              musicians will have left Abingdon by Summer 2028, we asked Leadership to honour the 2027 tour and run
+              the
+              biennial cycle from 2027 to 2029 instead.
+            </p>
+          </article>
+        </div>
+
+        <div class="schedule-compare" role="region" aria-label="Comparison of tour scheduling options">
+          <div class="schedule-track is-muted">
+            <div>
+              <div class="schedule-track-head">
+                <h3 class="schedule-track-title">Current Deferral</h3>
+                <span class="schedule-badge">Existing Plan</span>
+              </div>
+              <div class="tour-years-inline" style="margin-top:14px;">
+                <span>Summer 2028</span>
+                <span class="sep">&rarr;</span>
+                <span>2030</span>
+                <span class="sep">&rarr;</span>
+                <span>2032</span>
+                <span class="tour-cycle-note">2-year cycle</span>
+              </div>
+            </div>
+            <p class="schedule-impact">
+              Current Upper Sixth leave without a tour; current Fourth Year face GCSE exams during Summer 2028.
+            </p>
+          </div>
+
+          <div class="schedule-track is-proposed">
+            <div>
+              <div class="schedule-track-head">
+                <h3 class="schedule-track-title">Student Compromise</h3>
+                <span class="schedule-badge is-cerise">Proposed</span>
+              </div>
+              <div class="tour-years-inline" style="margin-top:14px;">
+                <span class="year-highlight">Summer 2027</span>
+                <span class="sep">&rarr;</span>
+                <span>2029</span>
+                <span class="sep">&rarr;</span>
+                <span>2031</span>
+                <span class="tour-cycle-note">2-year cycle</span>
+              </div>
+            </div>
+            <p class="schedule-impact">
+              Honours existing 2027 family sign-ups, then locks in the exact same biennial rhythm from 2027 onwards.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="alternative" class="page-section is-alt">
+      <div class="container" data-reveal>
+        <p class="eyebrow">UK Alternative</p>
+        <h2>Domestic Weekend Tour Proof of Concept</h2>
+        <p class="lead">
+          Alongside our primary request to honour Germany in Summer 2027, a rough proof-of-concept proposal for a
+          compact
+          Friday&ndash;Sunday UK weekend tour (Liverpool &amp; Manchester) was also put forward to show how students
+          could still tour in 2027 with far
+          lower cost and administrative overhead.
+        </p>
+
+        <a href="/Rough Proposal for Music Tour 2027.pdf" class="doc-callout">
+          <span class="doc-callout-badge">PDF</span>
+          <span class="doc-callout-text">For full details of the proposal click <span
+              class="doc-callout-link">HERE</span>.</span>
+        </a>
+
+        <div class="itinerary-days" role="region" aria-label="Proposed 3-day Liverpool and Manchester itinerary">
+          <article class="day-column">
+            <div class="day-column-head">
+              <h3 class="day-name">Friday</h3>
+              <span class="day-city">Liverpool</span>
+            </div>
+            <div class="day-events">
+              <div class="day-event">
+                <div class="day-event-top">
+                  <span class="day-event-ens">Chapel Choir</span>
+                  <span class="day-event-time">Late Afternoon</span>
+                </div>
+                <p class="day-event-desc">Sing Evensong at a local church or cathedral.</p>
+              </div>
+              <div class="day-event">
+                <div class="day-event-top">
+                  <span class="day-event-ens">Symphony Orchestra</span>
+                  <span class="day-event-time">Evening</span>
+                </div>
+                <p class="day-event-desc">Evening concert at a local hall (e.g. Liverpool Parish Church).</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-column">
+            <div class="day-column-head">
+              <h3 class="day-name">Saturday</h3>
+              <span class="day-city">Manchester</span>
+            </div>
+            <div class="day-events">
+              <div class="day-event">
+                <div class="day-event-top">
+                  <span class="day-event-ens">Big Band</span>
+                  <span class="day-event-time">Lunchtime</span>
+                </div>
+                <p class="day-event-desc">Lunchtime outdoor jazz set (e.g. Piccadilly Gardens).</p>
+              </div>
+              <div class="day-event">
+                <div class="day-event-top">
+                  <span class="day-event-ens">Big Band &amp; Symphony Orchestra</span>
+                  <span class="day-event-time">Evening</span>
+                </div>
+                <p class="day-event-desc">Joint evening concert at a local venue (e.g. Royal Northern College of
+                  Music).</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-column">
+            <div class="day-column-head">
+              <h3 class="day-name">Sunday</h3>
+              <span class="day-city">Liverpool</span>
+            </div>
+            <div class="day-events">
+              <div class="day-event">
+                <div class="day-event-top">
+                  <span class="day-event-ens">Chapel Choir</span>
+                  <span class="day-event-time">Morning</span>
+                </div>
+                <p class="day-event-desc">Chapel Choir sings Sunday morning Eucharist before returning to Abingdon.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="case" class="page-section">
+      <div class="container" data-reveal>
+        <p class="eyebrow">The Case</p>
+        <h2>Why Summer 2027 Matters</h2>
+        <p class="lead">
+          Three practical principles underpin our request to honour the Summer 2027 tour before beginning the biennial
+          cycle.
+        </p>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <div class="case-num">01</div>
             <h3>Current Senior &amp; Exam-Year Pupils Will Miss Out</h3>
             <p>
               Pupils across the Upper Sixth, Lower Sixth, and Fifth Year rehearse weekly in Symphony Orchestra and
               Chapel Choir. Deferring the tour from 2027 to 2028 means Upper Sixth section principals and choir leads
-              leave Abingdon without ever representing the School musically abroad, while current Fourth Years face GCSE
-              public examinations in Summer 2028.
+              leave Abingdon without representing the School musically abroad, while current Fourth Years face GCSE
+              exams in Summer 2028.
             </p>
-          </div>
-        </div>
+          </article>
 
-        <div class="case-row">
-          <div class="case-num">02</div>
-          <div>
+          <article class="case-card">
+            <div class="case-num">02</div>
             <h3>A Fair Biennial Compromise: 2027 &rarr; 2029</h3>
             <p>
-              We fully support a sustainable biennial rhythm for overseas trips. Honouring the already-announced Summer
+              We fully support a sustainable biennial rhythm for overseas trips. Honouring the already-announced
+              Summer
               2027 Germany tour, where healthy family demand is already proven, and scheduling the following overseas
-              Music tour for Summer 2029 preserves the exact two-year cycle without penalising the cohort that signed up
+              Music tour for Summer 2029 preserves the exact two-year cycle without penalising the cohort that signed
+              up
               in good faith.
             </p>
-          </div>
-        </div>
+          </article>
 
-        <div class="case-row">
-          <div class="case-num">03</div>
-          <div>
+          <article class="case-card">
+            <div class="case-num">03</div>
             <h3>Easing Organiser Workload Through Practical Support</h3>
             <p>
               Whilst the Music department is in charge of concerts, Sixth Form pupils can assist with repertoire
               packs, stage management, and tour administration under staff supervision.
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="ensembles">
-      <p class="eyebrow">The Ensembles</p>
-      <h2>Symphony Orchestra &amp; Chapel Choir</h2>
-      <p class="lead">
-        Bringing ensembles together allows Abingdon to perform symphonic masterworks in German concert halls alongside
-        sacred choral repertoire in historic Rhineland cathedrals.
-      </p>
+    <section id="ensembles" class="page-section is-alt">
+      <div class="container" data-reveal>
+        <p class="eyebrow">The Ensembles</p>
+        <h2>Symphony Orchestra &amp; Chapel Choir</h2>
+        <p class="lead">
+          Bringing ensembles together allows Abingdon to perform symphonic masterworks in German concert halls alongside
+          sacred choral repertoire in historic Rhineland cathedrals.
+        </p>
 
-      <div class="grid-2">
-        <article class="ensemble-card">
-          <div class="ensemble-img-wrap">
-            <img src="/symphony.jpg" alt="String and wind players of a symphony orchestra in concert" width="800"
-              height="500" loading="lazy" decoding="async" />
-          </div>
-          <div class="ensemble-card-body">
-            <h3>Symphony Orchestra</h3>
-            <p>Performing Schumann's Symphony No. 3 ("Rhenish") in the Rhineland cities that inspired its five
-              movements.</p>
-          </div>
-        </article>
+        <div class="grid-2">
+          <article class="ensemble-card">
+            <div class="ensemble-img-wrap">
+              <img src="/symphony.jpg" alt="String and wind players of a symphony orchestra in concert" width="800"
+                height="500" loading="lazy" decoding="async" />
+            </div>
+            <div class="ensemble-card-body">
+              <h3>Symphony Orchestra</h3>
+              <p>Performing Schumann's Symphony No. 3 ("Rhenish") in the Rhineland cities that inspired its five
+                movements.</p>
+            </div>
+          </article>
 
-        <article class="ensemble-card">
-          <div class="ensemble-img-wrap">
-            <img src="/choir.jpg" alt="Choral singers performing sacred repertoire in a resonant stone church"
-              width="800" height="500" loading="lazy" decoding="async" />
-          </div>
-          <div class="ensemble-card-body">
-            <h3>Chapel Choir</h3>
-            <p>Singing Fauré's Requiem, alongside unaccompanied Evensong services in Rhineland cathedrals.</p>
-          </div>
-        </article>
+          <article class="ensemble-card">
+            <div class="ensemble-img-wrap">
+              <img src="/choir.jpg" alt="Choral singers performing sacred repertoire in a resonant stone church"
+                width="800" height="500" loading="lazy" decoding="async" />
+            </div>
+            <div class="ensemble-card-body">
+              <h3>Chapel Choir</h3>
+              <p>Singing Fauré's Requiem, alongside unaccompanied Evensong services in Rhineland cathedrals.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="programme">
-      <p class="eyebrow">The Music</p>
-      <h2>Tour Repertoire</h2>
+    <section id="programme" class="page-section">
+      <div class="container" data-reveal>
+        <p class="eyebrow">The Music</p>
+        <h2>Tour Repertoire</h2>
+        <p class="lead">
+          Listen to the centrepiece works proposed for our Rhineland concert halls and cathedral services.
+        </p>
 
-      <div class="listening-room">
-        <div class="work-tabs" role="tablist" aria-label="Select musical work">
-          <button type="button" class="work-tab work-card-tab active" data-work="0" role="tab" aria-selected="true">
-            <div class="work-card-top">
-              <span class="work-card-ens">Symphony Orchestra</span>
-              <span class="work-card-count">5 mvts</span>
-            </div>
-            <div class="work-card-title">Symphony No. 3 &ldquo;Rhenish&rdquo;</div>
-            <div class="work-card-composer">Robert Schumann</div>
-          </button>
-          <button type="button" class="work-tab work-card-tab" data-work="1" role="tab" aria-selected="false">
-            <div class="work-card-top">
-              <span class="work-card-ens">Chapel Choir</span>
-              <span class="work-card-count">7 mvts</span>
-            </div>
-            <div class="work-card-title">Requiem, Op. 48</div>
-            <div class="work-card-composer">Gabriel Faur&eacute;</div>
-          </button>
-        </div>
-
-        <div class="player-header">
-          <div>
-            <span class="card-kicker" id="player-ensemble-badge">Symphony Orchestra</span>
-            <h3 id="player-work-title">Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")</h3>
-            <p id="player-mvt-subtitle" style="margin:0; color:var(--ink-muted); font-size:14.5px;">
-              I. Lebhaft — E-flat major · Exhilarating opening inspired by the Rhine at Düsseldorf
-            </p>
-            <p id="player-status" style="margin:6px 0 0; font-size:12.5px; font-weight:600; color:var(--cerise);">
-              Select a movement to listen
-            </p>
-          </div>
-
-          <div class="player-controls">
-            <button type="button" class="step-circle" id="prev-track-btn" aria-label="Previous movement or work">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="19,20 9,12 19,4"></polygon>
-                <rect x="5" y="4" width="2.5" height="16"></rect>
-              </svg>
+        <div class="listening-room">
+          <div class="work-tabs" role="tablist" aria-label="Select musical work">
+            <button type="button" class="work-tab work-card-tab active" data-work="0" role="tab" aria-selected="true">
+              <div class="work-card-top">
+                <span class="work-card-ens">Symphony Orchestra</span>
+                <span class="work-card-count">5 mvts</span>
+              </div>
+              <div class="work-card-title">Symphony No. 3 &ldquo;Rhenish&rdquo;</div>
+              <div class="work-card-composer">Robert Schumann</div>
             </button>
-            <button type="button" class="play-circle" id="main-play-btn" aria-label="Play selected movement">
-              <svg id="main-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
-                aria-hidden="true">
-                <polygon points="6,4 20,12 6,20"></polygon>
-              </svg>
-            </button>
-            <button type="button" class="step-circle" id="next-track-btn" aria-label="Next movement or work">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <polygon points="5,4 15,12 5,20"></polygon>
-                <rect x="16.5" y="4" width="2.5" height="16"></rect>
-              </svg>
+            <button type="button" class="work-tab work-card-tab" data-work="1" role="tab" aria-selected="false">
+              <div class="work-card-top">
+                <span class="work-card-ens">Chapel Choir</span>
+                <span class="work-card-count">7 mvts</span>
+              </div>
+              <div class="work-card-title">Requiem, Op. 48</div>
+              <div class="work-card-composer">Gabriel Faur&eacute;</div>
             </button>
           </div>
-        </div>
 
-        <div class="scrubber-wrap">
-          <div class="scrubber-hitzone" id="scrubber-hitzone" role="slider" aria-label="Audio seek bar"
-            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-            <div class="scrubber-bar">
-              <div class="scrubber-progress" id="scrubber-progress"></div>
+          <div class="player-header">
+            <div>
+              <span class="card-kicker" id="player-ensemble-badge">Symphony Orchestra</span>
+              <h3 id="player-work-title">Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")</h3>
+              <p id="player-mvt-subtitle" style="margin:0; color:var(--ink-body); font-size:14.5px;">
+                I. Lebhaft — E-flat major · Exhilarating opening inspired by the Rhine at Düsseldorf
+              </p>
+              <p id="player-status" aria-live="polite"
+                style="margin:6px 0 0; font-size:12.5px; font-weight:600; color:var(--cerise);">
+                Select a movement to listen
+              </p>
+            </div>
+
+            <div class="player-controls">
+              <button type="button" class="step-circle" id="mute-toggle-btn" aria-label="Mute or unmute audio"
+                title="Mute / Unmute">
+                <svg id="mute-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+              <button type="button" class="step-circle" id="prev-track-btn" aria-label="Previous movement or work"
+                title="Previous movement">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="19,20 9,12 19,4"></polygon>
+                  <rect x="5" y="4" width="2.5" height="16"></rect>
+                </svg>
+              </button>
+              <button type="button" class="play-circle" id="main-play-btn" aria-label="Play selected movement"
+                title="Play / Pause (Space)">
+                <svg id="main-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                  aria-hidden="true">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+              </button>
+              <button type="button" class="step-circle" id="next-track-btn" aria-label="Next movement or work"
+                title="Next movement">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5,4 15,12 5,20"></polygon>
+                  <rect x="16.5" y="4" width="2.5" height="16"></rect>
+                </svg>
+              </button>
             </div>
           </div>
-          <div class="time-row">
-            <span id="time-current">0:00</span>
-            <span id="time-duration">--:--</span>
+
+          <div class="scrubber-wrap">
+            <div class="scrubber-hitzone" id="scrubber-hitzone" role="slider" aria-label="Audio seek bar"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="scrubber-tooltip" id="scrubber-tooltip" aria-hidden="true">0:00</div>
+              <div class="scrubber-bar">
+                <div class="scrubber-progress" id="scrubber-progress"></div>
+              </div>
+            </div>
+            <div class="time-row">
+              <span id="time-current">0:00</span>
+              <span class="kbd-hint">Space to play/pause &middot; &larr;/&rarr; to seek</span>
+              <span id="time-duration">--:--</span>
+            </div>
           </div>
+
+          <div class="movement-pills" id="movement-pills" aria-label="Movements and tracks"></div>
         </div>
 
-        <div class="movement-pills" id="movement-pills" aria-label="Movements and tracks"></div>
+        <ul class="print-repertoire-list">
+          <li><strong>Symphony Orchestra:</strong> Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")
+          </li>
+          <li><strong>Chapel Choir:</strong> Gabriel Fauré — Requiem in D minor, Op. 48 &amp; Cathedral Evensong
+            repertoire</li>
+        </ul>
+
+        <audio id="programme-audio" preload="none"></audio>
       </div>
-
-      <ul class="print-repertoire-list">
-        <li><strong>Symphony Orchestra:</strong> Robert Schumann — Symphony No. 3 in E-flat major, Op. 97 ("Rhenish")
-        </li>
-        <li><strong>Chapel Choir:</strong> Gabriel Fauré — Requiem in D minor, Op. 48 &amp; Cathedral Evensong
-          repertoire</li>
-      </ul>
-
-      <audio id="programme-audio" preload="none"></audio>
     </section>
 
-    <section id="wall">
-      <p class="eyebrow">Verified Signatures &middot; Closed</p>
-      <h2>Supporters</h2>
+    <section id="wall" class="page-section is-alt">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Verified Signatures &middot; Closed</p>
+        <h2>Supporters</h2>
 
-      <div class="privacy-banner">
-        <strong>Signature collection is now closed.</strong> Only verified initials (or &ldquo;Abingdon
-        Musician&rdquo;), ensemble, and approved supportive notes are shown below; all underlying form responses will be
-        permanently deleted once the process concludes.
-      </div>
+        <div class="privacy-banner">
+          <p><strong>Signature collection is now closed.</strong> Only verified initials (or &ldquo;Abingdon
+            Musician&rdquo;), ensemble, and approved supportive notes are shown below; all underlying form responses
+            will
+            be
+            permanently deleted once the process concludes.</p>
+        </div>
 
-      <div class="wall-controls">
-        <div class="wall-search-wrap">
-          <svg class="wall-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="search" id="wall-search" class="input-field" placeholder="Search by initials or note..."
-            aria-label="Search supporters" />
-          <button type="button" class="wall-search-clear" id="wall-search-clear" aria-label="Clear search">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" aria-hidden="true">
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-            </svg>
+        <div class="wall-filter-pills" role="group" aria-label="Filter supporters by ensemble">
+          <button type="button" class="filter-chip is-selected" data-filter-val="ALL">
+            <span>All Ensembles</span>
+            <span class="filter-chip-count" data-count-for="ALL">0</span>
+          </button>
+          <button type="button" class="filter-chip" data-filter-val="More than one Ensemble">
+            <span>Multiple Ensembles</span>
+            <span class="filter-chip-count" data-count-for="More than one Ensemble">0</span>
+          </button>
+          <button type="button" class="filter-chip" data-filter-val="Symphony Orchestra">
+            <span>Symphony Orchestra</span>
+            <span class="filter-chip-count" data-count-for="Symphony Orchestra">0</span>
+          </button>
+          <button type="button" class="filter-chip" data-filter-val="Chapel Choir">
+            <span>Chapel Choir</span>
+            <span class="filter-chip-count" data-count-for="Chapel Choir">0</span>
           </button>
         </div>
 
-        <div class="custom-select" id="wall-filter-select">
+        <div class="wall-controls">
           <input type="hidden" id="wall-filter" value="ALL" />
-          <button type="button" class="custom-select-trigger" id="wall-filter-trigger" aria-haspopup="listbox"
-            aria-expanded="false" aria-controls="wall-filter-menu" aria-label="Filter by ensemble">
-            <span class="custom-select-label" id="wall-filter-label">All Ensembles</span>
-            <svg class="custom-select-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+          <div class="wall-search-wrap">
+            <svg class="wall-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="5 7.5 10 12.5 15 7.5"></polyline>
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
             </svg>
-          </button>
-          <div class="custom-select-menu" id="wall-filter-menu" role="listbox" aria-label="Ensemble filter options">
-            <button type="button" class="custom-select-option is-selected" role="option" aria-selected="true"
-              data-value="ALL">
-              <span>All Ensembles</span>
-              <span class="custom-select-opt-right">
-                <span class="custom-select-count" data-count-for="ALL">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
-                </svg>
-              </span>
-            </button>
-            <button type="button" class="custom-select-option" role="option" aria-selected="false"
-              data-value="More than one Ensemble">
-              <span>Multiple Ensembles</span>
-              <span class="custom-select-opt-right">
-                <span class="custom-select-count" data-count-for="More than one Ensemble">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
-                </svg>
-              </span>
-            </button>
-            <button type="button" class="custom-select-option" role="option" aria-selected="false"
-              data-value="Symphony Orchestra">
-              <span>Symphony Orchestra</span>
-              <span class="custom-select-opt-right">
-                <span class="custom-select-count" data-count-for="Symphony Orchestra">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
-                </svg>
-              </span>
-            </button>
-            <button type="button" class="custom-select-option" role="option" aria-selected="false"
-              data-value="Chapel Choir">
-              <span>Chapel Choir</span>
-              <span class="custom-select-opt-right">
-                <span class="custom-select-count" data-count-for="Chapel Choir">0</span>
-                <svg class="custom-select-check" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-                  stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="4 10.5 8 14.5 16 6"></polyline>
-                </svg>
-              </span>
+            <input type="search" id="wall-search" class="input-field" placeholder="Search by initials or note..."
+              aria-label="Search supporters" />
+            <button type="button" class="wall-search-clear" id="wall-search-clear" aria-label="Clear search">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
             </button>
           </div>
+
+          <button type="button" class="btn" id="refresh-wall-btn">
+            <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Refresh</span>
+          </button>
         </div>
 
-        <button type="button" class="btn" id="refresh-wall-btn">
-          <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-          </svg>
-          <span>Refresh</span>
-        </button>
-      </div>
+        <div class="wall-status-bar">
+          <span class="wall-status-wrap">
+            <span class="archive-dot" aria-hidden="true"></span>
+            <span id="wall-count-status" aria-live="polite">Loading verified signatures…</span>
+          </span>
+        </div>
 
-      <div class="wall-status-bar">
-        <span class="wall-status-wrap">
-          <span class="archive-dot" aria-hidden="true"></span>
-          <span id="wall-count-status" aria-live="polite">Loading verified signatures…</span>
-        </span>
-      </div>
-
-      <div class="wall-grid" id="wall-grid">
-        <div class="wall-empty">
-          <strong>Loading verified signatures…</strong>
+        <div class="wall-grid" id="wall-grid">
+          <div class="wall-empty">
+            <strong>Loading verified signatures…</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <p class="eyebrow">Progress &amp; Questions</p>
-      <h2>Timeline &amp; FAQ</h2>
+    <section id="timeline" class="page-section">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Progress</p>
+        <h2>Campaign Progress</h2>
+        <p class="lead">
+          Where the campaign stands today following our meeting with Senior Leadership.
+        </p>
 
-      <div class="timeline-grid" style="margin-bottom:32px;">
-        <div class="card step-done">
-          <span class="card-kicker">Step 01 &middot; Completed</span>
-          <h3>Signatures Gathered</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Collected verified pupil signatures across
-            Symphony Orchestra and Chapel Choir.</p>
-        </div>
-        <div class="card step-done">
-          <span class="card-kicker">Step 02 &middot; Completed</span>
-          <h3>Parent Follow-Up</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Families who submitted expressions of interest
-            followed up via the Head's Office.</p>
-        </div>
-        <div class="card step-done">
-          <span class="card-kicker">Step 03 &middot; Completed</span>
-          <h3>Leadership Meeting</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Met with the Head and Senior Deputy Head to
-            present the petition, 2027 &rarr; 2029 schedule, and UK alternative.</p>
-        </div>
-        <div class="card step-active">
-          <span class="card-kicker">Step 04 &middot; Current</span>
-          <h3>Awaiting Outcome</h3>
-          <p style="margin:0; font-size:14px; color:var(--ink-muted);">Senior Leadership is reflecting on and discussing
-            the proposals before following up.</p>
+        <div class="timeline-grid">
+          <div class="card step-done">
+            <span class="card-kicker">Step 01 &middot; Completed</span>
+            <h3>Signatures Gathered</h3>
+            <p style="margin:0; font-size:14.5px; color:var(--ink-muted);">Collected verified pupil signatures across
+              Symphony Orchestra and Chapel Choir.</p>
+          </div>
+          <div class="card step-done">
+            <span class="card-kicker">Step 02 &middot; Completed</span>
+            <h3>Parent Follow-Up</h3>
+            <p style="margin:0; font-size:14.5px; color:var(--ink-muted);">Families who submitted expressions of
+              interest
+              followed up via the Head's Office.</p>
+          </div>
+          <div class="card step-done">
+            <span class="card-kicker">Step 03 &middot; Completed</span>
+            <h3>Leadership Meeting</h3>
+            <p style="margin:0; font-size:14.5px; color:var(--ink-muted);">Met with the Head and Senior Deputy Head to
+              present the petition, 2027 &rarr; 2029 schedule, and UK alternative.</p>
+          </div>
+          <div class="card step-active">
+            <span class="card-kicker">Step 04 &middot; Current</span>
+            <h3>Awaiting Outcome</h3>
+            <p style="margin:0; font-size:14.5px; color:var(--ink-body);">Senior Leadership is reflecting on and
+              discussing
+              the proposals before following up.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>Why can I no longer sign the petition? <span>+</span></summary>
-          <p>We have already held our meeting with the Head and the Senior Deputy Head and presented the verified
-            signature count. To keep the record accurate while Senior Leadership reflects on our discussion, signature
-            collection has been closed.</p>
-        </details>
+    <section id="faq" class="page-section is-alt">
+      <div class="container" data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently Asked Questions</h2>
+        <p class="lead">
+          Answers to common questions from musicians and families.
+        </p>
 
-        <details class="faq-item">
-          <summary>What happened in the meeting with the Head and Senior Deputy Head? <span>+</span></summary>
-          <p>We shared the strength of pupil support across Symphony Orchestra and Chapel Choir, outlined our
-            compromise proposal to honour Summer 2027 before moving to a 2027 &rarr; 2029 biennial rhythm, and shared a
-            proof of concept for a 3-day Liverpool &amp; Manchester weekend tour. They gave us a fair hearing and noted
-            they would reflect on and discuss the points raised before following up.</p>
-        </details>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Why can I no longer sign the petition? <span>+</span></summary>
+            <p>We have already held our meeting with the Head and the Senior Deputy Head and presented the verified
+              signature count. To keep the record accurate while Senior Leadership reflects on our discussion,
+              signature
+              collection has been closed.</p>
+          </details>
 
-        <details class="faq-item">
-          <summary>When will we hear the final decision? <span>+</span></summary>
-          <p>Senior Leadership will follow up once they have had time to reflect and discuss internally. Any confirmed
-            update will be shared with ensemble members and posted here.</p>
-        </details>
+          <details class="faq-item">
+            <summary>What happened in the meeting with the Head and Senior Deputy Head? <span>+</span></summary>
+            <p>We shared the strength of pupil support across Symphony Orchestra and Chapel Choir, outlined our
+              compromise proposal to honour Summer 2027 before moving to a 2027 &rarr; 2029 biennial rhythm, and
+              shared
+              a
+              proof of concept for a 3-day Liverpool &amp; Manchester weekend tour. They gave us a fair hearing and
+              noted
+              they would reflect on and discuss the points raised before following up.</p>
+          </details>
 
-        <details class="faq-item">
-          <summary>Is this campaign respectful of our Music teachers and School Leadership? <span>+</span></summary>
-          <p>Yes. Our Music staff organise nearly 90 concerts a year and wholeheartedly support pupil music-making. This
-            petition was a polite, constructive student request asking Senior Leadership to honour the 2027 cohort
-            before moving to a 2027 &rarr; 2029 biennial schedule.</p>
-        </details>
+          <details class="faq-item">
+            <summary>When will we hear the final decision? <span>+</span></summary>
+            <p>Senior Leadership will follow up once they have had time to reflect and discuss internally. Any
+              confirmed
+              update will be shared with ensemble members and posted here.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is this campaign respectful of our Music teachers and School Leadership? <span>+</span></summary>
+            <p>Yes. Our Music staff organise nearly 90 concerts a year and wholeheartedly support pupil music-making.
+              This
+              petition was a polite, constructive student request asking Senior Leadership to honour the 2027 cohort
+              before moving to a 2027 &rarr; 2029 biennial schedule.</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -3930,6 +3844,10 @@
             </svg>
             <span>savethetour@gmail.com</span>
           </a>
+          <div class="footer-tools">
+            <button type="button" class="btn" id="copy-link-btn">Copy Link</button>
+            <button type="button" class="btn" id="print-dossier-btn">Print / Save PDF</button>
+          </div>
         </div>
 
         <nav class="footer-nav-grid" aria-label="Footer navigation">
@@ -3937,7 +3855,7 @@
             <h3 class="footer-col-title">Campaign</h3>
             <ul class="footer-nav-list">
               <li><a href="#status">Meeting Update</a></li>
-              <li><a href="#context">Context</a></li>
+              <li><a href="#context">Background &amp; Context</a></li>
               <li><a href="#alternative">UK Alternative</a></li>
               <li><a href="#case">The Case</a></li>
               <li><a href="#ensembles">Ensembles</a></li>
@@ -3948,7 +3866,8 @@
             <ul class="footer-nav-list">
               <li><a href="#programme">Programme Audio</a></li>
               <li><a href="#wall">Supporter Wall</a></li>
-              <li><a href="#faq">Timeline &amp; FAQ</a></li>
+              <li><a href="#timeline">Campaign Progress</a></li>
+              <li><a href="#faq">FAQ</a></li>
             </ul>
           </div>
         </nav>
@@ -3956,7 +3875,7 @@
 
       <div class="footer-bottom">
         <p class="footer-disclaimer">Independent student campaign, not affiliated with any School.</p>
-        <a href="#top" class="back-to-top-link">Back to top <span class="top-arrow" aria-hidden="true">&uarr;</span></a>
+        <a href="#top" class="back-to-top-link">Back to top &uarr;</a>
       </div>
     </div>
   </footer>
@@ -3979,6 +3898,20 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // =========================================================================
+    // CUSTOM TOP ALERT BANNER CONFIGURATION
+    // Change `enabled` to false to hide, or bump `id` whenever you edit `message`
+    // so visitors who dismissed an earlier banner will see your new update.
+    // =========================================================================
+    const SITE_ALERT = {
+      enabled: true,
+      id: "tour-is-not-confirmed",
+      badge: "Update",
+      message: "There are NO updates yet as of 8 December regarding the Tour. Updates (if any) will be posted here prominently.",
+      linkText: "",
+      linkHref: ""
+    };
+
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSAJCE4VogF2_ALbLzfcmRIbe-dNh4g_EACIoCS2E9H2krpjwIVgUYzdDNVCTliq3mOUpbFOXqSjfg4/pub?gid=996191535&single=true&output=csv";
     const SIGNATURE_GOAL = 100;
 
@@ -3999,6 +3932,46 @@
           } catch (e) { }
         }
       };
+    })();
+
+    // --- Dismissible Top Alert ---
+    (() => {
+      const alertEl = document.getElementById("site-alert");
+      if (!alertEl || !SITE_ALERT || !SITE_ALERT.enabled) return;
+
+      const dismissKey = "savethetour_alert_dismissed_" + (SITE_ALERT.id || "default");
+      if (storageHelper.get(dismissKey) === "1") return;
+
+      const badgeEl = document.getElementById("site-alert-badge");
+      const textEl = document.getElementById("site-alert-text");
+      const linkEl = document.getElementById("site-alert-link");
+      const closeBtn = document.getElementById("site-alert-close");
+
+      if (SITE_ALERT.badge) {
+        badgeEl.textContent = SITE_ALERT.badge;
+        badgeEl.hidden = false;
+      } else {
+        badgeEl.hidden = true;
+      }
+
+      textEl.textContent = SITE_ALERT.message || "";
+
+      if (SITE_ALERT.linkText && SITE_ALERT.linkHref) {
+        linkEl.textContent = SITE_ALERT.linkText;
+        linkEl.href = SITE_ALERT.linkHref;
+        linkEl.hidden = false;
+      } else {
+        linkEl.hidden = true;
+      }
+
+      alertEl.hidden = false;
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          alertEl.hidden = true;
+          storageHelper.set(dismissKey, "1");
+        });
+      }
     })();
 
     function showToast(msg) {
@@ -4026,37 +3999,32 @@
     }
 
     (() => {
-      const saved = storageHelper.get("savethetour_theme");
-      if (saved === "dark" || saved === "light") {
-        applyTheme(saved);
-      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        applyTheme("dark");
-      } else {
-        applyTheme("light");
-      }
+      const initialTheme = document.documentElement.getAttribute("data-theme");
+      applyTheme(initialTheme === "dark" || initialTheme === "light" ? initialTheme : "light");
     })();
 
     themeToggle.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme");
       applyTheme(current === "dark" ? "light" : "dark");
-      themeIcon.classList.remove("theme-spin");
-      void themeIcon.offsetWidth;
-      themeIcon.classList.add("theme-spin");
     });
 
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     const mobileMenuText = document.getElementById("mobile-menu-text");
     const mobileMenuIcon = document.getElementById("mobile-menu-icon");
     const mobileDrawer = document.getElementById("mobile-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
     const MENU_OPEN_SVG = '<line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>';
     const MENU_CLOSE_SVG = '<line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>';
 
-    function closeMobileDrawer() {
+    function closeMobileDrawer(restoreFocus = false) {
       if (mobileDrawer && mobileDrawer.classList.contains("open")) {
         mobileDrawer.classList.remove("open");
+        if (drawerBackdrop) drawerBackdrop.classList.remove("open");
+        document.body.classList.remove("drawer-open");
         mobileMenuBtn.setAttribute("aria-expanded", "false");
         if (mobileMenuText) mobileMenuText.textContent = "Menu";
         if (mobileMenuIcon) mobileMenuIcon.innerHTML = MENU_OPEN_SVG;
+        if (restoreFocus) mobileMenuBtn.focus();
       }
     }
 
@@ -4064,13 +4032,19 @@
       e.stopPropagation();
       closeTrackPopover();
       const isOpen = mobileDrawer.classList.toggle("open");
+      if (drawerBackdrop) drawerBackdrop.classList.toggle("open", isOpen);
+      document.body.classList.toggle("drawer-open", isOpen);
       mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
       if (mobileMenuText) mobileMenuText.textContent = isOpen ? "Close" : "Menu";
       if (mobileMenuIcon) mobileMenuIcon.innerHTML = isOpen ? MENU_CLOSE_SVG : MENU_OPEN_SVG;
     });
 
+    if (drawerBackdrop) {
+      drawerBackdrop.addEventListener("click", () => closeMobileDrawer(false));
+    }
+
     document.querySelectorAll(".drawer-link").forEach(link => {
-      link.addEventListener("click", closeMobileDrawer);
+      link.addEventListener("click", () => closeMobileDrawer(false));
     });
 
     const siteHeader = document.querySelector(".site-header");
@@ -4113,12 +4087,31 @@
           if (entry.isIntersecting) {
             const id = entry.target.id;
             navLinks.forEach(a => {
-              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+              const isMatch = a.getAttribute("href") === "#" + id;
+              a.classList.toggle("active", isMatch);
+              if (isMatch) {
+                a.setAttribute("aria-current", "location");
+              } else {
+                a.removeAttribute("aria-current");
+              }
             });
           }
         });
       }, { rootMargin: "-25% 0px -60% 0px" });
       trackedSections.forEach(sec => navObs.observe(sec));
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("reveal-ready");
+        const revealObs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+        document.querySelectorAll("[data-reveal]").forEach(el => revealObs.observe(el));
+      }
     }
 
     const PROGRAMME_WORKS = [
@@ -4213,6 +4206,8 @@
     const popoverMvtStrip = document.getElementById("popover-mvt-strip");
     const mainPlayBtn = document.getElementById("main-play-btn");
     const mainPlayIcon = document.getElementById("main-play-icon");
+    const muteToggleBtn = document.getElementById("mute-toggle-btn");
+    const muteIcon = document.getElementById("mute-icon");
     const miniPlayBtn = document.getElementById("mini-play-btn");
     const miniPlayIcon = document.getElementById("mini-play-icon");
     const mobileFloatPlay = document.getElementById("mobile-float-play");
@@ -4224,6 +4219,7 @@
     const playerStatus = document.getElementById("player-status");
     const mvtContainer = document.getElementById("movement-pills");
     const scrubberZone = document.getElementById("scrubber-hitzone");
+    const scrubberTooltip = document.getElementById("scrubber-tooltip");
     const scrubberProg = document.getElementById("scrubber-progress");
     const timeCurr = document.getElementById("time-current");
     const timeDur = document.getElementById("time-duration");
@@ -4236,38 +4232,68 @@
 
     const PLAY_SVG = '<polygon points="6,4 20,12 6,20"></polygon>';
     const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+    const VOL_ON_SVG = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+    const VOL_OFF_SVG = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
 
-    function closeTrackPopover() {
+    if (muteToggleBtn) {
+      muteToggleBtn.addEventListener("click", () => {
+        audioEl.muted = !audioEl.muted;
+        muteToggleBtn.classList.toggle("is-muted", audioEl.muted);
+        muteIcon.innerHTML = audioEl.muted ? VOL_OFF_SVG : VOL_ON_SVG;
+        muteToggleBtn.setAttribute("aria-label", audioEl.muted ? "Unmute audio" : "Mute audio");
+      });
+    }
+
+    function closeTrackPopover(restoreFocus = false) {
       if (miniPickerPop && miniPickerPop.classList.contains("open")) {
         miniPickerPop.classList.remove("open");
         miniPlayer.classList.remove("is-open");
         miniPickerBtn.setAttribute("aria-expanded", "false");
+        if (restoreFocus) miniPickerBtn.focus();
       }
     }
 
     miniPickerBtn.addEventListener("click", e => {
       e.stopPropagation();
-      closeMobileDrawer();
+      closeMobileDrawer(false);
       const isOpen = miniPickerPop.classList.toggle("open");
       miniPlayer.classList.toggle("is-open", isOpen);
       miniPickerBtn.setAttribute("aria-expanded", String(isOpen));
     });
 
-    document.getElementById("popover-jump-link").addEventListener("click", closeTrackPopover);
+    document.getElementById("popover-jump-link").addEventListener("click", () => closeTrackPopover(false));
 
     document.addEventListener("click", e => {
       if (miniPlayerWrap && !miniPlayerWrap.contains(e.target)) {
-        closeTrackPopover();
+        closeTrackPopover(false);
       }
       if (siteHeader && !siteHeader.contains(e.target)) {
-        closeMobileDrawer();
+        closeMobileDrawer(false);
       }
     });
 
     document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      const isTyping = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
+
       if (e.key === "Escape") {
-        closeMobileDrawer();
-        closeTrackPopover();
+        closeMobileDrawer(true);
+        closeTrackPopover(true);
+        return;
+      }
+
+      if (isTyping) return;
+
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const searchInput = document.getElementById("wall-search");
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          searchInput.focus();
+        }
+      } else if (e.key === " " && e.target === document.body) {
+        e.preventDefault();
+        togglePlayPause();
       }
     });
 
@@ -4286,7 +4312,6 @@
       if (floatPlayIcon) floatPlayIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       mainPlayBtn.setAttribute("aria-label", playing ? "Pause selected movement" : "Play selected movement");
       miniPlayBtn.setAttribute("aria-label", playing ? "Pause programme recording" : "Play programme recording");
-      mainPlayBtn.classList.toggle("is-playing", playing);
       miniPlayer.classList.toggle("is-playing", playing);
       const listeningRoom = document.querySelector(".listening-room");
       if (listeningRoom) listeningRoom.classList.toggle("is-playing", playing);
@@ -4325,7 +4350,7 @@
           `;
           btn.addEventListener("click", () => {
             loadTrack(idx, 0, true);
-            if (w.movements.length === 1) closeTrackPopover();
+            if (w.movements.length === 1) closeTrackPopover(false);
           });
           popoverTrackList.appendChild(btn);
         });
@@ -4342,7 +4367,7 @@
             chip.textContent = m.label;
             chip.addEventListener("click", () => {
               loadTrack(workIdx, idx, true);
-              closeTrackPopover();
+              closeTrackPopover(false);
             });
             popoverMvtStrip.appendChild(chip);
           });
@@ -4431,12 +4456,9 @@
       playerBadge.textContent = work.ensemble;
       playerTitle.textContent = work.title;
       playerSubtitle.textContent = mvt.subtitle;
-      [playerTitle, playerSubtitle].forEach(el => {
-        el.classList.remove("track-swap-anim");
-        void el.offsetWidth;
-        el.classList.add("track-swap-anim");
-      });
       scrubberProg.style.width = "0%";
+      scrubberZone.setAttribute("aria-valuenow", "0");
+      if (scrubberTooltip) scrubberTooltip.classList.remove("has-dur");
       timeCurr.textContent = "0:00";
       timeDur.textContent = "--:--";
 
@@ -4445,7 +4467,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "mvt-btn" + (idx === mvtIdx ? " active" : "");
-        btn.innerHTML = `<span class="mvt-num">0${idx + 1}</span><span>${item.label}</span>`;
+        btn.innerHTML = `<span class="mvt-num">0${idx + 1}</span><span>${item.label}</span><span class="mini-eq" aria-hidden="true"><span></span><span></span><span></span></span>`;
         btn.addEventListener("click", () => loadTrack(workIdx, idx, true));
         mvtContainer.appendChild(btn);
       });
@@ -4560,15 +4582,22 @@
       timeCurr.textContent = formatTime(audioEl.currentTime);
     }
 
+    scrubberZone.addEventListener("pointermove", e => {
+      if (scrubberTooltip && audioEl.duration && isFinite(audioEl.duration)) {
+        const rect = scrubberZone.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        scrubberTooltip.style.left = (ratio * 100) + "%";
+        scrubberTooltip.textContent = formatTime(ratio * audioEl.duration);
+        scrubberTooltip.classList.add("has-dur");
+      }
+      if (isScrubbing) scrubAtClientX(e.clientX);
+    });
+
     scrubberZone.addEventListener("pointerdown", e => {
       isScrubbing = true;
       scrubberZone.classList.add("scrubbing");
       try { scrubberZone.setPointerCapture(e.pointerId); } catch (err) { }
       scrubAtClientX(e.clientX);
-    });
-
-    scrubberZone.addEventListener("pointermove", e => {
-      if (isScrubbing) scrubAtClientX(e.clientX);
     });
 
     function endScrub(e) {
@@ -4582,6 +4611,11 @@
     scrubberZone.addEventListener("pointercancel", endScrub);
 
     scrubberZone.addEventListener("keydown", e => {
+      if (e.key === " ") {
+        e.preventDefault();
+        togglePlayPause();
+        return;
+      }
       if (!audioEl.duration || !isFinite(audioEl.duration)) return;
       if (e.key === "ArrowRight") {
         e.preventDefault();
@@ -4589,6 +4623,12 @@
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         audioEl.currentTime = Math.max(0, audioEl.currentTime - 5);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        audioEl.currentTime = 0;
+      } else if (e.key === "End") {
+        e.preventDefault();
+        audioEl.currentTime = audioEl.duration;
       }
     });
 
@@ -4616,6 +4656,7 @@
 
     loadTrack(0, 0, false);
 
+    // --- Supporter Wall ---
     let verifiedSigners = [];
     const displayedCounts = {};
 
@@ -4663,7 +4704,7 @@
       return rows;
     }
 
-    function animateNumber(id, target, duration = 480) {
+    function animateNumber(id, target, duration = 420) {
       const el = document.getElementById(id);
       if (!el) return;
       const prev = displayedCounts[id] || 0;
@@ -4725,7 +4766,7 @@
         drawerSigCount.textContent = total + " signed";
       }
 
-      animateNumber("total-count", total, 520);
+      animateNumber("total-count", total, 480);
       if (total >= SIGNATURE_GOAL) {
         pctWrap.classList.add("goal-hit");
         pctWrap.innerHTML = `Signatures closed &middot; <span id="progress-pct">${rawPct}%</span> of initial target`;
@@ -4738,20 +4779,17 @@
       const progressBarRole = document.getElementById("progress-bar-role");
       progressBarRole.setAttribute("aria-valuemax", String(SIGNATURE_GOAL));
       progressBarRole.setAttribute("aria-valuenow", String(total));
-      animateNumber("count-orchestra", orch, 460);
-      animateNumber("count-choir", choir, 460);
-      animateNumber("count-multiple", multi, 460);
 
-      const dropdownCounts = {
+      const chipCounts = {
         "ALL": total,
-        "Symphony Orchestra": list.filter(s => !isMultipleOrBigBand(s.ensemble) && (s.ensemble || "").toLowerCase().includes("symphony orchestra")).length,
-        "Chapel Choir": list.filter(s => !isMultipleOrBigBand(s.ensemble) && (s.ensemble || "").toLowerCase().includes("chapel choir")).length,
+        "Symphony Orchestra": orch,
+        "Chapel Choir": choir,
         "More than one Ensemble": multi
       };
-      document.querySelectorAll(".custom-select-count[data-count-for]").forEach(badge => {
+      document.querySelectorAll(".filter-chip-count[data-count-for]").forEach(badge => {
         const key = badge.dataset.countFor;
-        if (Object.prototype.hasOwnProperty.call(dropdownCounts, key)) {
-          badge.textContent = String(dropdownCounts[key]);
+        if (Object.prototype.hasOwnProperty.call(chipCounts, key)) {
+          badge.textContent = String(chipCounts[key]);
         }
       });
     }
@@ -4780,11 +4818,14 @@
         return matchesFilter && (!query || hay.includes(query));
       });
 
+      const isFiltered = filter !== "ALL" || query.length > 0;
+      const visibleItems = filtered.slice().reverse();
+
       const wallStatusEl = document.getElementById("wall-count-status");
       if (wallStatusEl) {
         if (verifiedSigners.length === 0) {
           wallStatusEl.textContent = "0 verified signatures recorded";
-        } else if (filter === "ALL" && !query) {
+        } else if (!isFiltered) {
           wallStatusEl.textContent = `Showing all ${verifiedSigners.length} verified signature${verifiedSigners.length === 1 ? "" : "s"} (petition closed)`;
         } else {
           wallStatusEl.textContent = `Showing ${filtered.length} of ${verifiedSigners.length} verified signature${verifiedSigners.length === 1 ? "" : "s"}`;
@@ -4799,23 +4840,31 @@
             ? "Verified signatures could not be loaded right now."
             : "Try clearing your search box or selecting All Ensembles."
           }</p>
+            ${isFiltered ? '<button type="button" class="btn" id="reset-wall-filters-btn" style="margin-top:14px;">Reset filters</button>' : ""}
           </div>`;
+        const resetBtn = document.getElementById("reset-wall-filters-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            wallSearchInput.value = "";
+            updateSearchClearBtn();
+            setWallFilterValue("ALL", true);
+          });
+        }
         return;
       }
 
-      grid.innerHTML = "";
-      filtered.slice().reverse().forEach((s, idx) => {
+      const fragment = document.createDocumentFragment();
+      visibleItems.forEach(s => {
         const card = document.createElement("div");
         card.className = "supporter-item";
         card.dataset.ensemble = getEnsembleKey(s.ensemble);
-        card.style.setProperty("--item-delay", Math.min(idx, 10) * 35 + "ms");
 
         const head = document.createElement("div");
         head.className = "supporter-head";
 
         const nameEl = document.createElement("span");
         nameEl.className = "supporter-name";
-        nameEl.textContent = s.name || "Anonymous Musician";
+        nameEl.textContent = s.name || "Abingdon Musician";
 
         const metaEl = document.createElement("span");
         metaEl.className = "supporter-meta";
@@ -4830,10 +4879,28 @@
           noteEl.className = "supporter-note";
           noteEl.textContent = "“" + s.note + "”";
           card.appendChild(noteEl);
+
+          if (s.note.length > 135) {
+            noteEl.classList.add("is-clamped");
+            const expandBtn = document.createElement("button");
+            expandBtn.type = "button";
+            expandBtn.className = "note-expand-btn";
+            expandBtn.textContent = "Read more";
+            expandBtn.setAttribute("aria-expanded", "false");
+            expandBtn.addEventListener("click", () => {
+              const clamped = noteEl.classList.toggle("is-clamped");
+              expandBtn.textContent = clamped ? "Read more" : "Show less";
+              expandBtn.setAttribute("aria-expanded", String(!clamped));
+            });
+            card.appendChild(expandBtn);
+          }
         }
 
-        grid.appendChild(card);
+        fragment.appendChild(card);
       });
+
+      grid.innerHTML = "";
+      grid.appendChild(fragment);
     }
 
     let isInitialWallSync = true;
@@ -4868,8 +4935,14 @@
         return;
       }
 
+      const controller = "AbortController" in window ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 10000) : null;
+
       try {
-        const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: "no-store" });
+        const res = await fetch(GOOGLE_SHEET_CSV_URL, {
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        });
         if (!res.ok) throw new Error("Network error");
         const csvText = await res.text();
         const rows = parseCSV(csvText);
@@ -4897,6 +4970,7 @@
         renderSupporterWall();
         if (notify) showToast("Could not reach supporter archive right now");
       } finally {
+        if (timeoutId) clearTimeout(timeoutId);
         if (refreshBtn) setTimeout(() => refreshBtn.classList.remove("is-syncing"), 320);
         realignInitialHash();
       }
@@ -4905,81 +4979,23 @@
     const wallSearchInput = document.getElementById("wall-search");
     const wallSearchClear = document.getElementById("wall-search-clear");
     const wallFilterHidden = document.getElementById("wall-filter");
-    const wallFilterSelect = document.getElementById("wall-filter-select");
-    const wallFilterTrigger = document.getElementById("wall-filter-trigger");
-    const wallFilterLabel = document.getElementById("wall-filter-label");
-    const wallFilterOptions = Array.from(document.querySelectorAll("#wall-filter-menu .custom-select-option"));
-
-    function closeWallFilterMenu() {
-      if (wallFilterSelect && wallFilterSelect.classList.contains("is-open")) {
-        wallFilterSelect.classList.remove("is-open");
-        wallFilterTrigger.setAttribute("aria-expanded", "false");
-      }
-    }
+    const filterChips = Array.from(document.querySelectorAll(".filter-chip[data-filter-val]"));
 
     function setWallFilterValue(val, shouldRender = true) {
       wallFilterHidden.value = val;
-      wallFilterOptions.forEach(opt => {
-        const selected = opt.dataset.value === val;
-        opt.classList.toggle("is-selected", selected);
-        opt.setAttribute("aria-selected", String(selected));
-        if (selected) {
-          const textSpan = opt.querySelector("span");
-          if (textSpan) wallFilterLabel.textContent = textSpan.textContent;
-        }
+      filterChips.forEach(chip => {
+        const selected = chip.dataset.filterVal === val;
+        chip.classList.toggle("is-selected", selected);
+        chip.setAttribute("aria-pressed", String(selected));
       });
-      closeWallFilterMenu();
       if (shouldRender) renderSupporterWall();
     }
 
-    if (wallFilterTrigger && wallFilterSelect) {
-      wallFilterTrigger.addEventListener("click", e => {
-        e.stopPropagation();
-        closeTrackPopover();
-        const isOpen = wallFilterSelect.classList.toggle("is-open");
-        wallFilterTrigger.setAttribute("aria-expanded", String(isOpen));
+    filterChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        setWallFilterValue(chip.dataset.filterVal, true);
       });
-
-      wallFilterOptions.forEach((opt, idx) => {
-        opt.addEventListener("click", () => {
-          setWallFilterValue(opt.dataset.value, true);
-          wallFilterTrigger.focus();
-        });
-        opt.addEventListener("keydown", e => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            wallFilterOptions[(idx + 1) % wallFilterOptions.length].focus();
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            wallFilterOptions[(idx - 1 + wallFilterOptions.length) % wallFilterOptions.length].focus();
-          } else if (e.key === "Escape") {
-            e.preventDefault();
-            closeWallFilterMenu();
-            wallFilterTrigger.focus();
-          }
-        });
-      });
-
-      wallFilterTrigger.addEventListener("keydown", e => {
-        if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
-          if (!wallFilterSelect.classList.contains("is-open")) {
-            e.preventDefault();
-            wallFilterSelect.classList.add("is-open");
-            wallFilterTrigger.setAttribute("aria-expanded", "true");
-            const activeOpt = wallFilterOptions.find(o => o.classList.contains("is-selected")) || wallFilterOptions[0];
-            if (activeOpt) activeOpt.focus();
-          }
-        }
-      });
-
-      document.addEventListener("click", e => {
-        if (!wallFilterSelect.contains(e.target)) closeWallFilterMenu();
-      });
-
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeWallFilterMenu();
-      });
-    }
+    });
 
     function updateSearchClearBtn() {
       if (wallSearchClear) {
@@ -5001,22 +5017,6 @@
       });
     }
 
-    document.querySelectorAll(".stat-box[data-filter-ens]").forEach(box => {
-      const applyQuickFilter = () => {
-        const ens = box.dataset.filterEns;
-        setWallFilterValue(ens, true);
-        const wallEl = document.getElementById("wall");
-        if (wallEl) wallEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      };
-      box.addEventListener("click", applyQuickFilter);
-      box.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          applyQuickFilter();
-        }
-      });
-    });
-
     document.getElementById("refresh-wall-btn").addEventListener("click", () => syncPublicWall(true));
     syncPublicWall(false);
 
@@ -5031,57 +5031,21 @@
         await navigator.clipboard.writeText(SHARE_URL);
         showToast("Copied https://savethetour.de/");
       } catch (e) {
-        showToast("Link: https://savethetour.de/");
+        try {
+          const tmp = document.createElement("input");
+          tmp.value = SHARE_URL;
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+          showToast("Copied https://savethetour.de/");
+        } catch (err) {
+          showToast("Link: https://savethetour.de/");
+        }
       }
     });
-
-    (() => {
-      document.documentElement.classList.add("js-ready");
-
-      const revealSelectors = [
-        "main section:not(.hero) > .eyebrow",
-        "main section:not(.hero) > h2",
-        "main section:not(.hero) > .lead",
-        ".status-panel",
-        ".grid-2 .card",
-        ".cycle-table-wrap",
-        ".alt-summary-strip",
-        ".alt-budget-card",
-        ".case-row",
-        ".ensemble-card",
-        ".listening-room",
-        ".privacy-banner",
-        ".timeline-grid .card",
-        ".faq-item"
-      ];
-
-      const targets = [];
-      revealSelectors.forEach(sel => {
-        document.querySelectorAll(sel).forEach((el, idx) => {
-          el.classList.add("reveal");
-          if (sel.includes(".card") || sel.includes(".case-row") || sel.includes(".ensemble-card") || sel.includes(".faq-item")) {
-            el.style.setProperty("--reveal-delay", Math.min(idx, 5) * 70 + "ms");
-          }
-          targets.push(el);
-        });
-      });
-
-      if (!("IntersectionObserver" in window)) {
-        targets.forEach(el => el.classList.add("is-visible"));
-        return;
-      }
-
-      const revealObs = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: "0px 0px -48px 0px", threshold: 0.06 });
-
-      targets.forEach(el => revealObs.observe(el));
-    })();
   </script>
 </body>
 
