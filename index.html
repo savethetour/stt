@@ -127,7 +127,6 @@
     html {
       scroll-behavior: smooth;
       scrollbar-gutter: stable;
-      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -153,7 +152,7 @@
       line-height: 1.68;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
+      overflow-x: hidden;
       overflow-wrap: break-word;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -2206,16 +2205,28 @@
       transform: translateY(-1px);
     }
 
-    .supporter-item[data-ensemble="orchestra"] {
+    .supporter-item[data-ensemble="multiple"] {
       border-left-color: var(--cerise-900);
     }
 
-    .supporter-item[data-ensemble="choir"] {
+    .supporter-item[data-ensemble="orchestra"] {
       border-left-color: var(--cerise-700);
     }
 
-    .supporter-item[data-ensemble="multiple"] {
-      border-left-color: var(--cerise-400);
+    .supporter-item[data-ensemble="choir"] {
+      border-left-color: var(--cerise-500);
+    }
+
+    .supporter-item[data-ensemble="multiple"] .supporter-meta {
+      color: var(--cerise-900);
+    }
+
+    .supporter-item[data-ensemble="orchestra"] .supporter-meta {
+      color: var(--cerise-700);
+    }
+
+    .supporter-item[data-ensemble="choir"] .supporter-meta {
+      color: var(--cerise-600);
     }
 
     .supporter-head {
