@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Summer 2027 Is Back On — Save the 2027 Music Tour</title>
-  <meta name="description" content="Following a review by Senior Leadership, the biennial Music tour cycle will begin in Summer 2027, subject to re-canvassed interest. This campaign page has now concluded." />
+  <meta name="description" content="Following a review by Senior Leadership, the biennial Music tour cycle will begin in Summer 2027, subject to re-canvassed interest. Complete the initial interest form by 9am on Monday, 14 December." />
   <link rel="canonical" href="https://savethetour.de/" />
 
   <script>
@@ -30,8 +30,8 @@
   <meta property="og:site_name" content="Save the 2027 Germany Music Tour" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://savethetour.de/" />
-  <meta property="og:title" content="Summer 2027 Is Back On — Campaign Concluded" />
-  <meta property="og:description" content="Senior Leadership has agreed to start the biennial Music tour cycle in Summer 2027, subject to sufficient interest when the Music Department re-canvasses families." />
+  <meta property="og:title" content="Summer 2027 Is Back On — Initial Interest Form Open" />
+  <meta property="og:description" content="Senior Leadership has agreed to start the biennial Music tour cycle in Summer 2027. Complete the Symphony Orchestra Tour Initial Interest Form by 9am on Monday, 14 December." />
   <meta property="og:image" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:secure_url" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -40,8 +40,8 @@
   <meta property="og:image:alt" content="Cologne Cathedral" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Summer 2027 Is Back On — Campaign Concluded" />
-  <meta name="twitter:description" content="Senior Leadership has agreed to start the biennial Music tour cycle in Summer 2027, subject to re-canvassed interest." />
+  <meta name="twitter:title" content="Summer 2027 Is Back On — Initial Interest Form Open" />
+  <meta name="twitter:description" content="Senior Leadership has agreed to start the biennial Music tour cycle in Summer 2027. Complete the Symphony Orchestra Tour Initial Interest Form by 9am on Monday, 14 December." />
   <meta name="twitter:image" content="https://savethetour.de/cathedral.jpg" />
   <meta name="twitter:image:alt" content="Cologne Cathedral" />
 
@@ -464,13 +464,28 @@
     }
 
     .hero-lead {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .deadline-note {
+      margin: 14px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .deadline-note strong {
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .deadline-note strong {
+      color: var(--cerise-400);
     }
 
     .btn {
@@ -755,6 +770,32 @@
       color: var(--ink);
     }
 
+    .step-action-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .step-deadline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--cerise-tint);
+      border: 1px solid var(--cerise-border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cerise-700);
+    }
+
+    :root[data-theme="dark"] .step-deadline-badge {
+      color: var(--cerise-400);
+    }
+
     .closing-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
@@ -1024,6 +1065,7 @@
       #confetti-canvas,
       .hero-actions,
       .doc-actions,
+      .step-action-row .btn,
       .copy-pill-btn {
         display: none !important;
       }
@@ -1049,8 +1091,9 @@
         display: block;
         margin-top: 6px;
         font-family: var(--font-mono);
-        font-size: 9pt;
+        font-size: 8.5pt;
         color: #444444;
+        word-break: break-all;
       }
 
       .container {
@@ -1165,7 +1208,7 @@
   <div class="container">
     <div class="print-header" aria-hidden="true">
       <strong>Save The Tour &mdash; 2027 Music Tour Update</strong>
-      <span>savethetour.de &middot; 9 December 2026</span>
+      <span>savethetour.de &middot; 10 December 2026</span>
     </div>
   </div>
 
@@ -1230,9 +1273,10 @@
           <div>
             <div class="hero-meta">
               <div class="status-pill" role="status">
-                <span>Campaign Concluded</span>
+                <span class="status-pill-dot" aria-hidden="true"></span>
+                <span>Interest Form Now Open</span>
               </div>
-              <span class="update-date">9 December 2026</span>
+              <span class="update-date">10 December 2026</span>
             </div>
 
             <h1>Summer 2027 Is Back on the Table</h1>
@@ -1240,19 +1284,29 @@
             <p class="lead hero-lead">
               Following further reflection with the Senior Deputy Head, the Director of Other Half, the Music
               Department, and pupils, the Head has confirmed that the School will begin its biennial Music tour cycle
-              in <strong>Summer 2027</strong>.
+              in <strong>Summer 2027</strong> &mdash; and the initial interest form is now open.
             </p>
 
             <div class="hero-actions">
-              <a href="#next-steps" class="btn btn-primary">
-                <span>What Happens Next</span>
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdNZp5BbfP1WGRLmjpIWShAfJiQHyA5PIUDXUamOYyJOLaOnw/viewform"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+              >
+                <span>Complete Initial Interest Form</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" x2="21" y1="14" y2="3"></line>
                 </svg>
               </a>
-              <a href="#outcome" class="btn">Read the Outcome</a>
+              <a href="#next-steps" class="btn">What Happens Next</a>
             </div>
+
+            <p class="deadline-note">
+              Deadline: <strong>Monday, 14 December at 9:00 AM</strong> (expression of interest only)
+            </p>
           </div>
 
           <figure class="hero-media">
@@ -1373,7 +1427,8 @@
           <p class="eyebrow">Action for Families</p>
           <h2>What Happens Next</h2>
           <p class="lead">
-            The tour going ahead now depends on demonstrating strong, up-to-date demand.
+            The tour going ahead now depends on demonstrating strong, up-to-date pupil interest before the Christmas
+            break.
           </p>
         </div>
 
@@ -1381,11 +1436,32 @@
           <li class="step-item is-highlighted">
             <span class="step-num" aria-hidden="true">01</span>
             <div class="step-body">
-              <h3>Interest Will Be Re-Canvassed</h3>
+              <h3>Complete the Symphony Orchestra Tour Initial Interest Form</h3>
               <p>
-                Mr Richard Stafford has been given permission to <strong>canvas opinion again</strong> to establish the
-                current level of interest for a Summer 2027 tour.
+                Mr Richard Stafford (Director of Music) has circulated an initial interest form for the
+                <strong>Germany 2027 Symphony Orchestra Tour</strong> so the Music Department can begin preparations
+                over the Christmas break. Completing the form is <strong>only an expression of interest and not a firm
+                commitment</strong>.
               </p>
+              <div class="step-action-row">
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSdNZp5BbfP1WGRLmjpIWShAfJiQHyA5PIUDXUamOYyJOLaOnw/viewform"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  <span>Open Google Form</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" x2="21" y1="14" y2="3"></line>
+                  </svg>
+                </a>
+                <span class="step-deadline-badge">Due: Monday, 14 Dec at 9:00 AM</span>
+              </div>
+              <span class="print-only-url">
+                Form URL: https://docs.google.com/forms/d/e/1FAIpQLSdNZp5BbfP1WGRLmjpIWShAfJiQHyA5PIUDXUamOYyJOLaOnw/viewform
+              </span>
             </div>
           </li>
 
@@ -1394,9 +1470,9 @@
             <div class="step-body">
               <h3>Viability Determines the Go-Ahead</h3>
               <p>
-                As the Head noted, if interest has waned since the initial expressions of interest &mdash; making the
-                tour not musically or financially viable &mdash; the School reserves the right not to run it.
-                <strong>If sufficient interest is shown, the tour will go ahead.</strong>
+                As both the Head and Director of Music have noted, the tour is not yet guaranteed &mdash; if interest
+                is insufficient to put the tour together musically or financially, the School reserves the right not
+                to run it. <strong>If the Music Department can put it together viably, it will go ahead.</strong>
               </p>
             </div>
           </li>
@@ -1404,10 +1480,10 @@
           <li class="step-item">
             <span class="step-num" aria-hidden="true">03</span>
             <div class="step-body">
-              <h3>Watch for Official School Communication</h3>
+              <h3>Further Details from the Music Department</h3>
               <p>
-                Please keep an eye out for the Music Department&rsquo;s official communication and respond promptly once
-                it arrives. All future updates will come directly from the School.
+                Once responses are gathered on 14 December, Mr Stafford will begin organisational preparations over the
+                Christmas break. All further communications and formal sign-ups will come directly from the School.
               </p>
             </div>
           </li>
