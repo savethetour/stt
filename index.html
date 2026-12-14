@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Summer 2027 Is Back On — Save the 2027 Music Tour</title>
-  <meta name="description" content="Following a review by Senior Leadership, the biennial Music tour cycle will begin in Summer 2027, subject to re-canvassed interest. Complete the initial interest form by 9am on Monday, 14 December." />
+  <title>Initial Interest Form Closed — Save the 2027 Music Tour</title>
+  <meta name="description" content="The initial interest form for the Summer 2027 Germany Symphony Orchestra Tour is now closed. Waiting for further news from the Music Department." />
   <link rel="canonical" href="https://savethetour.de/" />
 
   <script>
@@ -30,8 +30,8 @@
   <meta property="og:site_name" content="Save the 2027 Germany Music Tour" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://savethetour.de/" />
-  <meta property="og:title" content="Summer 2027 Is Back On — Initial Interest Form Open" />
-  <meta property="og:description" content="Senior Leadership has agreed to start the biennial Music tour cycle in Summer 2027. Complete the Symphony Orchestra Tour Initial Interest Form by 9am on Monday, 14 December." />
+  <meta property="og:title" content="Initial Interest Form Closed — Save the 2027 Music Tour" />
+  <meta property="og:description" content="The Symphony Orchestra Tour Initial Interest Form closed at 9am on Monday, 14 December. Waiting for further news from the Music Department." />
   <meta property="og:image" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:secure_url" content="https://savethetour.de/cathedral.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -40,8 +40,8 @@
   <meta property="og:image:alt" content="Cologne Cathedral" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Summer 2027 Is Back On — Initial Interest Form Open" />
-  <meta name="twitter:description" content="Senior Leadership has agreed to start the biennial Music tour cycle in Summer 2027. Complete the Symphony Orchestra Tour Initial Interest Form by 9am on Monday, 14 December." />
+  <meta name="twitter:title" content="Initial Interest Form Closed — Save the 2027 Music Tour" />
+  <meta name="twitter:description" content="The Symphony Orchestra Tour Initial Interest Form closed at 9am on Monday, 14 December. Waiting for further news from the Music Department." />
   <meta name="twitter:image" content="https://savethetour.de/cathedral.jpg" />
   <meta name="twitter:image:alt" content="Cologne Cathedral" />
 
@@ -70,7 +70,7 @@
       --cerise-tint: rgba(204, 46, 103, 0.08);
       --cerise-border: rgba(204, 46, 103, 0.28);
       --cerise-gradient: linear-gradient(90deg, var(--cerise-900), var(--cerise-600), var(--cerise-500), var(--cerise-400));
-      --green: #16A34A;
+      --amber: #D97706;
       --header-bg: rgba(248, 247, 244, 0.88);
       --shadow-sm: 0 2px 8px rgba(20, 24, 32, 0.04);
       --shadow-md: 0 12px 32px rgba(20, 24, 32, 0.08);
@@ -101,7 +101,7 @@
       --cerise-tint: rgba(235, 92, 144, 0.13);
       --cerise-border: rgba(235, 92, 144, 0.34);
       --cerise-gradient: linear-gradient(90deg, var(--cerise-800), var(--cerise-700), var(--cerise-500), var(--cerise-400));
-      --green: #22C55E;
+      --amber: #F59E0B;
       --header-bg: rgba(15, 18, 24, 0.88);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.26);
       --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.44);
@@ -188,7 +188,6 @@
       z-index: 999;
     }
 
-    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -434,26 +433,22 @@
       gap: 8px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: var(--cerise-tint);
-      border: 1px solid var(--cerise-border);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--cerise-700);
-    }
-
-    :root[data-theme="dark"] .status-pill {
-      color: var(--cerise-400);
+      color: var(--ink-body);
     }
 
     .status-pill-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      background: var(--amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
       flex-shrink: 0;
     }
 
@@ -481,11 +476,7 @@
     }
 
     .deadline-note strong {
-      color: var(--cerise-700);
-    }
-
-    :root[data-theme="dark"] .deadline-note strong {
-      color: var(--cerise-400);
+      color: var(--ink);
     }
 
     .btn {
@@ -734,6 +725,11 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .step-item.is-completed {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+    }
+
     .step-item.is-highlighted {
       border-color: var(--cerise-border);
       border-left: 4px solid var(--cerise-700);
@@ -755,8 +751,18 @@
       flex-shrink: 0;
     }
 
+    .step-item.is-completed .step-num {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink-muted);
+    }
+
     :root[data-theme="dark"] .step-num {
       color: var(--cerise-400);
+    }
+
+    :root[data-theme="dark"] .step-item.is-completed .step-num {
+      color: var(--ink-muted);
     }
 
     .step-body p {
@@ -784,16 +790,12 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: 8px;
-      background: var(--cerise-tint);
-      border: 1px solid var(--cerise-border);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--cerise-700);
-    }
-
-    :root[data-theme="dark"] .step-deadline-badge {
-      color: var(--cerise-400);
+      color: var(--ink-muted);
     }
 
     .closing-grid {
@@ -1208,7 +1210,7 @@
   <div class="container">
     <div class="print-header" aria-hidden="true">
       <strong>Save The Tour &mdash; 2027 Music Tour Update</strong>
-      <span>savethetour.de &middot; 10 December 2026</span>
+      <span>savethetour.de &middot; 14 December 2026</span>
     </div>
   </div>
 
@@ -1228,7 +1230,7 @@
 
       <nav class="header-nav" aria-label="Page sections">
         <a href="#outcome">Outcome</a>
-        <a href="#next-steps">Next Steps</a>
+        <a href="#next-steps">Current Status</a>
         <a href="#thanks">Thank You</a>
       </nav>
 
@@ -1274,38 +1276,26 @@
             <div class="hero-meta">
               <div class="status-pill" role="status">
                 <span class="status-pill-dot" aria-hidden="true"></span>
-                <span>Interest Form Now Open</span>
+                <span>Initial Interest Form Closed</span>
               </div>
-              <span class="update-date">10 December 2026</span>
+              <span class="update-date">14 December 2026</span>
             </div>
 
-            <h1>Summer 2027 Is Back on the Table</h1>
+            <h1>Form Closed &mdash; Waiting for Further News</h1>
 
             <p class="lead hero-lead">
-              Following further reflection with the Senior Deputy Head, the Director of Other Half, the Music
-              Department, and pupils, the Head has confirmed that the School will begin its biennial Music tour cycle
-              in <strong>Summer 2027</strong> &mdash; and the initial interest form is now open.
+              The initial interest form for the <strong>Summer 2027 Germany Symphony Orchestra Tour</strong> has now
+              closed. Thank you to everyone who submitted a response before the deadline &mdash; we are now awaiting
+              further updates from Mr Stafford and the Music Department.
             </p>
 
             <div class="hero-actions">
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdNZp5BbfP1WGRLmjpIWShAfJiQHyA5PlUDXUamOYyJOLaOnw/viewform"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-primary"
-              >
-                <span>Complete Initial Interest Form</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" x2="21" y1="14" y2="3"></line>
-                </svg>
-              </a>
-              <a href="#next-steps" class="btn">What Happens Next</a>
+              <a href="#next-steps" class="btn btn-primary">Current Status</a>
+              <a href="#outcome" class="btn">Read the Announcement</a>
             </div>
 
             <p class="deadline-note">
-              Deadline: <strong>Monday, 14 December at 9:00 AM</strong> (expression of interest only)
+              Status: <strong>Closed at 9:00 AM on Monday, 14 December</strong>
             </p>
           </div>
 
@@ -1357,7 +1347,7 @@
             <p class="card-value">Biennial Cycle: <span class="accent">Summer 2027</span></p>
             <p>
               The School&rsquo;s two-year Music tour cycle is set to begin in Summer 2027, subject to sufficient demand
-              when families are re-canvassed.
+              from the re-canvassed responses.
             </p>
           </article>
 
@@ -1423,51 +1413,33 @@
     <section id="next-steps" class="page-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Action for Families</p>
-          <h2>What Happens Next</h2>
+          <p class="eyebrow">Current Status</p>
+          <h2>Where Things Stand</h2>
           <p class="lead">
-            The tour going ahead now depends on demonstrating strong, up-to-date pupil interest before the Christmas
-            break.
+            Responses have now been collected and are being reviewed by the Music Department.
           </p>
         </div>
 
         <ol class="steps-list">
-          <li class="step-item is-highlighted">
+          <li class="step-item is-completed">
             <span class="step-num" aria-hidden="true">01</span>
             <div class="step-body">
-              <h3>Complete the Symphony Orchestra Tour Initial Interest Form</h3>
+              <h3>Initial Interest Form Closed</h3>
               <p>
-                Mr Stafford (Director of Music) has circulated an initial interest form for the
-                <strong>Germany 2027 Symphony Orchestra Tour</strong> so the Music Department can begin preparations
-                over the Christmas break. Completing the form is <strong>only an expression of interest and not a firm
-                commitment</strong>.
+                Mr Stafford&rsquo;s initial interest form for the <strong>Germany 2027 Symphony Orchestra Tour</strong>
+                closed at 9:00 AM on Monday, 14 December. Thank you to all pupils and families who registered their
+                interest.
               </p>
               <div class="step-action-row">
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSdNZp5BbfP1WGRLmjpIWShAfJiQHyA5PlUDXUamOYyJOLaOnw/viewform"
-                  target="_blank"
-                  rel="noopener"
-                  class="btn btn-primary btn-sm"
-                >
-                  <span>Open Google Form</span>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" x2="21" y1="14" y2="3"></line>
-                  </svg>
-                </a>
-                <span class="step-deadline-badge">Due: Monday, 14 Dec at 9:00 AM</span>
+                <span class="step-deadline-badge">Closed: Monday, 14 Dec at 9:00 AM</span>
               </div>
-              <span class="print-only-url">
-                Form URL: https://docs.google.com/forms/d/e/1FAIpQLSdNZp5BbfP1WGRLmjpIWShAfJiQHyA5PlUDXUamOYyJOLaOnw/viewform
-              </span>
             </div>
           </li>
 
           <li class="step-item">
             <span class="step-num" aria-hidden="true">02</span>
             <div class="step-body">
-              <h3>Viability Determines the Go-Ahead</h3>
+              <h3>Viability Review</h3>
               <p>
                 As both the Head and Director of Music have noted, the tour is not yet guaranteed &mdash; if interest
                 is insufficient to put the tour together musically or financially, the School reserves the right not
@@ -1476,13 +1448,14 @@
             </div>
           </li>
 
-          <li class="step-item">
+          <li class="step-item is-highlighted">
             <span class="step-num" aria-hidden="true">03</span>
             <div class="step-body">
-              <h3>Further Details from the Music Department</h3>
+              <h3>Waiting for Further News from the Music Department</h3>
               <p>
-                Once responses are gathered on 14 December, Mr Stafford will begin organisational preparations over the
-                Christmas break. All further communications and formal sign-ups will come directly from the School.
+                With responses gathered, Mr Stafford will review numbers and begin organisational preparations over
+                the Christmas break. <strong>We are now waiting for further news</strong> &mdash; all future updates
+                and formal sign-up details will come directly from the School.
               </p>
             </div>
           </li>
@@ -1490,7 +1463,6 @@
       </div>
     </section>
 
-    <!-- Thank You & Privacy -->
     <section id="thanks" class="page-section is-alt">
       <div class="container">
         <div class="section-header">
@@ -1757,12 +1729,6 @@
 
       if (celebrateBtn) {
         celebrateBtn.addEventListener("click", fireConfetti);
-      }
-
-      if (!reducedMotion) {
-        window.addEventListener("load", () => {
-          setTimeout(fireConfetti, 260);
-        });
       }
     })();
   </script>
